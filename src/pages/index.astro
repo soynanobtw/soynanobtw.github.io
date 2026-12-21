@@ -1,0 +1,15 @@
+---
+import Funcionalidades from '../components/Funcionalidades.astro';
+import Hero from '../components/Hero.astro';
+import Limites from '../components/Limites.astro';
+import Roles from '../components/Roles.astro';
+import { sitio } from '../data/sitio';
+import Base from '../layouts/Base.astro';
+---
+
+<Base titulo="SoyNanobtw: el bot oficial de la comunidad" descripcion={sitio.descripcion}>
+  <Hero />
+  <Funcionalidades />
+  <Roles />
+  <Limites />
+</Base>

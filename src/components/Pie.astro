@@ -1,0 +1,91 @@
+---
+import logo from '../assets/logo.svg';
+import { menu, redes, ruta } from '../data/sitio';
+import IconoRed from './IconoRed.astro';
+import Letras from './Letras.astro';
+
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie relative overflow-clip pt-20 pb-10">
+  <div class="marco">
+    <div class="flex flex-col gap-12 lg:flex-row lg:items-end lg:justify-between">
+      <a href={ruta('/')} class="flex items-center gap-4" aria-label="SoyNanobtw, ir al inicio">
+        <img src={logo.src} width="91" height="80" alt="" loading="lazy" class="h-20 w-auto" />
+        <Letras class="h-12 w-auto sm:h-14" />
+      </a>
+
+      <nav aria-label="Pie de página">
+        <ul class="flex flex-wrap gap-x-8 gap-y-2 font-semibold">
+          {
+            [{ texto: 'Inicio', ruta: '/' }, ...menu].map(({ texto, ruta: destino }) => (
+              <li>
+                <a href={ruta(destino)} class="hover:text-neon inline-block py-1.5 transition-colors">
+                  {{ 'Términos': 'Términos y condiciones', Privacidad: 'Política de privacidad' }[texto] ?? texto}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <div class="border-filo mt-12 flex flex-col-reverse gap-8 border-t pt-8 lg:flex-row lg:items-start lg:justify-between">
+      <div class="text-humo max-w-[62ch] text-[0.9375rem]">
+        <p>
+          Proyecto independiente, hecho para la comunidad SoyNanobtw. No está afiliado a Discord ni a Kick, y ninguna de
+          las dos lo patrocina ni lo respalda. Sus nombres y marcas son de sus dueños.
+        </p>
+        <p class="mt-3">© <span data-anio>{anio}</span> SoyNanobtw</p>
+      </div>
+
+      <ul class="flex gap-3 pl-2 lg:pl-0">
+        {
+          redes.map(({ nombre, url, icono }) => (
+            <li>
+              <a href={url} target="_blank" rel="noopener me" class="red" aria-label={`${nombre} (se abre en otra pestaña)`}>
+                <IconoRed trazo={icono} class="size-5" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .red {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3rem;
+    color: var(--color-blanco);
+    transition: color 0.2s;
+  }
+
+  .red::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: skewX(var(--corte));
+    background: var(--color-acero);
+    transition: background-color 0.2s;
+  }
+
+  .red:hover {
+    color: var(--color-noche);
+  }
+
+  .red:hover::before {
+    background: var(--color-neon);
+  }
+</style>
+
+<script>
+  // La web es estática: sin esto, el año se quedaría en el de la última publicación.
+  document.querySelector('[data-anio]')!.textContent = String(new Date().getFullYear());
+</script>

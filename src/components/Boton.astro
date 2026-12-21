@@ -1,0 +1,97 @@
+---
+/** Enlace con forma de corte. Los externos se abren en otra pestaña y lo avisan a lectores de pantalla. */
+interface Props {
+  href: string;
+  /** «oscuro» es para fondos verdes. */
+  estilo?: 'lleno' | 'linea' | 'oscuro';
+  externo?: boolean;
+  class?: string;
+}
+
+const { href, estilo = 'lleno', externo = false, class: clase } = Astro.props;
+---
+
+<a class:list={['boton', estilo, clase]} href={href} {...externo && { target: '_blank', rel: 'noopener' }}>
+  <slot />
+  {externo && <span class="sr-only">(se abre en otra pestaña)</span>}
+</a>
+
+<style>
+  .boton {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 3.25rem;
+    padding: 0.5rem 2rem;
+    font: italic 800 1.1875rem/1 var(--font-titular);
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+
+  .boton::before,
+  .boton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: skewX(var(--corte));
+  }
+
+  .boton::before {
+    z-index: -2;
+  }
+
+  /* El relleno que entra de lado a lado al pasar por encima. */
+  .boton::after {
+    z-index: -1;
+    transform: skewX(var(--corte)) scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--salida);
+  }
+
+  .boton:hover::after,
+  .boton:focus-visible::after {
+    transform: skewX(var(--corte));
+  }
+
+  .lleno {
+    color: var(--color-noche);
+  }
+
+  .lleno::before {
+    background: var(--color-neon);
+  }
+
+  .lleno::after {
+    background: var(--color-blanco);
+  }
+
+  .linea,
+  .oscuro {
+    color: var(--color-blanco);
+  }
+
+  .oscuro::before {
+    background: var(--color-noche);
+  }
+
+  .linea::before {
+    box-shadow: inset 0 0 0 2px var(--color-blanco);
+  }
+
+  .linea::after,
+  .oscuro::after {
+    background: var(--color-blanco);
+  }
+
+  .linea:is(:hover, :focus-visible),
+  .oscuro:is(:hover, :focus-visible) {
+    color: var(--color-noche);
+  }
+
+  .boton:active {
+    translate: 0 1px;
+  }
+</style>

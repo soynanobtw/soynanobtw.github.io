@@ -1,0 +1,53 @@
+---
+interface Props {
+  apartados: { slug: string; text: string }[];
+}
+---
+
+<ol>
+  {
+    Astro.props.apartados.map(({ slug, text }) => (
+      <li>
+        <a href={`#${slug}`}>{text}</a>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  ol {
+    counter-reset: apartado;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  li {
+    counter-increment: apartado;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    padding-block: 0.4rem;
+    color: var(--color-humo);
+    transition: color 0.2s;
+  }
+
+  a::before {
+    content: counter(apartado);
+    font-variant-numeric: tabular-nums;
+  }
+
+  a:hover,
+  a[aria-current] {
+    color: var(--color-blanco);
+  }
+
+  a[aria-current] {
+    font-weight: 700;
+  }
+
+  a[aria-current]::before {
+    color: var(--color-neon);
+  }
+</style>

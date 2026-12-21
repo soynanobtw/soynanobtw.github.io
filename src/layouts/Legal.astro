@@ -1,0 +1,280 @@
+---
+/** Página legal escrita en Markdown: portada, resumen, índice, texto y contacto. */
+import type { MarkdownLayoutProps } from 'astro';
+import Boton from '../components/Boton.astro';
+import IconoRed from '../components/IconoRed.astro';
+import Indice from '../components/Indice.astro';
+import Portada from '../components/Portada.astro';
+import { contacto } from '../data/sitio';
+import Base from './Base.astro';
+
+type Props = MarkdownLayoutProps<{
+  titulo: string;
+  descripcion: string;
+  imagen: string;
+  /** Última actualización, como '2026-12-21'. */
+  fecha: string;
+  resumen: string[];
+  /** Frase que abre el apartado de contacto. */
+  escribir: string;
+}>;
+
+const { titulo, descripcion, imagen, fecha, resumen, escribir } = Astro.props.frontmatter;
+const fechaLarga = new Intl.DateTimeFormat('es', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(fecha));
+const apartados = [
+  ...Astro.props.headings.filter(({ depth }) => depth === 2),
+  { slug: 'contacto', text: 'Información de contacto' },
+];
+---
+
+<Base titulo={`${titulo} | SoyNanobtw`} descripcion={descripcion} imagen={imagen}>
+  <article>
+    <Portada titulo={titulo}>
+      <p>Última actualización: <time datetime={fecha}>{fechaLarga}</time></p>
+    </Portada>
+
+    <div class="marco cuerpo">
+      <nav aria-label="Índice de la página" class="lateral" data-indice><Indice apartados={apartados} /></nav>
+
+      <div class="min-w-0">
+        <section class="resumen" aria-labelledby="resumen">
+          <h2 id="resumen">En resumen</h2>
+          <ul>
+            {resumen.map((punto) => <li>{punto}</li>)}
+          </ul>
+        </section>
+
+        <details class="plegable">
+          <summary>Índice</summary>
+          <nav aria-label="Índice"><Indice apartados={apartados} /></nav>
+        </details>
+
+        <div class="prosa">
+          <slot />
+          <h2 id="contacto">Información de contacto</h2>
+          <p>{escribir}</p>
+          <Boton href={contacto.url} estilo="linea" externo class="mt-6 ml-2">
+            <IconoRed trazo={contacto.icono} class="size-5" />
+            {contacto.texto}
+          </Boton>
+        </div>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .cuerpo {
+    display: grid;
+    gap: 4rem;
+    padding-top: 3.5rem;
+  }
+
+  .lateral {
+    display: none;
+  }
+
+  .resumen h2 {
+    display: inline-block;
+    padding: 0.4rem 2rem 0.4rem 1rem;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    color: var(--color-noche);
+    background: var(--color-neon);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 0.85rem) 100%, 0 100%);
+  }
+
+  .resumen ul {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+    max-width: 42rem;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+    color: var(--color-blanco);
+  }
+
+  .resumen li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .resumen li::before,
+  .prosa :global(ul > li)::before {
+    content: '';
+    position: absolute;
+    top: 0.45em;
+    left: 0.25rem;
+    width: 0.25rem;
+    height: 0.8em;
+    background: var(--color-neon);
+    transform: skewX(var(--corte));
+  }
+
+  .plegable {
+    margin-top: 2.5rem;
+    border-block: 1px solid var(--color-filo);
+  }
+
+  .plegable summary {
+    padding-block: 1rem;
+    font-weight: 700;
+    color: var(--color-blanco);
+    cursor: pointer;
+  }
+
+  .plegable nav {
+    padding-bottom: 1rem;
+  }
+
+  @media (width >= 64rem) {
+    .cuerpo {
+      grid-template-columns: 17rem minmax(0, 1fr);
+      gap: 5rem;
+      padding-top: 5rem;
+    }
+
+    .lateral {
+      position: sticky;
+      top: 7rem;
+      display: block;
+      align-self: start;
+      max-height: calc(100vh - 8rem);
+      overflow-y: auto;
+    }
+
+    .plegable {
+      display: none;
+    }
+  }
+
+  .prosa {
+    counter-reset: apartado;
+    margin-top: 3.5rem;
+    max-width: 44rem;
+    overflow-wrap: break-word;
+  }
+
+  .prosa :global(h2) {
+    counter-increment: apartado;
+    margin-top: 3.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.875rem;
+    line-height: 1.1;
+  }
+
+  .prosa :global(h2)::before {
+    content: counter(apartado) '. ';
+    color: var(--color-neon);
+  }
+
+  .prosa :global(h3) {
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.3125rem;
+    line-height: 1.2;
+  }
+
+  .prosa :global(p),
+  .prosa :global(ul),
+  .prosa :global(ol) {
+    margin-top: 1rem;
+  }
+
+  .prosa :global(li) {
+    position: relative;
+    margin-top: 0.6rem;
+    padding-left: 1.5rem;
+  }
+
+  .prosa :global(ol) {
+    counter-reset: paso;
+  }
+
+  .prosa :global(ol > li) {
+    counter-increment: paso;
+    padding-left: 2rem;
+  }
+
+  .prosa :global(ol > li)::before {
+    content: counter(paso);
+    position: absolute;
+    left: 0;
+    font: italic 800 1.25rem/1.4 var(--font-titular);
+    color: var(--color-neon);
+  }
+
+  .prosa :global(strong) {
+    color: var(--color-blanco);
+  }
+
+  .prosa :global(a:not(.boton)) {
+    color: var(--color-blanco);
+    text-decoration: underline;
+    text-decoration-color: var(--color-neon);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    transition: color 0.2s;
+  }
+
+  .prosa :global(a:not(.boton):hover) {
+    color: var(--color-neon);
+  }
+
+  .prosa :global(table) {
+    width: 100%;
+    margin-top: 1.5rem;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .prosa :global(th) {
+    font-weight: 700;
+    color: var(--color-humo);
+  }
+
+  .prosa :global(:is(th, td)) {
+    padding: 0.8rem 1.25rem 0.8rem 0;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-filo);
+  }
+
+  .prosa :global(td:first-child) {
+    width: 42%;
+    font-weight: 600;
+    color: var(--color-blanco);
+  }
+
+  /* En papel, texto negro sobre blanco y sin adornos. */
+  @media print {
+    .cuerpo :global(*) {
+      color: #000 !important;
+      background: none !important;
+    }
+
+    .lateral,
+    .plegable {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Marca en el índice lateral el apartado que se está leyendo.
+  const enlaces = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('[data-indice] a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]),
+  );
+  const titulos = [...document.querySelectorAll('.prosa h2')];
+
+  const marcar = () => {
+    const alFinal = innerHeight + scrollY >= document.body.scrollHeight - 2;
+    const actual = alFinal ? titulos.at(-1) : titulos.findLast((h) => h.getBoundingClientRect().top < innerHeight * 0.35);
+    for (const [id, enlace] of enlaces) {
+      if (id === actual?.id) enlace.setAttribute('aria-current', 'location');
+      else enlace.removeAttribute('aria-current');
+    }
+  };
+
+  addEventListener('scroll', marcar, { passive: true });
+  marcar();
+</script>

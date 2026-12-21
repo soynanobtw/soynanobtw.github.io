@@ -1,0 +1,17 @@
+---
+import Boton from '../components/Boton.astro';
+import Portada from '../components/Portada.astro';
+import { ruta } from '../data/sitio';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  titulo="Página no encontrada | SoyNanobtw"
+  descripcion="La página que buscas no existe o cambió de dirección."
+  indexar={false}
+>
+  <Portada titulo="Esta página se esfumó">
+    <p class="text-lg">No existe o cambió de dirección.</p>
+    <Boton href={ruta('/')} estilo="oscuro" class="mt-8 ml-2">Volver al inicio</Boton>
+  </Portada>
+</Base>

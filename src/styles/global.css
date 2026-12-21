@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Solo los colores de la marca: sin la paleta genérica de Tailwind. */
+  --color-*: initial;
+  --color-noche: #080808;
+  --color-carbon: #101215;
+  --color-acero: #1b1f24;
+  --color-filo: #2a2e35;
+  --color-humo: #a9b1bb;
+  --color-niebla: #d5dae0;
+  --color-blanco: #ffffff;
+  --color-neon: #39ff14;
+  --color-neon-hondo: #17b800;
+  --color-neon-claro: #a8ff91;
+}
+
+@theme inline {
+  --font-titular: var(--fuente-saira);
+  --font-texto: var(--fuente-archivo);
+}
+
+:root {
+  color-scheme: dark;
+  /* El ángulo de los cortes, el mismo en toda la web. */
+  --corte: -18deg;
+  --salida: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background: var(--color-noche);
+  }
+
+  body {
+    font-family: var(--font-texto);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--color-niebla);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titular);
+    font-style: italic;
+    font-weight: 800;
+    line-height: 1.02;
+    color: var(--color-blanco);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-neon);
+    color: var(--color-noche);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-neon);
+    outline-offset: 4px;
+  }
+}
+
+@utility marco {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+
+  @media (width >= 48rem) {
+    width: min(100% - 5rem, 76rem);
+  }
+}
+
+/* Paso suave de una página a otra en los navegadores que lo admiten. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

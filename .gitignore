@@ -1,0 +1,10 @@
+# Se generan solos
+node_modules/
+dist/
+.astro/
+
+# Nunca deben estar aquí: son del bot o contienen claves
+.env*
+*.db
+*.db-journal
+*.log

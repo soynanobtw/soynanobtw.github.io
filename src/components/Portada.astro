@@ -1,0 +1,77 @@
+---
+/** Cabecera verde de las páginas interiores. El ninja asoma por encima del corte. */
+import Ninja from './Ninja.astro';
+
+interface Props {
+  titulo: string;
+}
+---
+
+<header class="portada">
+  <div class="marco">
+    <h1>{Astro.props.titulo}</h1>
+    <slot />
+  </div>
+  <Ninja class="asomado" />
+</header>
+
+<style>
+  .portada {
+    position: relative;
+    overflow: clip;
+    padding-block: 3.5rem calc(5rem + 4vw);
+    font-weight: 600;
+    color: var(--color-noche);
+    background: var(--color-neon);
+  }
+
+  .portada::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 4vw;
+    background: var(--color-noche);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+
+  h1 {
+    max-width: 11ch;
+    margin-bottom: 1.25rem;
+    font-size: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
+    line-height: 0.95;
+    color: inherit;
+  }
+
+  .portada :global(.asomado) {
+    position: absolute;
+    right: max(0rem, 50vw - 37rem);
+    bottom: calc(4vw - 8.5rem);
+    width: auto;
+    height: 23rem;
+  }
+
+  @media (width < 48rem) {
+    .portada {
+      padding-bottom: calc(10rem + 4vw);
+    }
+
+    .portada :global(.asomado) {
+      right: -1.5rem;
+      bottom: calc(4vw - 5.5rem);
+      height: 14.5rem;
+    }
+  }
+
+  @media print {
+    .portada {
+      padding-block: 0;
+      color: #000;
+      background: none;
+    }
+
+    .portada::after,
+    .portada :global(.asomado) {
+      display: none;
+    }
+  }
+</style>

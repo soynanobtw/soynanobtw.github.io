@@ -1,0 +1,380 @@
+---
+/**
+ * Demostración: la cinta es el tiempo que dura un rol y el corte, su retiro.
+ * Los plazos y la forma de contar los días son los mismos que usa el bot.
+ */
+import { FastForward, RotateCcw } from '@lucide/astro';
+
+const fichas = [
+  { campo: 'miembro', titulo: 'Miembro', opciones: ['Kunai', 'Katana', 'Sombra'], marcada: 'Kunai' },
+  { campo: 'rol', titulo: 'Rol', opciones: ['OG', 'VIP', 'SUBSCRIPTORES', 'GIFTER'], marcada: 'VIP' },
+];
+const plazos = [
+  { texto: '7 días', meses: 0, dias: 7 },
+  { texto: '15 días', meses: 0, dias: 15 },
+  { texto: '1 mes', meses: 1, dias: 0 },
+  { texto: '3 meses', meses: 3, dias: 0 },
+  { texto: '6 meses', meses: 6, dias: 0 },
+];
+---
+
+<form class="demo" data-demo>
+  <div class="marco flex flex-wrap gap-x-16 gap-y-6">
+    {
+      fichas.map(({ campo, titulo, opciones, marcada }) => (
+        <fieldset>
+          <legend class="text-blanco mb-3 font-bold">{titulo}</legend>
+          <div class="flex flex-wrap gap-2.5 pl-1.5">
+            {opciones.map((opcion) => (
+              <label class="ficha">
+                <input type="radio" name={campo} value={opcion} checked={opcion === marcada} class="sr-only" />
+                {opcion}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))
+    }
+  </div>
+
+  <div class="marco">
+    <div class="pista" aria-hidden="true">
+      <div class="hueco"></div>
+      <div class="cinta"><span data-rotulo>VIP</span></div>
+      <div class="tajo"></div>
+    </div>
+  </div>
+
+  <fieldset class="marco">
+    <legend class="sr-only">Día en que se le quita</legend>
+    <div class="grid grid-cols-5">
+      {
+        plazos.map(({ texto, meses, dias }, i) => (
+          <label class="plazo">
+            <input
+              type="radio"
+              name="plazo"
+              value={i}
+              data-meses={meses}
+              data-dias={dias}
+              checked={i === 2}
+              class="sr-only"
+            />
+            <span class="text-[clamp(0.75rem,3.85vw,0.9375rem)] font-bold whitespace-nowrap sm:text-lg">{texto}</span>
+            <span class="text-humo text-xs sm:text-[0.9375rem]" data-fecha>
+              &nbsp;
+            </span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  <div class="marco mt-10 grid items-end gap-6 md:grid-cols-[1fr_auto] md:gap-12">
+    <p class="resultado" aria-live="polite" data-resultado>Kunai tendrá VIP durante 1 mes.</p>
+    <button type="button" class="accion" data-accion hidden>
+      <span class="ida"><FastForward size={20} fill="currentColor" /> Adelantar hasta ese día</span>
+      <span class="vuelta"><RotateCcw size={20} /> Volver a empezar</span>
+    </button>
+  </div>
+</form>
+
+<style>
+  .demo {
+    --alto: 5.5rem;
+    --n: 3;
+  }
+
+  .demo:has([name='plazo'][value='0']:checked) {
+    --n: 1;
+  }
+
+  .demo:has([name='plazo'][value='1']:checked) {
+    --n: 2;
+  }
+
+  .demo:has([name='plazo'][value='3']:checked) {
+    --n: 4;
+  }
+
+  .demo:has([name='plazo'][value='4']:checked) {
+    --n: 5;
+  }
+
+  .ficha {
+    position: relative;
+    isolation: isolate;
+    padding: 0.6rem 1.35rem;
+    font: italic 800 1.0625rem/1.2 var(--font-titular);
+    color: var(--color-blanco);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .ficha::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-acero);
+    transform: skewX(var(--corte));
+    transition: background-color 0.2s;
+  }
+
+  .ficha:hover::before {
+    background: var(--color-filo);
+  }
+
+  .ficha:has(:checked) {
+    color: var(--color-noche);
+  }
+
+  .ficha:has(:checked)::before {
+    background: var(--color-blanco);
+  }
+
+  .ficha:has(:focus-visible),
+  .plazo:has(:focus-visible) {
+    outline: 3px solid var(--color-neon);
+    outline-offset: 4px;
+  }
+
+  /* La cinta sale del borde izquierdo de la pantalla y llega hasta la columna elegida. */
+  .pista {
+    position: relative;
+    height: var(--alto);
+    margin-top: 2.25rem;
+    filter: drop-shadow(0 0.5rem 1.75rem rgb(57 255 20 / 0.25));
+  }
+
+  .cinta,
+  .hueco {
+    position: absolute;
+    inset: 0 calc((5 - var(--n)) * 20%) 0 calc(50% - 50vw);
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--alto) * 0.325) 100%, 0 100%);
+    transition: right 0.6s var(--salida);
+  }
+
+  .hueco {
+    background: repeating-linear-gradient(-72deg, var(--color-acero) 0 0.5rem, transparent 0.5rem 1.25rem);
+  }
+
+  .cinta {
+    display: flex;
+    align-items: center;
+    padding-left: calc(50vw - min(100vw - 2.5rem, 76rem) / 2);
+    background: var(--color-neon);
+    font: italic 900 clamp(2rem, 1rem + 3.4vw, 4rem) / 1 var(--font-titular);
+    color: var(--color-noche);
+    white-space: nowrap;
+  }
+
+  /* El brillo y la zona en sombra de la cinta del logo. */
+  .cinta::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    width: 34%;
+    height: 0.45rem;
+    border-radius: 1rem;
+    background: var(--color-neon-claro);
+  }
+
+  .cinta::after {
+    content: '';
+    position: absolute;
+    inset: 0 -1rem 0 auto;
+    width: 5rem;
+    background: var(--color-neon-hondo);
+    transform: skewX(var(--corte));
+  }
+
+  .cinta span {
+    position: relative;
+    z-index: 1;
+  }
+
+  .tajo {
+    position: absolute;
+    top: -2.5rem;
+    left: calc(var(--n) * 20% - var(--alto) * 0.1625);
+    width: 0.375rem;
+    height: calc(var(--alto) + 5rem);
+    margin-left: -0.1875rem;
+    background: var(--color-blanco);
+    box-shadow: 0 0 1.5rem 0.25rem var(--color-neon);
+    transform: skewX(var(--corte)) scaleY(0);
+    transform-origin: top;
+  }
+
+  .demo[data-retirado] .tajo {
+    animation: cortar 0.55s var(--salida);
+  }
+
+  .demo[data-retirado] .cinta {
+    animation: caer 0.65s 0.18s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+  }
+
+  @keyframes cortar {
+    0% {
+      transform: skewX(var(--corte)) scaleY(0);
+      transform-origin: top;
+    }
+    45% {
+      transform: skewX(var(--corte));
+      transform-origin: top;
+    }
+    46% {
+      transform-origin: bottom;
+    }
+    100% {
+      transform: skewX(var(--corte)) scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+
+  @keyframes caer {
+    to {
+      transform: translateY(7rem) rotate(2.5deg);
+      opacity: 0;
+    }
+  }
+
+  .plazo {
+    position: relative;
+    display: grid;
+    justify-items: end;
+    gap: 0.1rem;
+    padding: 1.35rem 0.35rem 0.5rem 0;
+    text-align: right;
+    color: var(--color-humo);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .plazo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 1.4rem;
+    width: 0.25rem;
+    height: 1rem;
+    background: var(--color-filo);
+    transform: skewX(var(--corte));
+    transition: background-color 0.2s;
+  }
+
+  .plazo:hover {
+    color: var(--color-blanco);
+  }
+
+  .plazo:has(:checked) {
+    color: var(--color-neon);
+  }
+
+  .plazo:has(:checked)::before,
+  .plazo:hover::before {
+    background: currentColor;
+  }
+
+  .resultado {
+    min-height: 2.3em;
+    max-width: 22em;
+    font: italic 800 clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem) / 1.15 var(--font-titular);
+    color: var(--color-blanco);
+    text-wrap: balance;
+  }
+
+  .accion {
+    justify-self: start;
+    min-height: 3rem;
+    font-weight: 700;
+    color: var(--color-neon);
+    cursor: pointer;
+  }
+
+  .accion span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-bottom: 2px solid currentColor;
+    padding-block: 0.25rem;
+    transition: color 0.2s;
+  }
+
+  .accion:hover span {
+    color: var(--color-blanco);
+  }
+
+  .accion .vuelta,
+  .demo[data-retirado] .accion .ida {
+    display: none;
+  }
+
+  .demo[data-retirado] .accion .vuelta {
+    display: inline-flex;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .demo[data-retirado] .cinta {
+      visibility: hidden;
+    }
+  }
+</style>
+
+<script>
+  const demo = document.querySelector<HTMLFormElement>('[data-demo]');
+
+  if (demo) {
+    const rotulo = demo.querySelector('[data-rotulo]')!;
+    const resultado = demo.querySelector('[data-resultado]')!;
+    const accion = demo.querySelector<HTMLButtonElement>('[data-accion]')!;
+    const plazos = [...demo.querySelectorAll<HTMLInputElement>('[name="plazo"]')];
+
+    // Igual que el bot: hoy es el día de su zona horaria y, al sumar meses, el
+    // 31 de enero pasa al 28 (o 29) de febrero.
+    const [anio, mes, dia] = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' })
+      .format(new Date())
+      .split('-')
+      .map(Number);
+
+    const fechaDe = ({ dataset }: HTMLInputElement) => {
+      const destino = mes - 1 + Number(dataset.meses);
+      const ultimo = new Date(Date.UTC(anio, destino + 1, 0)).getUTCDate();
+      return new Date(Date.UTC(anio, destino, Math.min(dia, ultimo) + Number(dataset.dias)));
+    };
+
+    const escribir = (fecha: Date, formato: Intl.DateTimeFormatOptions) =>
+      new Intl.DateTimeFormat('es', { timeZone: 'UTC', ...formato }).format(fecha);
+
+    const contar = () => {
+      const datos = new FormData(demo);
+      const miembro = datos.get('miembro');
+      const rol = String(datos.get('rol'));
+      const fecha = fechaDe(plazos[Number(datos.get('plazo'))]);
+      rotulo.textContent = rol;
+      resultado.textContent = demo.hasAttribute('data-retirado')
+        ? `${escribir(fecha, { day: 'numeric', month: 'long' })}, 00:00. El bot le ha quitado ${rol} a ${miembro}.`
+        : `${miembro} tendrá ${rol} y se le quitará el ${escribir(fecha, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, a las 00:00.`;
+    };
+
+    for (const plazo of plazos) {
+      const fecha = plazo.parentElement!.querySelector('[data-fecha]')!;
+      fecha.textContent = escribir(fechaDe(plazo), { day: 'numeric', month: 'short' });
+    }
+
+    demo.addEventListener('change', () => {
+      demo.removeAttribute('data-retirado');
+      contar();
+    });
+    accion.addEventListener('click', () => {
+      demo.toggleAttribute('data-retirado');
+      contar();
+    });
+    // Al volver atrás, algunos navegadores recuerdan lo que estaba marcado.
+    addEventListener('pageshow', contar);
+    accion.hidden = false;
+    contar();
+  }
+</script>

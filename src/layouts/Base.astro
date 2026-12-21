@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import { redes, ruta, sitio } from '../data/sitio';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  /** Imagen de 1200×630 en public/og/ para cuando se comparte el enlace. */
+  imagen?: string;
+  indexar?: boolean;
+}
+
+const { titulo, descripcion, imagen = 'inicio.png', indexar = true } = Astro.props;
+const direccion = new URL(Astro.url.pathname, Astro.site).href;
+const imagenCompleta = new URL(ruta(`/og/${imagen}`), Astro.site).href;
+const inicio = new URL(ruta('/'), Astro.site).href;
+
+const ficha = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: sitio.nombre,
+  url: inicio,
+  inLanguage: 'es',
+  description: sitio.descripcion,
+  publisher: {
+    '@type': 'Organization',
+    name: sitio.nombre,
+    logo: new URL(ruta('/icono-512.png'), Astro.site).href,
+    sameAs: redes.map((red) => red.url),
+  },
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {indexar ? <link rel="canonical" href={direccion} /> : <meta name="robots" content="noindex" />}
+
+    <Font cssVariable="--fuente-saira" preload />
+    <Font cssVariable="--fuente-archivo" preload />
+
+    <link rel="icon" href={ruta('/favicon.ico')} sizes="32x32" />
+    <link rel="icon" href={ruta('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={ruta('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={ruta('/sitemap-index.xml')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={sitio.nombre} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    {indexar && <meta property="og:url" content={direccion} />}
+    <meta property="og:image" content={imagenCompleta} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${titulo}. Ninja con cinta verde, el logo de SoyNanobtw.`} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {/* Discord pinta con este color el borde de la vista previa. En el navegador se cambia a negro. */}
+    <meta name="theme-color" content="#39FF14" />
+    <script is:inline>
+      document.querySelector('meta[name="theme-color"]').content = '#080808';
+    </script>
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ficha)} />
+  </head>
+  <body>
+    <a
+      href="#contenido"
+      class="bg-neon text-noche sr-only z-50 px-5 py-3 font-bold focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Saltar al contenido
+    </a>
+    <Cabecera />
+    <main id="contenido" tabindex="-1" class="outline-none"><slot /></main>
+    <Pie />
+  </body>
+</html>

@@ -1,0 +1,142 @@
+---
+/**
+ * Iconos y emblemas propios. Usan tres colores que se pueden cambiar desde fuera:
+ * --uno (principal), --dos (secundario) y --fondo (huecos).
+ */
+interface Props {
+  nombre: 'renovar' | 'equipo' | 'aviso' | 'panel' | 'og' | 'vip' | 'subs' | 'gifter';
+  class?: string;
+}
+
+const { nombre, class: clase } = Astro.props;
+const lado = ['og', 'vip', 'subs', 'gifter'].includes(nombre) ? 120 : 72;
+---
+
+<svg class:list={['icono', clase]} viewBox={`0 0 ${lado} ${lado}`} aria-hidden="true">
+  {
+    nombre === 'renovar' && (
+      <>
+        <path class="uno" d="M4 29 10 12h34V3l24 18-24 17v-9z" />
+        <path class="dos" d="m68 43-6 17H28v9L4 51l24-17v9z" />
+      </>
+    )
+  }
+  {
+    nombre === 'equipo' && (
+      <>
+        <path class="trazo-dos" d="M22 32V22a14 14 0 0 1 28 0v10" />
+        <path class="uno" d="M8 30h56l-5 38H13z" />
+        <path class="fondo" d="M14 41h44l-1.700 13H15.700z" />
+        <path class="blanco" d="m20 44 12 4-1 3H22zM52 44l-12 4 1 3h9z" />
+      </>
+    )
+  }
+  {
+    nombre === 'aviso' && (
+      <>
+        <path class="uno" d="m36 0 9 27 27 9-27 9-9 27-9-27-27-9 27-9z" />
+        <path class="fondo" d="M32.500 20h7l-1 19h-5z" />
+        <circle class="fondo" cx="36" cy="46" r="3.800" />
+      </>
+    )
+  }
+  {
+    nombre === 'panel' && (
+      <>
+        <path class="dos" d="M6 6h60v46L52 66H6z" />
+        <path class="uno" d="M6 6h60v15H6z" />
+        <path class="fondo" d="M38 28h9L34 59h-9z" />
+      </>
+    )
+  }
+  {
+    nombre === 'og' && (
+      <>
+        <path class="hondo" d="M88 4H64L48 44l20 8z" />
+        <path class="uno" d="M32 4h24l16 40-20 8z" />
+        <circle class="dos" cx="60" cy="78" r="38" />
+        <circle class="fondo" cx="60" cy="78" r="30" />
+        <path class="uno" d="m60 52 7 19 19 7-19 7-7 19-7-19-19-7 19-7z" />
+        <circle class="fondo" cx="60" cy="78" r="4.500" />
+      </>
+    )
+  }
+  {
+    nombre === 'vip' && (
+      <>
+        <path class="uno" d="M27 20h66l25 32-58 60L2 52z" />
+        <path class="dos" d="M60 20 40 52h40zM40 52l20 60 20-60z" />
+        <path class="hondo" d="M93 20 80 52h38zM80 52l-20 60 58-60z" />
+        <path class="fondo-linea" d="M2 52h116M27 20l13 32 20 60M93 20 80 52l-20 60M60 20 40 52M60 20l20 32" />
+      </>
+    )
+  }
+  {
+    nombre === 'subs' && (
+      <>
+        <path class="hondo" d="M92 44c10-2 18-8 26-20 2 20-10 32-26 32z" />
+        <path class="uno" d="M92 50c10 4 18 4 27 2-6 16-18 18-29 12z" />
+        <path class="dos" d="M52 6c28 0 44 20 44 52 0 30-20 56-44 56S8 88 8 58C8 26 24 6 52 6z" />
+        <path class="fondo" d="M16 66c22-5 50-5 72 0 1 12-3 20-10 23-16 4-36 4-52 0-7-3-11-11-10-23z" />
+        <path class="blanco" d="m25 71 21 7c-1 6-5 9-10 9-6 0-11-6-11-16zM79 71l-21 7c1 6 5 9 10 9 6 0 11-6 11-16z" />
+        <path class="uno" d="M4 38c30-9 66-9 96 0l1 22c-31-8-67-8-98 0z" />
+      </>
+    )
+  }
+  {
+    nombre === 'gifter' && (
+      <>
+        <path class="hondo" fill-rule="evenodd" d="M58 40 24 4 6 26zM45 31 25 15l-6 8z" />
+        <path class="uno" fill-rule="evenodd" d="M62 40 96 4l18 22zM75 31l20-16 6 8z" />
+        <path class="dos" d="M14 60h92l-6 56H20z" />
+        <path class="uno" d="M6 36h108l-3 22H9z" />
+        <path class="hondo" d="M48 30h24l-4 28H52z" />
+        <path class="uno" d="M52 60h16l-2 56H54z" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .uno {
+    fill: var(--uno, var(--color-neon));
+  }
+
+  .dos {
+    fill: var(--dos, var(--color-blanco));
+  }
+
+  .hondo {
+    fill: var(--tres, var(--color-neon-hondo));
+  }
+
+  .fondo {
+    fill: var(--fondo, var(--color-noche));
+  }
+
+  .blanco {
+    fill: var(--color-blanco);
+  }
+
+  .trazo-dos {
+    fill: none;
+    stroke: var(--dos, var(--color-blanco));
+    stroke-width: 8;
+  }
+
+  .fondo-linea {
+    fill: none;
+    stroke: var(--fondo, var(--color-noche));
+    stroke-width: 2.5;
+  }
+
+  .uno,
+  .dos,
+  .hondo,
+  .fondo,
+  .fondo-linea {
+    transition:
+      fill 0.25s,
+      stroke 0.25s;
+  }
+</style>

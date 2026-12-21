@@ -1,0 +1,155 @@
+---
+import { Menu, X } from '@lucide/astro';
+import logo from '../assets/logo.svg';
+import { kick, menu, ruta } from '../data/sitio';
+import Boton from './Boton.astro';
+import IconoRed from './IconoRed.astro';
+import Letras from './Letras.astro';
+
+const aqui = Astro.url.pathname;
+---
+
+<header class="cabecera bg-noche sticky top-0 z-40">
+  <div class="marco flex h-18 items-center justify-between gap-6 md:h-20">
+    <a href={ruta('/')} class="marca flex items-center gap-3" aria-label="SoyNanobtw, ir al inicio">
+      <img src={logo.src} width="50" height="44" alt="" class="h-11 w-auto" />
+      <Letras define class="h-7 w-auto md:h-8" />
+    </a>
+
+    <nav aria-label="Principal" class="hidden items-center gap-8 lg:flex">
+      {
+        menu.map(({ texto, ruta: destino }) => (
+          <a href={ruta(destino)} class="enlace font-semibold" aria-current={aqui === ruta(destino) ? 'page' : undefined}>
+            {texto}
+          </a>
+        ))
+      }
+      <Boton href={kick.url} externo class="ml-2 !min-h-11 !px-6 !text-base">
+        <IconoRed trazo={kick.icono} class="size-4" />
+        Canal de Kick
+      </Boton>
+    </nav>
+
+    <button type="button" popovertarget="menu" class="-mr-2 grid size-12 place-items-center lg:hidden" aria-label="Abrir el menú">
+      <Menu size={28} />
+    </button>
+  </div>
+
+  <nav id="menu" popover aria-label="Menú" class="menu bg-noche m-0 h-dvh max-h-none w-full max-w-none text-blanco">
+    <div class="marco flex h-18 items-center justify-between md:h-20">
+      <div class="flex items-center gap-3" aria-hidden="true">
+        <img src={logo.src} width="50" height="44" alt="" class="h-11 w-auto" />
+        <Letras class="h-7 w-auto md:h-8" />
+      </div>
+      <button type="button" popovertarget="menu" popovertargetaction="hide" class="-mr-2 grid size-12 place-items-center" aria-label="Cerrar el menú">
+        <X size={28} />
+      </button>
+    </div>
+    <div class="marco flex flex-col gap-1 pt-6">
+      {
+        [{ texto: 'Inicio', ruta: '/' }, ...menu].map(({ texto, ruta: destino }) => (
+          <a href={ruta(destino)} class="font-titular hover:text-neon py-2 text-4xl font-extrabold italic transition-colors" aria-current={aqui === ruta(destino) ? 'page' : undefined}>
+            {texto}
+          </a>
+        ))
+      }
+      <Boton href={kick.url} externo class="mt-8 ml-2 self-start">
+        <IconoRed trazo={kick.icono} class="size-5" />
+        Canal de Kick
+      </Boton>
+    </div>
+  </nav>
+</header>
+
+<style>
+  /* Al bajar, una línea separa la barra de lo que pasa por debajo. */
+  @supports (animation-timeline: scroll()) {
+    .cabecera {
+      animation: separar linear both;
+      animation-timeline: scroll();
+      animation-range: 0 5rem;
+    }
+  }
+
+  @keyframes separar {
+    from {
+      box-shadow: 0 1px transparent;
+    }
+    to {
+      box-shadow: 0 1px var(--color-filo);
+    }
+  }
+
+  :global(html:has(#menu:popover-open)) {
+    overflow: hidden;
+  }
+
+  .marca img {
+    transition: rotate 0.3s var(--salida);
+  }
+
+  .marca:hover img {
+    rotate: -6deg;
+  }
+
+  .enlace {
+    position: relative;
+    color: var(--color-niebla);
+    transition: color 0.2s;
+  }
+
+  .enlace::after {
+    content: '';
+    position: absolute;
+    inset: auto -0.25rem -0.5rem;
+    height: 4px;
+    background: var(--color-neon);
+    transform: skewX(-40deg) scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--salida);
+  }
+
+  .enlace:hover,
+  .enlace[aria-current] {
+    color: var(--color-blanco);
+  }
+
+  .enlace:hover::after,
+  .enlace[aria-current]::after {
+    transform: skewX(-40deg);
+  }
+
+  .menu {
+    opacity: 0;
+    translate: 0 -1rem;
+    transition:
+      opacity 0.2s,
+      translate 0.25s var(--salida),
+      display 0.25s allow-discrete,
+      overlay 0.25s allow-discrete;
+  }
+
+  .menu:popover-open {
+    opacity: 1;
+    translate: 0;
+  }
+
+  @starting-style {
+    .menu:popover-open {
+      opacity: 0;
+      translate: 0 -1rem;
+    }
+  }
+
+  .menu [aria-current] {
+    color: var(--color-neon);
+  }
+</style>
+
+<script>
+  // Los enlaces a una sección de la misma página no recargan, así que hay que cerrar el menú.
+  const menu = document.getElementById('menu');
+  menu?.addEventListener('click', ({ target }) => {
+    if (target instanceof Element && target.closest('a')) menu.hidePopover();
+  });
+</script>

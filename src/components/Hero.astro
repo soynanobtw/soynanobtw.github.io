@@ -1,0 +1,220 @@
+---
+import { kick, ruta } from '../data/sitio';
+import Boton from './Boton.astro';
+import Icono from './Icono.astro';
+import IconoRed from './IconoRed.astro';
+import Letras from './Letras.astro';
+import Ninja from './Ninja.astro';
+---
+
+<section class="hero">
+  <div class="losa" aria-hidden="true"></div>
+
+  <div class="marco cuadro">
+    <div class="texto">
+      <h1>
+        <span class="sr-only">SoyNanobtw</span>
+        <Letras class="letras" />
+      </h1>
+      <p class="font-titular text-blanco mt-6 text-3xl leading-tight font-extrabold italic sm:mt-8 sm:text-4xl">
+        El bot oficial de la comunidad
+      </p>
+      <p class="mt-4 max-w-[34rem] text-lg">
+        Da un rol, le pone fecha de salida y lo retira automáticamente cuando llega el día. Es de uso privado: trabaja
+        únicamente en el servidor de Discord de SoyNanobtw.
+      </p>
+      <div class="mt-8 flex flex-col gap-4 px-2 sm:flex-row sm:gap-6">
+        <Boton href={ruta('/#funcionalidades')}>Ver funcionalidades</Boton>
+        <Boton href={kick.url} estilo="linea" externo>
+          <IconoRed trazo={kick.icono} class="size-5" />
+          Canal de Kick
+        </Boton>
+      </div>
+    </div>
+
+    <div class="retrato">
+      <Ninja class="figura" />
+      <ul class="etiquetas" aria-hidden="true">
+        <li><Icono nombre="gifter" class="size-6" /> GIFTER <span>15 días</span></li>
+        <li><Icono nombre="vip" class="size-6" /> VIP <span>1 mes</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: clip;
+  }
+
+  /* El borde de abajo sube hacia la derecha, como los cortes del banner. */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 4vw;
+    background: var(--color-noche);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  }
+
+  /* La losa verde y sus dos filos se dibujan de una vez, con el mismo ángulo. */
+  .losa {
+    position: absolute;
+    inset: auto -20% -10rem;
+    height: 33.5rem;
+    background: linear-gradient(
+      to bottom,
+      var(--color-acero) 0.75rem,
+      transparent 0.75rem 1.5rem,
+      var(--color-neon) 1.5rem 1.875rem,
+      transparent 1.875rem 3rem,
+      var(--color-neon) 3rem
+    );
+    transform: skewY(-9deg);
+    transform-origin: 50% calc(100% - 10rem);
+  }
+
+  .cuadro {
+    position: relative;
+    display: grid;
+  }
+
+  .texto {
+    padding-top: 2.5rem;
+  }
+
+  .letras {
+    width: min(100%, 43rem);
+    height: auto;
+    margin-left: -0.25rem;
+    animation: tajo 0.9s var(--salida) both;
+  }
+
+  .retrato {
+    display: grid;
+    justify-items: center;
+    padding-top: 7.5rem;
+  }
+
+  .retrato :global(.figura) {
+    width: min(100%, 24rem);
+    height: auto;
+    animation: asomar 0.8s 0.1s var(--salida) both;
+  }
+
+  .etiquetas {
+    display: none;
+  }
+
+  @media (width >= 64rem) {
+    .hero {
+      min-height: min(calc(100svh - 5rem), 54rem);
+      display: grid;
+    }
+
+    .losa {
+      inset: 0 -20% 0 53%;
+      height: auto;
+      background: linear-gradient(
+        to right,
+        var(--color-acero) 1.25rem,
+        transparent 1.25rem 2.5rem,
+        var(--color-neon) 2.5rem 3rem,
+        transparent 3rem 4.75rem,
+        var(--color-neon) 4.75rem
+      );
+      transform: skewX(var(--corte));
+      transform-origin: center;
+    }
+
+    .cuadro {
+      grid-template-columns: 1.12fr 1fr;
+    }
+
+    .texto {
+      align-self: center;
+      padding-block: 3rem 6rem;
+    }
+
+    .retrato {
+      position: relative;
+      padding: 0;
+    }
+
+    .retrato :global(.figura) {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: auto;
+      max-width: none;
+      height: min(84%, 41rem, 47vw);
+      translate: -47% 0;
+    }
+  }
+
+  /* Dos roles con su plazo, junto a la cabeza del ninja. Solo donde hay sitio de sobra. */
+  @media (width >= 64rem) and (height >= 46rem) {
+    .etiquetas {
+      position: absolute;
+      top: 2.5rem;
+      right: 0;
+      display: grid;
+      justify-items: end;
+      gap: 0.75rem;
+    }
+
+    .etiquetas li {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.5rem;
+      font: italic 800 1.125rem/1.35 var(--font-titular);
+      color: var(--color-blanco);
+      animation: llegar 0.7s 0.55s var(--salida) both;
+    }
+
+    .etiquetas li + li {
+      margin-right: 6.5rem;
+      animation-delay: 0.7s;
+    }
+
+    .etiquetas li::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--color-noche);
+      transform: skewX(var(--corte));
+    }
+
+    .etiquetas span {
+      color: var(--color-neon);
+    }
+  }
+
+  /* Las letras aparecen de un corte, de izquierda a derecha. */
+  @keyframes tajo {
+    from {
+      clip-path: polygon(0 0, 0 0, -30% 100%, 0 100%);
+    }
+    to {
+      clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  @keyframes asomar {
+    from {
+      transform: translateY(18%);
+    }
+  }
+
+  @keyframes llegar {
+    from {
+      transform: translateX(8rem);
+      opacity: 0;
+    }
+  }
+</style>

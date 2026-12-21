@@ -1,0 +1,90 @@
+---
+layout: ../layouts/Legal.astro
+titulo: Términos y condiciones
+descripcion: 'Reglas de uso del bot de Discord de la comunidad SoyNanobtw: para qué sirve, cómo gestiona los roles temporales y qué puedes esperar de él.'
+imagen: terminos.png
+fecha: '2026-12-21'
+resumen:
+  - El bot da y retira roles temporales en el servidor de Discord de SoyNanobtw. No hace nada más.
+  - El panel es solo para el equipo del servidor. El bot es gratis y tú no tienes que instalar nada.
+  - Es un proyecto independiente, hecho para la comunidad. Puede fallar o estar apagado, y no está afiliado a Discord ni a Kick.
+escribir: 'Para soporte, errores en un rol, dudas sobre estos términos o avisos de uso indebido, escríbenos por mensaje directo en Instagram.'
+---
+
+## Introducción
+
+Estos términos regulan el uso del bot de Discord de la comunidad SoyNanobtw («el bot»). Lo gestiona la persona que administra esa comunidad, a la que aquí llamamos «SoyNanobtw» o «nosotros».
+
+El bot es de uso privado: trabaja únicamente en el servidor de Discord de SoyNanobtw y no se ofrece para otros servidores.
+
+## Aceptación de los términos
+
+Aceptas estos términos al usar el panel del bot o al conservar un rol gestionado por él. Si no estás de acuerdo, pide que te lo retiremos por nuestro [contacto](#contacto).
+
+Este acuerdo es solo entre tú y SoyNanobtw. Discord no forma parte de él y no responde por el bot. Como el bot funciona dentro de Discord, también debes cumplir sus [Condiciones del servicio](https://discord.com/terms) y sus [Directivas de la comunidad](https://discord.com/guidelines). Si algo de estos términos las contradice, prevalecen las de Discord.
+
+Para usar el bot debes tener la edad mínima que Discord exige en tu país, que nunca es inferior a 13 años.
+
+## Finalidad del bot
+
+El bot sirve para una sola cosa: dar roles con fecha de retiro a miembros del servidor y quitarlos cuando llega esa fecha. Hoy gestiona cuatro roles: OG, VIP, SUBSCRIPTORES y GIFTER.
+
+SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en el canal de Kick de SoyNanobtw. El bot no está conectado a Kick ni comprueba suscripciones o regalos: cada rol lo asigna a mano una persona del equipo. Tampoco vende nada ni procesa pagos.
+
+## Condiciones de uso
+
+- El panel es para el equipo del servidor. Solo responde a quien tiene en Discord el permiso «Gestionar roles», y solo le deja cambiar roles que estén por debajo del suyo.
+- Usar el bot es gratis. Lo que compres en Kick o en cualquier otra plataforma se rige por las condiciones de esa plataforma.
+- El bot debe usarse de acuerdo con la ley, las normas de Discord y las del servidor.
+
+## Gestión de roles temporales
+
+- **Asignación.** Una persona del equipo elige el miembro, el rol y el día en que se le quita. Decidir quién recibe un rol, y por cuánto tiempo, corresponde al equipo y no al bot.
+- **Retiro.** El bot quita el rol al empezar el día elegido: a las 00:00, hora central de Estados Unidos, con un margen de un minuto aproximadamente. Si en ese momento está apagado, sin conexión o sin permiso, lo quita en cuanto puede.
+- **Cambio de fecha.** El equipo puede cambiar el día de retiro. La fecha nueva sustituye a la anterior.
+- **Retiro anticipado.** El equipo puede quitar un rol antes de su fecha.
+- **Roles sin fecha.** El bot solo retira por su cuenta los roles a los que el equipo ha puesto fecha en el panel.
+- **Sin avisos.** El bot no te escribe cuando recibes o pierdes un rol.
+- **Sin valor económico.** Un rol es un reconocimiento dentro del servidor. No puedes venderlo, transferirlo ni canjearlo por dinero.
+
+## Responsabilidades de los usuarios
+
+Si tienes un rol gestionado por el bot:
+
+- Cumple las normas del servidor y las de Discord.
+- Avísanos si crees que tu rol o su fecha están mal.
+
+Si formas parte del equipo y usas el panel:
+
+- Comprueba el miembro, el rol y la fecha antes de confirmar.
+- Usa el panel solo para gestionar los roles de la comunidad.
+- Protege tu cuenta de Discord: quien entre en ella podría usar el panel.
+
+## Uso indebido del bot
+
+No está permitido:
+
+- Intentar usar el panel sin permiso o saltarse sus límites.
+- Atacar el bot, saturarlo, aprovechar un fallo o intentar acceder a sus credenciales o a sus datos.
+- Usarlo para acosar, discriminar o perjudicar a otras personas.
+- Hacerse pasar por SoyNanobtw o por el bot.
+
+Quien lo haga puede perder sus roles, el acceso al panel o el acceso al servidor. Si ves un uso indebido o un problema con el bot, avísanos por nuestro [contacto](#contacto). Revisamos todos los avisos y tomamos las medidas que correspondan.
+
+## Disponibilidad del servicio
+
+El bot funciona en el PC de la persona que lo administra, no en un servicio de alojamiento profesional. Puede estar apagado, sin conexión o en mantenimiento, y no garantizamos un horario. También puede dejar de funcionar por causas ajenas, como una caída o un cambio de Discord.
+
+Podemos modificar, pausar o cerrar el bot en cualquier momento.
+
+## Limitaciones de responsabilidad
+
+El bot se ofrece gratis y tal como está, sin garantía de que funcione siempre o sin errores. Hasta donde lo permita la ley, SoyNanobtw no responde de los daños que cause usarlo o no poder usarlo, por ejemplo si un rol se retira antes o después de lo previsto. Si eso ocurre, escríbenos: el equipo puede corregirlo a mano.
+
+Nada de lo anterior limita los derechos que la ley te reconoce y a los que no puedes renunciar.
+
+El bot es un proyecto independiente. No está afiliado a Discord ni a Kick, y ninguna de las dos lo patrocina ni lo respalda.
+
+## Modificaciones de los términos
+
+Podemos actualizar estos términos, por ejemplo si el bot cambia. Publicaremos la versión nueva en esta página con su fecha de actualización. Si después sigues usando el bot o conservas un rol gestionado por él, aceptas la versión nueva.

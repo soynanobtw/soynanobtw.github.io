@@ -1,0 +1,124 @@
+---
+import Icono from './Icono.astro';
+
+const roles = [
+  { nombre: 'OG', icono: 'og' },
+  { nombre: 'VIP', icono: 'vip' },
+  { nombre: 'SUBSCRIPTORES', icono: 'subs' },
+  { nombre: 'GIFTER', icono: 'gifter' },
+] as const;
+---
+
+<section id="roles" class="pt-28 sm:pt-40">
+  <div class="marco grid gap-x-16 gap-y-5 lg:grid-cols-2 lg:items-end">
+    <h2 class="text-5xl sm:text-6xl">Los cuatro roles que gestiona</h2>
+    <p class="max-w-[34rem] text-lg">
+      SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en Kick. El bot no está conectado a
+      Kick: cada rol lo asigna a mano una persona del equipo.
+    </p>
+  </div>
+
+  <ul class="marco losas">
+    {
+      roles.map(({ nombre, icono }) => (
+        <li class="losa">
+          <div class="dentro">
+            <Icono nombre={icono} class="emblema" />
+            <h3 class="nombre">{nombre}</h3>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .losas {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 3rem;
+  }
+
+  .losa {
+    --uno: var(--color-neon);
+    --dos: var(--color-blanco);
+    --fondo: var(--color-carbon);
+    overflow: clip;
+    background: var(--color-carbon);
+    transition:
+      background-color 0.25s,
+      box-shadow 0.25s;
+  }
+
+  .losa:hover {
+    --uno: var(--color-noche);
+    --tres: #0d5c00;
+    --fondo: var(--color-neon);
+    background: var(--color-neon);
+    box-shadow: 0 0 3.5rem rgb(57 255 20 / 0.22);
+  }
+
+  .dentro {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 5vw, 1.5rem);
+    padding: 1.25rem clamp(1.25rem, 5vw, 1.5rem);
+  }
+
+  .dentro :global(.emblema) {
+    width: 4.500rem;
+    height: 4.500rem;
+    transition: scale 0.35s var(--salida);
+  }
+
+  .losa:hover :global(.emblema) {
+    scale: 1.08;
+  }
+
+  .nombre {
+    font-size: clamp(1.25rem, 6.6vw, 1.75rem);
+    transition: color 0.25s;
+  }
+
+  .losa:hover .nombre {
+    color: var(--color-noche);
+  }
+
+  @media (width >= 40rem) {
+    .losas {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* En pantallas anchas, las cuatro losas se inclinan y se leen de un vistazo. */
+  @media (width >= 64rem) {
+    .losas {
+      grid-template-columns: repeat(4, 1fr);
+      padding-inline: 3.5rem;
+    }
+
+    .losa {
+      transform: skewX(var(--corte));
+    }
+
+    .dentro {
+      flex-direction: column;
+      justify-content: space-between;
+      height: 21rem;
+      padding: 3rem 1rem 2rem;
+      transform: skewX(calc(var(--corte) * -1));
+    }
+
+    /* Cada pieza se mueve hacia donde queda el centro de la losa a su altura. */
+    .dentro :global(.emblema) {
+      width: 9rem;
+      height: 9rem;
+      translate: 1.25rem;
+    }
+
+    .nombre {
+      font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+      translate: -2.5rem;
+    }
+  }
+</style>
