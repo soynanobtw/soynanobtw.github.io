@@ -52,7 +52,7 @@ El bot no recibe los mensajes que escribes en el servidor ni tus mensajes privad
 
 Usamos estos datos únicamente para:
 
-- Dar roles y, en los temporales, cambiar su duración y retirarlos.
+- Dar roles y, en los temporales, cambiar o extender su duración y retirarlos.
 - Mostrar en el panel los roles que se han dado desde él.
 - Comprobar que quien usa el panel tiene permiso.
 - Detectar y corregir fallos.
@@ -73,11 +73,11 @@ Discord identifica cada cuenta, servidor, rol, canal y mensaje con un número, s
 | ID del servidor            | Saber en qué servidor tiene que actuar                                      |
 | ID del canal y del mensaje | Encontrar el panel después de un reinicio. No identifican a ninguna persona |
 
-El nombre de usuario es el que tenías cuando se te dio el rol o se cambió su duración. Si te lo cambias en Discord, el registro conserva el anterior.
+El nombre de usuario es el que tenías cuando se te dio el rol o cuando se cambió o extendió su duración. Si te lo cambias en Discord, el registro conserva el anterior.
 
 ## Fechas de asignación y vencimiento
 
-El bot guarda la fecha y la hora en que debe quitarte un rol temporal. Si el equipo cambia la duración, la fecha nueva sustituye a la anterior.
+El bot guarda la fecha y la hora en que debe quitarte un rol temporal. Si el equipo cambia o extiende la duración, la fecha nueva sustituye a la anterior.
 
 GIFTER no vence, así que no tiene fecha que guardar. Las fechas que tenía cuando era temporal se borraron al hacerse permanente, y el rol se conservó.
 
@@ -91,7 +91,7 @@ Los roles temporales dados desde el panel también aparecen en el mensaje del pa
 
 ## Tiempo de conservación de los datos
 
-- **Hasta que el bot te quita el rol.** Lo hace en la fecha de retiro, o antes si el equipo lo quita desde el panel, y entonces borra el registro. El panel admite duraciones de hasta 24 meses.
+- **Hasta que el bot te quita el rol.** Lo hace en la fecha de retiro, o antes si el equipo lo quita desde el panel, y entonces borra el registro. Cada duración que se elige en el panel es de hasta 24 meses; si el equipo extiende el rol, se suma a la fecha que ya tenía y el registro dura hasta la nueva.
 - **Si pierdes el rol de otra forma.** Si te lo quitan a mano en Discord, sales del servidor o el rol deja de existir, el registro se conserva hasta la fecha de retiro.
 - **Si en esa fecha el bot no puede actuar.** Si está apagado, sin conexión, sin permiso o fuera del servidor, el registro se conserva hasta que pueda.
 - **Copias de seguridad.** El bot conserva las copias de los 7 últimos días en que estuvo en marcha y borra las más antiguas. Un registro borrado sigue en las copias de los días anteriores hasta que estas se borran: si el bot funciona a diario, en una semana como mucho. Si nos pides que borremos tus datos, los quitamos también de las copias.

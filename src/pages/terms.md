@@ -43,6 +43,7 @@ SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en 
 - **Duración.** Los meses son de calendario: un mes después del 31 de enero es el 28 de febrero, o el 29 si el año es bisiesto.
 - **Retiro.** El bot quita los roles temporales al empezar el día de retiro: a las 00:00, hora de República Dominicana (UTC-4), con un margen de un minuto aproximadamente. Si en ese momento está apagado, sin conexión o sin permiso, lo quita en cuanto puede.
 - **Cambio de duración.** El equipo puede cambiar la duración de un rol temporal. Se cuenta desde ese día y la fecha nueva sustituye a la anterior.
+- **Extensión de duración.** Mientras un rol temporal no haya vencido, el equipo también puede extenderlo: la duración elegida se suma a la fecha de retiro que ya tenía, y el panel muestra la nueva antes de confirmar. Se puede extender más de una vez.
 - **Retiro anticipado.** El equipo puede quitar un rol temporal antes de su fecha.
 - **GIFTER.** Es un reconocimiento permanente: no tiene fecha de retiro y el bot no lo quita nunca, ni por su cuenta ni desde el panel. Si alguna vez hubiera que retirarlo, por ejemplo por un uso indebido, lo haría a mano una persona del equipo en Discord.
 - **Roles sin fecha.** El bot solo retira por su cuenta los roles a los que el equipo ha puesto fecha en el panel.

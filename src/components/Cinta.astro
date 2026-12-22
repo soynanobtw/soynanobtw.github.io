@@ -2,9 +2,10 @@
 /**
  * Demostración: la cinta es el tiempo que dura un rol y el corte, su retiro.
  * Los plazos, el menú de 1 a 24 meses y la forma de contar los días son los mismos que usa el bot.
+ * «Extender duración» suma el plazo elegido a la fecha de retiro que ya tenía, como el botón del bot.
  * GIFTER es permanente: su cinta no tiene corte ni fecha.
  */
-import { ChevronDown, FastForward, RotateCcw } from '@lucide/astro';
+import { CalendarPlus, ChevronDown, FastForward, RotateCcw } from '@lucide/astro';
 
 const fichas = [
   { campo: 'miembro', titulo: 'Miembro', opciones: ['Kunai', 'Katana', 'Sombra'], marcada: 'Kunai' },
@@ -90,10 +91,15 @@ const meses = Array.from({ length: 24 }, (_, i) => i + 1);
 
   <div class="marco mt-10 grid items-end gap-6 md:grid-cols-[1fr_auto] md:gap-12">
     <p class="resultado" aria-live="polite" data-resultado>Kunai tendrá VIP durante 1 mes.</p>
-    <button type="button" class="accion" data-accion hidden>
-      <span class="ida"><FastForward size={20} fill="currentColor" /> Adelantar hasta ese día</span>
-      <span class="vuelta"><RotateCcw size={20} /> Volver a empezar</span>
-    </button>
+    <div class="acciones">
+      <button type="button" class="accion" data-extender hidden>
+        <span><CalendarPlus size={20} /> Extender duración</span>
+      </button>
+      <button type="button" class="accion" data-accion hidden>
+        <span class="ida"><FastForward size={20} fill="currentColor" /> Adelantar hasta ese día</span>
+        <span class="vuelta"><RotateCcw size={20} /> Volver a empezar</span>
+      </button>
+    </div>
   </div>
 </form>
 
@@ -387,8 +393,19 @@ const meses = Array.from({ length: 24 }, (_, i) => i + 1);
     text-wrap: balance;
   }
 
-  .accion {
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
     justify-self: start;
+    gap: 0.25rem 2rem;
+  }
+
+  /* Un rol ya retirado no se extiende, igual que en el bot: hay que volver a empezar. */
+  .demo[data-retirado] [data-extender] {
+    display: none;
+  }
+
+  .accion {
     min-height: 3rem;
     font-weight: 700;
     color: var(--color-neon);
@@ -431,6 +448,7 @@ const meses = Array.from({ length: 24 }, (_, i) => i + 1);
     const rotulo = demo.querySelector('[data-rotulo]')!;
     const resultado = demo.querySelector('[data-resultado]')!;
     const accion = demo.querySelector<HTMLButtonElement>('[data-accion]')!;
+    const extender = demo.querySelector<HTMLButtonElement>('[data-extender]')!;
     const menu = demo.querySelector<HTMLSelectElement>('[data-meses-menu]')!;
     const plazos = [...demo.querySelectorAll<HTMLInputElement>('[name="plazo"]')];
 
@@ -440,27 +458,37 @@ const meses = Array.from({ length: 24 }, (_, i) => i + 1);
       .format(new Date())
       .split('-')
       .map(Number);
+    const hoy = new Date(Date.UTC(anio, mes - 1, dia));
 
-    const fechaDe = (meses: number, dias: number) => {
-      const destino = mes - 1 + meses;
-      const ultimo = new Date(Date.UTC(anio, destino + 1, 0)).getUTCDate();
-      return new Date(Date.UTC(anio, destino, Math.min(dia, ultimo) + dias));
+    const sumar = (desde: Date, meses: number, dias: number) => {
+      const destino = desde.getUTCMonth() + meses;
+      const ultimo = new Date(Date.UTC(desde.getUTCFullYear(), destino + 1, 0)).getUTCDate();
+      return new Date(Date.UTC(desde.getUTCFullYear(), destino, Math.min(desde.getUTCDate(), ultimo) + dias));
     };
+    const fechaDe = (meses: number, dias: number) => sumar(hoy, meses, dias);
 
-    // Dónde acaba la cinta: en la columna del atajo, o entre dos columnas para los meses que no tienen
+    // Con «Extender duración», la fecha de retiro sale de la que ya tenía, no de hoy. Se olvida al cambiar
+    // de miembro, de rol o de plazo, y al volver a empezar.
+    let extendida: Date | null = null;
+    let anterior = hoy;
+
+    // Dónde acaba la cinta: en la columna del atajo, o entre dos columnas para las duraciones que no tienen
     // atajo. De 6 meses en adelante, al final.
     const columnas = [7, 15, 30.44, 91.31, 182.62];
-    const hasta = (meses: number) => {
-      const dias = meses * 30.44;
+    const hastaDias = (dias: number) => {
       const despues = columnas.findIndex((c) => c >= dias);
       if (despues < 0) return 5;
       if (despues === 0) return 1;
       const [a, b] = [columnas[despues - 1], columnas[despues]];
       return despues + (dias - a) / (b - a);
     };
+    const hasta = (meses: number) => hastaDias(meses * 30.44);
 
     const escribir = (fecha: Date, formato: Intl.DateTimeFormatOptions) =>
       new Intl.DateTimeFormat('es', { timeZone: 'UTC', ...formato }).format(fecha);
+    const completa = (fecha: Date) => escribir(fecha, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const plazoEnTexto = (meses: number, dias: number) =>
+      meses ? (meses === 1 ? '1 mes' : `${meses} meses`) : `${dias} días`;
 
     const elegido = () => {
       const marcado = plazos.find((plazo) => plazo.checked);
@@ -483,11 +511,15 @@ const meses = Array.from({ length: 24 }, (_, i) => i + 1);
         return;
       }
       const { meses, dias, n } = elegido();
-      demo.style.setProperty('--n', String(n));
-      const fecha = fechaDe(meses, dias);
-      resultado.textContent = demo.hasAttribute('data-retirado')
-        ? `${escribir(fecha, { day: 'numeric', month: 'long' })}, 00:00. El bot le ha quitado ${rol} a ${miembro}.`
-        : `${miembro} tendrá ${rol} y se le quitará el ${escribir(fecha, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, a las 00:00.`;
+      const fecha = extendida ?? fechaDe(meses, dias);
+      demo.style.setProperty('--n', String(extendida ? hastaDias((fecha.getTime() - hoy.getTime()) / 864e5) : n));
+      if (demo.hasAttribute('data-retirado')) {
+        resultado.textContent = `${escribir(fecha, { day: 'numeric', month: 'long' })}, 00:00. El bot le ha quitado ${rol} a ${miembro}.`;
+      } else if (extendida) {
+        resultado.textContent = `${miembro} tendrá ${rol} hasta el ${completa(fecha)}, a las 00:00: se extendió ${plazoEnTexto(meses, dias)} desde el ${escribir(anterior, { day: 'numeric', month: 'long' })}.`;
+      } else {
+        resultado.textContent = `${miembro} tendrá ${rol} y se le quitará el ${completa(fecha)}, a las 00:00.`;
+      }
     };
 
     for (const plazo of plazos) {
@@ -508,15 +540,22 @@ const meses = Array.from({ length: 24 }, (_, i) => i + 1);
         menu.value = target.dataset.dias === '0' ? String(target.dataset.meses) : '';
       }
       demo.removeAttribute('data-retirado');
+      extendida = null;
+      contar();
+    });
+    extender.addEventListener('click', () => {
+      const { meses, dias } = elegido();
+      anterior = extendida ?? fechaDe(meses, dias);
+      extendida = sumar(anterior, meses, dias);
       contar();
     });
     accion.addEventListener('click', () => {
-      demo.toggleAttribute('data-retirado');
+      if (!demo.toggleAttribute('data-retirado')) extendida = null;
       contar();
     });
     // Al volver atrás, algunos navegadores recuerdan lo que estaba marcado.
     addEventListener('pageshow', contar);
-    accion.hidden = false;
+    accion.hidden = extender.hidden = false;
     contar();
   }
 </script>
