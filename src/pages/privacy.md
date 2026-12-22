@@ -5,10 +5,11 @@ descripcion: 'Qué datos guarda el bot de Discord de la comunidad SoyNanobtw, pa
 imagen: privacidad.png
 fecha: '2026-12-22'
 resumen:
-  - 'Si te dan un rol temporal, el bot guarda lo necesario para quitártelo a tiempo y mostrarte en la lista del panel: tu ID y tu nombre de usuario de Discord, el rol y la fecha de retiro. De GIFTER, que es permanente, no guarda ningún registro.'
-  - Lo guarda cifrado en el PC de la persona que administra el bot, sin subirlo a ninguna nube.
+  - 'Si te dan un rol temporal, el bot guarda lo necesario para quitártelo a tiempo y mostrarte en la lista del panel: tu ID y tu nombre de usuario de Discord, el rol y la fecha de retiro. De GIFTER, que es permanente, no guarda fecha de retiro.'
+  - 'Además, guarda durante 90 días un historial de lo que se hace con los roles: qué rol, a quién, quién lo hizo y cuándo. En él no hay nombres, solo los ID de Discord, y solo lo ve el equipo que gestiona los roles.'
+  - Lo guarda todo cifrado en el PC de la persona que administra el bot, sin subirlo a ninguna nube.
   - No lee tus mensajes, no vende tus datos y no los usa para publicidad.
-  - Tu registro se borra cuando el bot te quita el rol, y las copias de seguridad lo conservan unos días más. También puedes pedir que lo borremos antes.
+  - 'Tu registro se borra cuando el bot te quita el rol, y el historial, a los 90 días. Las copias de seguridad los conservan unos días más. También puedes pedir que los borremos antes.'
 escribir: 'Para preguntas sobre tus datos, o para pedir que los corrijamos o los borremos, escríbenos por mensaje directo en Instagram.'
 ---
 
@@ -16,7 +17,7 @@ escribir: 'Para preguntas sobre tus datos, o para pedir que los corrijamos o los
 
 Esta política explica qué datos usa el bot de Discord de la comunidad SoyNanobtw («el bot»), para qué y durante cuánto tiempo. También se aplica a esta página web.
 
-La persona que administra la comunidad SoyNanobtw es la responsable de esos datos. Cuando aquí decimos «nosotros», nos referimos a ella. El equipo del servidor la ayuda a gestionar los roles y puede ver la lista del panel.
+La persona que administra la comunidad SoyNanobtw es la responsable de esos datos. Cuando aquí decimos «nosotros», nos referimos a ella. El equipo del servidor la ayuda a gestionar los roles y puede ver la lista del panel y el historial.
 
 Discord trata tus datos por su cuenta, según su propia [Política de privacidad](https://discord.com/privacy).
 
@@ -26,13 +27,28 @@ Toda la información le llega a través de Discord.
 
 ### Lo que guarda
 
-Cuando el equipo te da un rol temporal desde el panel, el bot crea un registro con tu ID de usuario, tu nombre de usuario, el rol, el servidor y la fecha en que debe quitártelo. GIFTER es permanente y no tiene fecha, así que al darlo no se crea ningún registro. También guarda en qué canal y mensaje está el panel.
+Cuando el equipo te da un rol temporal desde el panel, el bot crea un registro con tu ID de usuario, tu nombre de usuario, el rol, el servidor y la fecha en que debe quitártelo. GIFTER es permanente y no tiene fecha, así que al darlo no se crea ese registro. También guarda en qué canal y mensaje está el panel.
+
+### El historial de los roles
+
+El bot también lleva un historial de lo que se hace con los roles. Cada entrada dice:
+
+- Qué se hizo: dar un rol, cambiar o extender su duración, quitarlo desde el panel, dar GIFTER o el retiro del bot al llegar la fecha.
+- El rol, el servidor y a quién se le hizo, con sus ID.
+- Quién lo hizo, con su ID, o que fue el bot.
+- Cuándo, y las fechas de retiro de antes y de después, si las había.
+- Si no se pudo hacer, el motivo, por ejemplo que Discord no lo permitió.
+
+El historial no guarda nombres ni mensajes, solo esos ID, fechas y motivos. El equipo ve los nombres porque Discord los muestra al consultarlo.
+
+Empezó vacío al ponerse en marcha. Lo que se hizo antes no se registró, y el bot no lo reconstruye.
 
 ### Lo que usa en el momento y no guarda
 
 - Tu ficha de miembro del servidor, con datos como tu nombre, tu apodo, tu avatar, tus roles y tu fecha de entrada. Discord se la envía cuando el equipo te elige en el panel y cuando el bot te da o te quita un rol.
 - El miembro, el rol y la duración que se eligen en el panel, y el resultado del último cambio. Se ven en él hasta que se usa de nuevo, se pulsa «Limpiar» o pasan unos 10 minutos.
-- El ID, los permisos y los roles de quien usa el panel, para comprobar que puede hacerlo. Su nombre se usa en las anotaciones que se explican abajo.
+- Los permisos y los roles de quien usa el panel o consulta el historial, para comprobar que puede hacerlo. Su ID queda en el historial cuando cambia un rol, y su nombre solo en las anotaciones que se explican abajo.
+- Los filtros y la página que alguien del equipo elige al consultar el historial. Van en el propio mensaje de la consulta, que solo ve esa persona.
 - La información del servidor que Discord envía al conectarse: canales, roles, permisos y quién está en un canal de voz. Esto último no lo usa para nada.
 
 ### Lo que deja anotado
@@ -54,60 +70,66 @@ Usamos estos datos únicamente para:
 
 - Dar roles y, en los temporales, cambiar o extender su duración y retirarlos.
 - Mostrar en el panel los roles que se han dado desde él.
-- Comprobar que quien usa el panel tiene permiso.
+- Comprobar que quien usa el panel o consulta el historial tiene permiso.
+- Que el equipo pueda revisar quién hizo cada cambio de rol y cuándo, para resolver dudas o reclamaciones y detectar errores o abusos.
 - Detectar y corregir fallos.
 
 No los usamos para publicidad, para crear perfiles ni para entrenar sistemas de inteligencia artificial.
 
-Si te protege el Reglamento General de Protección de Datos de la Unión Europea, la base legal es nuestro interés legítimo en gestionar los roles de la comunidad.
+Si te protege el Reglamento General de Protección de Datos de la Unión Europea, la base legal es nuestro interés legítimo en gestionar los roles de la comunidad y en poder revisar cómo se gestionan.
 
 ## Identificadores de usuarios, servidores y roles
 
 Discord identifica cada cuenta, servidor, rol, canal y mensaje con un número, su ID. El bot guarda estos, junto con tu nombre de usuario:
 
-| Dato                       | Para qué lo usa                                                             |
-| -------------------------- | --------------------------------------------------------------------------- |
-| ID de usuario              | Saber a quién debe quitarle el rol                                          |
-| Nombre de usuario          | Reconocerte en la lista del panel                                           |
-| ID del rol                 | Saber qué rol debe quitar                                                   |
-| ID del servidor            | Saber en qué servidor tiene que actuar                                      |
-| ID del canal y del mensaje | Encontrar el panel después de un reinicio. No identifican a ninguna persona |
+| Dato                       | Para qué lo usa                                                                    |
+| -------------------------- | ---------------------------------------------------------------------------------- |
+| ID de usuario              | Saber a quién debe quitarle el rol, y a quién se le hizo cada cambio del historial |
+| Nombre de usuario          | Reconocerte en la lista del panel. No se guarda en el historial                    |
+| ID de quien hizo el cambio | Saber en el historial quién del equipo lo hizo                                     |
+| ID del rol                 | Saber qué rol debe quitar, y con qué rol se hizo cada cambio del historial         |
+| ID del servidor            | Saber en qué servidor tiene que actuar                                             |
+| ID del canal y del mensaje | Encontrar el panel después de un reinicio. No identifican a ninguna persona        |
 
 El nombre de usuario es el que tenías cuando se te dio el rol o cuando se cambió o extendió su duración. Si te lo cambias en Discord, el registro conserva el anterior.
 
 ## Fechas de asignación y vencimiento
 
-El bot guarda la fecha y la hora en que debe quitarte un rol temporal. Si el equipo cambia o extiende la duración, la fecha nueva sustituye a la anterior.
+El bot guarda la fecha y la hora en que debe quitarte un rol temporal. Si el equipo cambia o extiende la duración, la fecha nueva sustituye a la anterior en tu registro.
 
-GIFTER no vence, así que no tiene fecha que guardar. Las fechas que tenía cuando era temporal se borraron al hacerse permanente, y el rol se conservó.
+El historial guarda, durante 90 días, cuándo se te dio, cambió, extendió o quitó cada rol, con la fecha de retiro de antes y la de después. Las horas se muestran en la de República Dominicana. Esos momentos constan también en el registro de auditoría de Discord y, hasta que se cierra, en la ventana del programa.
 
-No guarda cuándo se te dio. Ese momento consta en el registro de auditoría de Discord y, hasta que se cierra, en la ventana del programa.
+GIFTER no vence, así que no tiene fecha de retiro que guardar. En el historial queda cuándo se dio y quién lo dio. Las fechas que tenía cuando era temporal se borraron al hacerse permanente, y el rol se conservó.
 
 ## Métodos de almacenamiento
 
-Los registros se guardan cifrados en una base de datos local (SQLite), en el PC de la persona que administra el bot. Cada día que el bot está en marcha, guarda además una copia de seguridad cifrada de esa base de datos en el mismo PC. Ni la base de datos ni las copias se suben a ninguna nube.
+Los registros y el historial se guardan cifrados, cada uno por separado, en una base de datos local (SQLite), en el PC de la persona que administra el bot. Cada día que el bot está en marcha, guarda además una copia de seguridad cifrada de los registros y otra del historial, en el mismo PC. Ni la base de datos ni las copias se suben a ninguna nube.
 
 Los roles temporales dados desde el panel también aparecen en el mensaje del panel, con el nombre de cada persona, el rol y la fecha de retiro. Ese mensaje está en Discord y lo puede ver quien tenga acceso a su canal.
+
+El historial no se publica en ningún canal. Quien tiene en Discord el permiso «Gestionar roles» puede consultarlo con el comando /historial, y la consulta solo la ve esa persona.
 
 ## Tiempo de conservación de los datos
 
 - **Hasta que el bot te quita el rol.** Lo hace en la fecha de retiro, o antes si el equipo lo quita desde el panel, y entonces borra el registro. Cada duración que se elige en el panel es de hasta 24 meses; si el equipo extiende el rol, se suma a la fecha que ya tenía y el registro dura hasta la nueva.
 - **Si pierdes el rol de otra forma.** Si te lo quitan a mano en Discord, sales del servidor o el rol deja de existir, el registro se conserva hasta la fecha de retiro.
 - **Si en esa fecha el bot no puede actuar.** Si está apagado, sin conexión, sin permiso o fuera del servidor, el registro se conserva hasta que pueda.
-- **Copias de seguridad.** El bot conserva las copias de los 7 últimos días en que estuvo en marcha y borra las más antiguas. Un registro borrado sigue en las copias de los días anteriores hasta que estas se borran: si el bot funciona a diario, en una semana como mucho. Si nos pides que borremos tus datos, los quitamos también de las copias.
+- **Historial.** Cada entrada se borra sola al cumplir 90 días. Las copias del historial se borran al cumplir 7 días, así que una entrada puede seguir en ellas hasta 7 días más. El bot hace esta limpieza al encenderse, antes incluso de conectarse a Discord, y después cada minuto, aunque Discord no responda. Si algo impide borrar una entrada o una copia, lo vuelve a intentar cada minuto; mientras tanto, esa entrada ya no aparece al consultar el historial. Restaurar una copia no recupera lo que ya había caducado.
+- **Copias de seguridad de los registros.** El bot conserva las copias de los 7 últimos días en que estuvo en marcha y borra las más antiguas. Un registro borrado sigue en las copias de los días anteriores hasta que estas se borran: si el bot funciona a diario, en una semana como mucho. Si alguna vez hay que restaurar una copia porque la base de datos se dañó, la base dañada se aparta y se borra a los 7 días.
+- **Si nos pides que borremos tus datos.** Los quitamos del registro, del historial y de todas las copias, sin esperar a esos plazos. Las copias que no se pueden revisar, por ejemplo porque están dañadas, se borran enteras.
 - **Registro de auditoría.** Discord conserva cada entrada 45 días.
 - **Ventana del programa.** Sus líneas se pierden al cerrarla.
 - **Si nos escribes.** Conservamos la conversación mientras haga falta para atenderte.
-- **Si cerramos el bot.** Borraremos la base de datos, sus copias de seguridad y el mensaje del panel.
+- **Si cerramos el bot.** Borraremos la base de datos, el historial, sus copias de seguridad y el mensaje del panel.
 
-Al borrar un registro pueden quedar restos que el bot ya no usa en los archivos de la base de datos, por ejemplo hasta que se reutiliza el espacio que ocupaba. Esos restos también están cifrados.
+Al borrar un registro o una entrada del historial, el bot sobrescribe con ceros el espacio que ocupaba en la base de datos, en lugar de dejarlo ahí hasta que se reutilice, así que no quedan restos que se puedan recuperar de ella. Lo que sigue en las copias de seguridad desaparece cuando estas se borran, en los plazos de arriba.
 
 ## Acceso y seguridad de la información
 
 - La base de datos y sus copias de seguridad están cifradas con AES-256-GCM.
 - La clave que las descifra se guarda aparte, en el Administrador de credenciales de Windows de ese PC.
 - Esos archivos solo pueden abrirlos la cuenta de Windows de la persona que administra el bot y los administradores de ese PC.
-- El panel solo responde a quien tiene en Discord el permiso «Gestionar roles».
+- El panel y el historial solo responden a quien tiene en Discord el permiso «Gestionar roles», y el bot lo vuelve a comprobar en cada clic.
 - La comunicación entre el bot y Discord viaja cifrada.
 
 Ningún sistema es infalible. Si alguien accediera a los datos sin autorización, avisaríamos a Discord y a las personas afectadas según exijan la ley y las normas de Discord.
@@ -116,7 +138,7 @@ Ningún sistema es infalible. Si alguien accediera a los datos sin autorización
 
 No vendemos los datos ni los compartimos con nadie, salvo en estos casos:
 
-- **Discord.** Recibe los cambios de rol, con su motivo, y lo que muestra el panel.
+- **Discord.** Recibe los cambios de rol, con su motivo, y lo que muestran el panel y las consultas del historial.
 - **La ley.** Si una autoridad nos obliga, entregaremos lo que la ley exija.
 
 Nuestro contacto es por mensaje directo en Instagram. Meta trata esas conversaciones según su [Política de privacidad](https://privacycenter.instagram.com/policy).
@@ -127,17 +149,30 @@ Esta página web está alojada en GitHub Pages. GitHub registra la dirección IP
 
 1. Escríbenos por nuestro [contacto](#contacto) y pide que borremos tus datos. Indica tu ID de usuario de Discord o, si no lo sabes, tu nombre de usuario actual y el que tenías cuando recibiste el rol. Si hace falta, te pediremos que confirmes que la cuenta es tuya.
 2. El equipo te quita el rol desde el panel y el bot borra tu registro en ese momento. Si ya no estás en el servidor o el rol ya no existe, lo borramos a mano. En los dos casos, lo borramos también de las copias de seguridad.
-3. Atendemos la solicitud sin demora injustificada, conforme a las políticas de Discord y a la legislación aplicable, y te avisamos cuando esté hecho.
+3. Borramos del historial, y de sus copias, todas las entradas sobre ti. Si formas parte del equipo, lee también el apartado siguiente.
+4. Atendemos la solicitud sin demora injustificada, conforme a las políticas de Discord y a la legislación aplicable, y te avisamos cuando esté hecho.
 
-Sin ese registro, el bot no puede saber cuándo quitarte el rol. Por eso, borrar tus datos implica perder el rol temporal. GIFTER no deja registro en el bot, así que puedes conservarlo.
+Primero se limpian las copias de seguridad y después la base de datos, para que ninguna copia que se restaure después pueda devolver lo borrado.
+
+Sin ese registro, el bot no puede saber cuándo quitarte el rol. Por eso, borrar tus datos implica perder el rol temporal. GIFTER no necesita registro para conservarse, así que puedes mantenerlo.
 
 Las anotaciones del registro de auditoría pertenecen a Discord y no podemos borrarlas. Desaparecen a los 45 días.
+
+### Si formas parte del equipo
+
+Si gestionas roles con el panel y nos pides que borremos tus datos:
+
+- Borramos tu registro, si tienes un rol temporal, y todas las entradas del historial sobre ti, como con cualquier otra persona.
+- Las entradas de lo que hiciste con los roles de otras personas no se borran, porque forman parte del historial de esas personas: dicen qué rol se les dio, cambió o quitó, y cuándo. En ellas quitamos tu ID y ponemos en su lugar una marca que solo dice que lo hizo «alguien que pidió borrar sus datos». No guardamos en ningún sitio a quién corresponde esa marca. Esas entradas se borran al cumplir 90 días, como las demás.
+- Hacemos lo mismo en todas las copias de seguridad del historial.
+- Si después vuelves a usar el panel, lo que hagas a partir de entonces se registra con tu ID, como el resto del equipo.
+- Las anotaciones del registro de auditoría de Discord incluyen tu nombre en los cambios de rol que hiciste desde el panel. No podemos borrarlas: siguen allí hasta que Discord las borra, a los 45 días. Hasta entonces, quien pueda consultar ese registro podría relacionar con ellas las entradas marcadas del historial.
 
 ## Derechos de los usuarios
 
 Puedes pedirnos, gratis y sin dar explicaciones:
 
-- Saber qué datos tuyos guarda el bot y recibir una copia.
+- Saber qué datos tuyos guarda el bot, también en el historial, y recibir una copia.
 - Corregirlos si están mal.
 - Borrarlos.
 - Que dejemos de usarlos o que no volvamos a asignarte roles con el bot.
