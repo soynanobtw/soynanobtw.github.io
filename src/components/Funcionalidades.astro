@@ -2,9 +2,9 @@
 import Cinta from './Cinta.astro';
 import Icono from './Icono.astro';
 
-/** Miembros inventados para enseñar cómo es la lista del panel. */
+/** Miembros inventados para enseñar cómo es la lista del panel. GIFTER no sale en ella: es permanente. */
 const activos = [
-  { miembro: 'Shuriken', rol: 'GIFTER', queda: 'mañana', largo: 24 },
+  { miembro: 'Shuriken', rol: 'OG', queda: 'mañana', largo: 24 },
   { miembro: 'Kunai', rol: 'VIP', queda: 'en 9 días', largo: 44 },
   { miembro: 'Katana', rol: 'SUBSCRIPTORES', queda: 'en 1 mes', largo: 68 },
   { miembro: 'Sombra', rol: 'OG', queda: 'en 5 meses', largo: 100 },
@@ -15,7 +15,7 @@ const detalles = [
     icono: 'renovar',
     titulo: 'Renovar o quitar antes',
     texto:
-      'Si la persona ya tiene el rol, basta con elegir otro día: la fecha nueva sustituye a la anterior. Y con «Quitar ahora», el rol se retira en el momento.',
+      'Si la persona ya tiene un rol temporal, basta con elegir otra duración: cuenta desde hoy y la fecha nueva sustituye a la anterior. Y con «Quitar ahora», el rol se retira en el momento.',
   },
   {
     icono: 'equipo',
@@ -42,8 +42,9 @@ const detalles = [
   <div class="marco">
     <h2 class="text-[clamp(2.25rem,13vw,3rem)] sm:text-6xl lg:text-7xl">Funcionalidades</h2>
     <p class="mt-5 max-w-[38rem] text-lg">
-      El equipo lo maneja desde un panel en un canal de Discord: elige un miembro, un rol y el día en que se le quita.
-      Prueba tú a cortar la cinta.
+      El equipo lo maneja desde un panel en un canal de Discord: elige un miembro, un rol y cuánto dura, de 7 días a 24
+      meses, y ve la fecha de retiro antes de confirmar. GIFTER no se elige por tiempo: es permanente. Prueba tú a
+      cortar la cinta.
     </p>
   </div>
 
@@ -54,8 +55,9 @@ const detalles = [
     <div>
       <h3 class="text-3xl sm:text-4xl">El rol se retira solo</h3>
       <p class="mt-4 max-w-[34rem] text-lg">
-        Cuando llega el día elegido, el bot quita el rol a las 00:00, hora de República Dominicana (UTC-4). Revisa
-        las fechas cada minuto y, si estuvo apagado, se pone al día en cuanto vuelve.
+        Cuando llega el día elegido, el bot quita el rol a las 00:00, hora de República Dominicana (UTC-4). Cuenta
+        meses de calendario, con febrero y los años bisiestos. Revisa las fechas cada minuto y, si estuvo apagado, se
+        pone al día en cuanto vuelve. GIFTER es la excepción: es permanente y el bot no lo quita nunca.
       </p>
     </div>
   </div>
@@ -64,8 +66,8 @@ const detalles = [
     <div>
       <h3 class="text-3xl sm:text-4xl">Se ve quién tiene qué, y hasta cuándo</h3>
       <p class="mt-4 max-w-[34rem] text-lg">
-        Debajo de los menús, el panel enseña los roles que se han dado desde él, con su fecha de retiro, en hora de
-        República Dominicana, y el tiempo que queda. Primero, lo que vence antes.
+        Debajo de los menús, el panel enseña los roles temporales que se han dado desde él, con su fecha de retiro, en
+        hora de República Dominicana, y el tiempo que queda. Primero, lo que vence antes.
       </p>
     </div>
     <figure>

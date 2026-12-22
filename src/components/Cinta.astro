@@ -1,9 +1,10 @@
 ---
 /**
  * Demostración: la cinta es el tiempo que dura un rol y el corte, su retiro.
- * Los plazos y la forma de contar los días son los mismos que usa el bot.
+ * Los plazos, el menú de 1 a 24 meses y la forma de contar los días son los mismos que usa el bot.
+ * GIFTER es permanente: su cinta no tiene corte ni fecha.
  */
-import { FastForward, RotateCcw } from '@lucide/astro';
+import { ChevronDown, FastForward, RotateCcw } from '@lucide/astro';
 
 const fichas = [
   { campo: 'miembro', titulo: 'Miembro', opciones: ['Kunai', 'Katana', 'Sombra'], marcada: 'Kunai' },
@@ -16,6 +17,7 @@ const plazos = [
   { texto: '3 meses', meses: 3, dias: 0 },
   { texto: '6 meses', meses: 6, dias: 0 },
 ];
+const meses = Array.from({ length: 24 }, (_, i) => i + 1);
 ---
 
 <form class="demo" data-demo>
@@ -45,8 +47,8 @@ const plazos = [
     </div>
   </div>
 
-  <fieldset class="marco">
-    <legend class="sr-only">Día en que se le quita</legend>
+  <fieldset class="marco" data-duracion>
+    <legend class="sr-only">Cuánto dura</legend>
     <div class="grid grid-cols-5">
       {
         plazos.map(({ texto, meses, dias }, i) => (
@@ -68,6 +70,22 @@ const plazos = [
         ))
       }
     </div>
+    <label class="meses">
+      <span>O elige de 1 a 24 meses</span>
+      <span class="desplegable">
+        <select name="meses" data-meses-menu>
+          <option value="" disabled hidden>Otra duración</option>
+          {
+            meses.map((n) => (
+              <option value={n} selected={n === 1}>
+                {n === 1 ? '1 mes' : `${n} meses`}
+              </option>
+            ))
+          }
+        </select>
+        <ChevronDown size={18} aria-hidden="true" />
+      </span>
+    </label>
   </fieldset>
 
   <div class="marco mt-10 grid items-end gap-6 md:grid-cols-[1fr_auto] md:gap-12">
@@ -83,6 +101,8 @@ const plazos = [
   .demo {
     --alto: 5.5rem;
     --n: 3;
+    /* La cinta de GIFTER sale por la derecha de la pantalla: lo que sobra se recorta aquí y no se puede desplazar. */
+    overflow-x: clip;
   }
 
   .demo:has([name='plazo'][value='0']:checked) {
@@ -134,7 +154,8 @@ const plazos = [
   }
 
   .ficha:has(:focus-visible),
-  .plazo:has(:focus-visible) {
+  .plazo:has(:focus-visible),
+  .desplegable:has(:focus-visible) {
     outline: 3px solid var(--color-neon);
     outline-offset: 4px;
   }
@@ -153,6 +174,19 @@ const plazos = [
     inset: 0 calc((5 - var(--n)) * 20%) 0 calc(50% - 50vw);
     clip-path: polygon(0 0, 100% 0, calc(100% - var(--alto) * 0.325) 100%, 0 100%);
     transition: right 0.6s var(--salida);
+  }
+
+  /* GIFTER es permanente: no se elige duración y la cinta sigue hasta el otro borde de la pantalla, sin corte ni final. */
+  .demo:has([name='rol'][value='GIFTER']:checked) .cinta,
+  .demo:has([name='rol'][value='GIFTER']:checked) .hueco {
+    right: calc(50% - 50vw - var(--alto));
+  }
+
+  .demo:has([name='rol'][value='GIFTER']:checked) .cinta::after,
+  .demo:has([name='rol'][value='GIFTER']:checked) .tajo,
+  .demo:has([name='rol'][value='GIFTER']:checked) [data-duracion],
+  .demo:has([name='rol'][value='GIFTER']:checked) .accion {
+    display: none;
   }
 
   .hueco {
@@ -278,6 +312,73 @@ const plazos = [
     background: currentColor;
   }
 
+  /* El menú de 1 a 24 meses, con la forma de las fichas. */
+  .meses {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem 1.1rem;
+    margin-top: 1rem;
+    padding-right: 0.35rem;
+    font-weight: 700;
+    color: var(--color-humo);
+  }
+
+  .desplegable {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-blanco);
+  }
+
+  .desplegable::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-acero);
+    transform: skewX(var(--corte));
+    transition: background-color 0.2s;
+  }
+
+  .desplegable:hover::before {
+    background: var(--color-filo);
+  }
+
+  .desplegable select {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0.6rem 2.75rem 0.6rem 1.35rem;
+    font: italic 800 1.0625rem/1.2 var(--font-titular);
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .desplegable select:focus {
+    outline: none;
+  }
+
+  .desplegable option {
+    background: var(--color-carbon);
+    color: var(--color-blanco);
+    font-style: normal;
+  }
+
+  .desplegable :global(svg) {
+    position: absolute;
+    right: 1.1rem;
+    color: var(--color-neon);
+    pointer-events: none;
+  }
+
+  /* Cuando la duración sale del menú y no de un atajo, el menú se marca como las columnas. */
+  .demo:not(:has([name='plazo']:checked)) .desplegable {
+    color: var(--color-neon);
+  }
+
   .resultado {
     min-height: 2.3em;
     max-width: 22em;
@@ -330,6 +431,7 @@ const plazos = [
     const rotulo = demo.querySelector('[data-rotulo]')!;
     const resultado = demo.querySelector('[data-resultado]')!;
     const accion = demo.querySelector<HTMLButtonElement>('[data-accion]')!;
+    const menu = demo.querySelector<HTMLSelectElement>('[data-meses-menu]')!;
     const plazos = [...demo.querySelectorAll<HTMLInputElement>('[name="plazo"]')];
 
     // Igual que el bot: hoy es el día de su zona horaria y, al sumar meses, el
@@ -339,21 +441,50 @@ const plazos = [
       .split('-')
       .map(Number);
 
-    const fechaDe = ({ dataset }: HTMLInputElement) => {
-      const destino = mes - 1 + Number(dataset.meses);
+    const fechaDe = (meses: number, dias: number) => {
+      const destino = mes - 1 + meses;
       const ultimo = new Date(Date.UTC(anio, destino + 1, 0)).getUTCDate();
-      return new Date(Date.UTC(anio, destino, Math.min(dia, ultimo) + Number(dataset.dias)));
+      return new Date(Date.UTC(anio, destino, Math.min(dia, ultimo) + dias));
+    };
+
+    // Dónde acaba la cinta: en la columna del atajo, o entre dos columnas para los meses que no tienen
+    // atajo. De 6 meses en adelante, al final.
+    const columnas = [7, 15, 30.44, 91.31, 182.62];
+    const hasta = (meses: number) => {
+      const dias = meses * 30.44;
+      const despues = columnas.findIndex((c) => c >= dias);
+      if (despues < 0) return 5;
+      if (despues === 0) return 1;
+      const [a, b] = [columnas[despues - 1], columnas[despues]];
+      return despues + (dias - a) / (b - a);
     };
 
     const escribir = (fecha: Date, formato: Intl.DateTimeFormatOptions) =>
       new Intl.DateTimeFormat('es', { timeZone: 'UTC', ...formato }).format(fecha);
 
+    const elegido = () => {
+      const marcado = plazos.find((plazo) => plazo.checked);
+      if (marcado) {
+        return { meses: Number(marcado.dataset.meses), dias: Number(marcado.dataset.dias), n: plazos.indexOf(marcado) + 1 };
+      }
+      const meses = Number(menu.value) || 1;
+      return { meses, dias: 0, n: hasta(meses) };
+    };
+
     const contar = () => {
       const datos = new FormData(demo);
       const miembro = datos.get('miembro');
       const rol = String(datos.get('rol'));
-      const fecha = fechaDe(plazos[Number(datos.get('plazo'))]);
       rotulo.textContent = rol;
+      // GIFTER es permanente: el estilo quita la duración, el corte y el botón de adelantar.
+      if (rol === 'GIFTER') {
+        demo.removeAttribute('data-retirado');
+        resultado.textContent = `${miembro} tendrá GIFTER de forma permanente. El bot no se lo quitará nunca.`;
+        return;
+      }
+      const { meses, dias, n } = elegido();
+      demo.style.setProperty('--n', String(n));
+      const fecha = fechaDe(meses, dias);
       resultado.textContent = demo.hasAttribute('data-retirado')
         ? `${escribir(fecha, { day: 'numeric', month: 'long' })}, 00:00. El bot le ha quitado ${rol} a ${miembro}.`
         : `${miembro} tendrá ${rol} y se le quitará el ${escribir(fecha, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, a las 00:00.`;
@@ -361,10 +492,21 @@ const plazos = [
 
     for (const plazo of plazos) {
       const fecha = plazo.parentElement!.querySelector('[data-fecha]')!;
-      fecha.textContent = escribir(fechaDe(plazo), { day: 'numeric', month: 'short' });
+      fecha.textContent = escribir(fechaDe(Number(plazo.dataset.meses), Number(plazo.dataset.dias)), {
+        day: 'numeric',
+        month: 'short',
+      });
     }
 
-    demo.addEventListener('change', () => {
+    demo.addEventListener('change', ({ target }) => {
+      if (target === menu) {
+        // Si esos meses tienen atajo, se marca; si no, la duración es la del menú.
+        for (const plazo of plazos) {
+          plazo.checked = plazo.dataset.dias === '0' && plazo.dataset.meses === menu.value;
+        }
+      } else if (target instanceof HTMLInputElement && target.name === 'plazo') {
+        menu.value = target.dataset.dias === '0' ? String(target.dataset.meses) : '';
+      }
       demo.removeAttribute('data-retirado');
       contar();
     });

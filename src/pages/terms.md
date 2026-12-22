@@ -1,11 +1,11 @@
 ---
 layout: ../layouts/Legal.astro
 titulo: Términos y condiciones
-descripcion: 'Reglas de uso del bot de Discord de la comunidad SoyNanobtw: para qué sirve, cómo gestiona los roles temporales y qué puedes esperar de él.'
+descripcion: 'Reglas de uso del bot de Discord de la comunidad SoyNanobtw: para qué sirve, cómo gestiona los roles temporales y el permanente, y qué puedes esperar de él.'
 imagen: terminos.png
 fecha: '2026-12-22'
 resumen:
-  - El bot da y retira roles temporales en el servidor de Discord de SoyNanobtw. No hace nada más.
+  - El bot da roles en el servidor de Discord de SoyNanobtw y retira los temporales cuando vencen. GIFTER es permanente. No hace nada más.
   - El panel es solo para el equipo del servidor. El bot es gratis y tú no tienes que instalar nada.
   - Es un proyecto independiente, hecho para la comunidad. Puede fallar o estar apagado, y no está afiliado a Discord ni a Kick.
 escribir: 'Para soporte, errores en un rol, dudas sobre estos términos o avisos de uso indebido, escríbenos por mensaje directo en Instagram.'
@@ -27,7 +27,7 @@ Para usar el bot debes tener la edad mínima que Discord exige en tu país, que 
 
 ## Finalidad del bot
 
-El bot sirve para una sola cosa: dar roles con fecha de retiro a miembros del servidor y quitarlos cuando llega esa fecha. Hoy gestiona cuatro roles: OG, VIP, SUBSCRIPTORES y GIFTER.
+El bot sirve para una sola cosa: dar roles a miembros del servidor y quitar los temporales cuando llega su fecha de retiro. Hoy gestiona cuatro roles: OG, VIP y SUBSCRIPTORES, que son temporales, y GIFTER, que es permanente.
 
 SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en el canal de Kick de SoyNanobtw. El bot no está conectado a Kick ni comprueba suscripciones o regalos: cada rol lo asigna a mano una persona del equipo. Tampoco vende nada ni procesa pagos.
 
@@ -37,12 +37,14 @@ SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en 
 - Usar el bot es gratis. Lo que compres en Kick o en cualquier otra plataforma se rige por las condiciones de esa plataforma.
 - El bot debe usarse de acuerdo con la ley, las normas de Discord y las del servidor.
 
-## Gestión de roles temporales
+## Gestión de los roles
 
-- **Asignación.** Una persona del equipo elige el miembro, el rol y el día en que se le quita. Decidir quién recibe un rol, y por cuánto tiempo, corresponde al equipo y no al bot.
-- **Retiro.** El bot quita el rol al empezar el día elegido: a las 00:00, hora de República Dominicana (UTC-4), con un margen de un minuto aproximadamente. Si en ese momento está apagado, sin conexión o sin permiso, lo quita en cuanto puede.
-- **Cambio de fecha.** El equipo puede cambiar el día de retiro. La fecha nueva sustituye a la anterior.
-- **Retiro anticipado.** El equipo puede quitar un rol antes de su fecha.
+- **Asignación.** Una persona del equipo elige el miembro, el rol y, si es temporal, cuánto dura: de 7 días a 24 meses. El panel muestra la fecha de retiro antes de confirmar. Decidir quién recibe un rol, y por cuánto tiempo, corresponde al equipo y no al bot.
+- **Duración.** Los meses son de calendario: un mes después del 31 de enero es el 28 de febrero, o el 29 si el año es bisiesto.
+- **Retiro.** El bot quita los roles temporales al empezar el día de retiro: a las 00:00, hora de República Dominicana (UTC-4), con un margen de un minuto aproximadamente. Si en ese momento está apagado, sin conexión o sin permiso, lo quita en cuanto puede.
+- **Cambio de duración.** El equipo puede cambiar la duración de un rol temporal. Se cuenta desde ese día y la fecha nueva sustituye a la anterior.
+- **Retiro anticipado.** El equipo puede quitar un rol temporal antes de su fecha.
+- **GIFTER.** Es un reconocimiento permanente: no tiene fecha de retiro y el bot no lo quita nunca, ni por su cuenta ni desde el panel. Si alguna vez hubiera que retirarlo, por ejemplo por un uso indebido, lo haría a mano una persona del equipo en Discord.
 - **Roles sin fecha.** El bot solo retira por su cuenta los roles a los que el equipo ha puesto fecha en el panel.
 - **Sin avisos.** El bot no te escribe cuando recibes o pierdes un rol.
 - **Sin valor económico.** Un rol es un reconocimiento dentro del servidor. No puedes venderlo, transferirlo ni canjearlo por dinero.
@@ -56,7 +58,7 @@ Si tienes un rol gestionado por el bot:
 
 Si formas parte del equipo y usas el panel:
 
-- Comprueba el miembro, el rol y la fecha antes de confirmar.
+- Comprueba el miembro, el rol y, si es temporal, la fecha de retiro antes de confirmar.
 - Usa el panel solo para gestionar los roles de la comunidad.
 - Protege tu cuenta de Discord: quien entre en ella podría usar el panel.
 

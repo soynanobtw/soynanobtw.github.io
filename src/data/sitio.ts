@@ -4,7 +4,7 @@ import { siInstagram, siKick, siTiktok } from 'simple-icons';
 export const sitio = {
   nombre: 'SoyNanobtw',
   descripcion:
-    'El bot oficial de la comunidad SoyNanobtw: da un rol en Discord, le pone fecha de salida y lo retira automáticamente cuando llega el día.',
+    'El bot oficial de la comunidad SoyNanobtw: da roles en Discord, pone fecha de salida a los temporales y los retira automáticamente cuando llega el día.',
 };
 
 export const redes = [

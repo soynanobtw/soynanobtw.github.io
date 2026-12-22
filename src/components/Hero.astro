@@ -20,8 +20,8 @@ import Ninja from './Ninja.astro';
         El bot oficial de la comunidad
       </p>
       <p class="mt-4 max-w-[34rem] text-lg">
-        Da un rol, le pone fecha de salida y lo retira automáticamente cuando llega el día. Es de uso privado: trabaja
-        únicamente en el servidor de Discord de SoyNanobtw.
+        Da un rol, le pone fecha de salida y lo retira automáticamente cuando llega el día; GIFTER, en cambio, es
+        permanente. Es de uso privado: trabaja únicamente en el servidor de Discord de SoyNanobtw.
       </p>
       <div class="mt-8 flex flex-col gap-4 px-2 sm:flex-row sm:gap-6">
         <Boton href={ruta('/#funcionalidades')}>Ver funcionalidades</Boton>
@@ -35,7 +35,7 @@ import Ninja from './Ninja.astro';
     <div class="retrato">
       <Ninja class="figura" />
       <ul class="etiquetas" aria-hidden="true">
-        <li><Icono nombre="gifter" class="size-6" /> GIFTER <span>15 días</span></li>
+        <li><Icono nombre="gifter" class="size-6" /> GIFTER <span>Permanente</span></li>
         <li><Icono nombre="vip" class="size-6" /> VIP <span>1 mes</span></li>
       </ul>
     </div>
@@ -153,7 +153,7 @@ import Ninja from './Ninja.astro';
     }
   }
 
-  /* Dos roles con su plazo, junto a la cabeza del ninja. Solo donde hay sitio de sobra. */
+  /* Dos roles con su duración, junto a la cabeza del ninja. Solo donde hay sitio de sobra. */
   @media (width >= 64rem) and (height >= 46rem) {
     .etiquetas {
       position: absolute;
