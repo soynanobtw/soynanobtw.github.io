@@ -334,7 +334,7 @@ const plazos = [
 
     // Igual que el bot: hoy es el día de su zona horaria y, al sumar meses, el
     // 31 de enero pasa al 28 (o 29) de febrero.
-    const [anio, mes, dia] = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' })
+    const [anio, mes, dia] = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santo_Domingo' })
       .format(new Date())
       .split('-')
       .map(Number);

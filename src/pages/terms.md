@@ -3,7 +3,7 @@ layout: ../layouts/Legal.astro
 titulo: Términos y condiciones
 descripcion: 'Reglas de uso del bot de Discord de la comunidad SoyNanobtw: para qué sirve, cómo gestiona los roles temporales y qué puedes esperar de él.'
 imagen: terminos.png
-fecha: '2026-12-21'
+fecha: '2026-12-22'
 resumen:
   - El bot da y retira roles temporales en el servidor de Discord de SoyNanobtw. No hace nada más.
   - El panel es solo para el equipo del servidor. El bot es gratis y tú no tienes que instalar nada.
@@ -40,7 +40,7 @@ SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en 
 ## Gestión de roles temporales
 
 - **Asignación.** Una persona del equipo elige el miembro, el rol y el día en que se le quita. Decidir quién recibe un rol, y por cuánto tiempo, corresponde al equipo y no al bot.
-- **Retiro.** El bot quita el rol al empezar el día elegido: a las 00:00, hora central de Estados Unidos, con un margen de un minuto aproximadamente. Si en ese momento está apagado, sin conexión o sin permiso, lo quita en cuanto puede.
+- **Retiro.** El bot quita el rol al empezar el día elegido: a las 00:00, hora de República Dominicana (UTC-4), con un margen de un minuto aproximadamente. Si en ese momento está apagado, sin conexión o sin permiso, lo quita en cuanto puede.
 - **Cambio de fecha.** El equipo puede cambiar el día de retiro. La fecha nueva sustituye a la anterior.
 - **Retiro anticipado.** El equipo puede quitar un rol antes de su fecha.
 - **Roles sin fecha.** El bot solo retira por su cuenta los roles a los que el equipo ha puesto fecha en el panel.
