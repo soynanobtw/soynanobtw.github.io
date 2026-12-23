@@ -3,10 +3,10 @@ layout: ../layouts/Legal.astro
 titulo: Términos y condiciones
 descripcion: 'Reglas de uso del bot de Discord de la comunidad SoyNanobtw: para qué sirve, cómo gestiona los roles temporales y el permanente, y qué puedes esperar de él.'
 imagen: terminos.png
-fecha: '2026-12-22'
+fecha: '2026-12-23'
 resumen:
-  - El bot da roles en el servidor de Discord de SoyNanobtw y retira los temporales cuando vencen. GIFTER es permanente. No hace nada más.
-  - El panel es solo para el equipo del servidor. El bot es gratis y tú no tienes que instalar nada.
+  - El bot da roles en el servidor de Discord de SoyNanobtw y retira los temporales cuando vencen. GIFTER es permanente. Si lo pides con /avisos, te escribe por privado sobre tus roles. No hace nada más.
+  - El panel es solo para el equipo del servidor; /avisos, para cualquier miembro. El bot es gratis y tú no tienes que instalar nada.
   - Es un proyecto independiente, hecho para la comunidad. Puede fallar o estar apagado, y no está afiliado a Discord ni a Kick.
 escribir: 'Para soporte, errores en un rol, dudas sobre estos términos o avisos de uso indebido, escríbenos por mensaje directo en Instagram.'
 ---
@@ -19,7 +19,7 @@ El bot es de uso privado: trabaja únicamente en el servidor de Discord de SoyNa
 
 ## Aceptación de los términos
 
-Aceptas estos términos al usar el panel del bot o al conservar un rol gestionado por él. Si no estás de acuerdo, pide que te lo retiremos por nuestro [contacto](#contacto).
+Aceptas estos términos al usar el panel del bot o /avisos, o al conservar un rol gestionado por él. Si no estás de acuerdo, pide que te lo retiremos por nuestro [contacto](#contacto).
 
 Este acuerdo es solo entre tú y SoyNanobtw. Discord no forma parte de él y no responde por el bot. Como el bot funciona dentro de Discord, también debes cumplir sus [Condiciones del servicio](https://discord.com/terms) y sus [Directivas de la comunidad](https://discord.com/guidelines). Si algo de estos términos las contradice, prevalecen las de Discord.
 
@@ -27,13 +27,14 @@ Para usar el bot debes tener la edad mínima que Discord exige en tu país, que 
 
 ## Finalidad del bot
 
-El bot sirve para una sola cosa: dar roles a miembros del servidor y quitar los temporales cuando llega su fecha de retiro. Hoy gestiona cuatro roles: OG, VIP y SUBSCRIPTORES, que son temporales, y GIFTER, que es permanente.
+El bot sirve para una sola cosa: dar roles a miembros del servidor y quitar los temporales cuando llega su fecha de retiro. Si lo pides, también te avisa por privado de lo que pasa con tus roles. Hoy gestiona cuatro roles: OG, VIP y SUBSCRIPTORES, que son temporales, y GIFTER, que es permanente.
 
 SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en el canal de Kick de SoyNanobtw. El bot no está conectado a Kick ni comprueba suscripciones o regalos: cada rol lo asigna a mano una persona del equipo. Tampoco vende nada ni procesa pagos.
 
 ## Condiciones de uso
 
 - El panel es para el equipo del servidor. Solo responde a quien tiene en Discord el permiso «Gestionar roles», y solo le deja cambiar roles que estén por debajo del suyo.
+- /avisos es para cualquier miembro del servidor. Cada persona solo ve y cambia sus propios avisos.
 - Usar el bot es gratis. Lo que compres en Kick o en cualquier otra plataforma se rige por las condiciones de esa plataforma.
 - El bot debe usarse de acuerdo con la ley, las normas de Discord y las del servidor.
 
@@ -47,7 +48,8 @@ SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en 
 - **Retiro anticipado.** El equipo puede quitar un rol temporal antes de su fecha.
 - **GIFTER.** Es un reconocimiento permanente: no tiene fecha de retiro y el bot no lo quita nunca, ni por su cuenta ni desde el panel. Si alguna vez hubiera que retirarlo, por ejemplo por un uso indebido, lo haría a mano una persona del equipo en Discord.
 - **Roles sin fecha.** El bot solo retira por su cuenta los roles a los que el equipo ha puesto fecha en el panel.
-- **Sin avisos.** El bot no te escribe cuando recibes o pierdes un rol.
+- **Avisos privados.** El bot no te escribe por privado salvo que actives los avisos con /avisos. Con ellos activados, te avisa cuando recibes un rol temporal, cuando cambian o extienden su duración, aproximadamente 24 horas antes de que venza y cuando vence y te lo retira; de GIFTER, solo cuando lo recibes. Si el equipo te quita un rol antes de tiempo, desde el panel o a mano, no te avisa. Puedes desactivarlos cuando quieras, con /avisos o con el botón de cualquier aviso. Si sales del servidor, el bot deja de escribirte y los desactiva.
+- **Los avisos solo informan.** Si no te llegan, por ejemplo porque cerraste los mensajes privados, el bot estaba apagado o Discord falló, el rol se da y se retira igual, en su fecha. El recordatorio sale una sola vez, aproximadamente 24 horas antes: entre 24 y 23 horas antes del vencimiento. Si el bot está apagado o sin conexión durante esa hora, ya no lo envía.
 - **Sin valor económico.** Un rol es un reconocimiento dentro del servidor. No puedes venderlo, transferirlo ni canjearlo por dinero.
 
 ## Responsabilidades de los usuarios

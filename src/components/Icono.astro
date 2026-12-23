@@ -4,7 +4,7 @@
  * --uno (principal), --dos (secundario) y --fondo (huecos).
  */
 interface Props {
-  nombre: 'renovar' | 'equipo' | 'aviso' | 'panel' | 'og' | 'vip' | 'subs' | 'gifter';
+  nombre: 'renovar' | 'equipo' | 'aviso' | 'panel' | 'campana' | 'interruptor' | 'og' | 'vip' | 'subs' | 'gifter';
   class?: string;
 }
 
@@ -46,6 +46,24 @@ const lado = ['og', 'vip', 'subs', 'gifter'].includes(nombre) ? 120 : 72;
         <path class="dos" d="M6 6h60v46L52 66H6z" />
         <path class="uno" d="M6 6h60v15H6z" />
         <path class="fondo" d="M38 28h9L34 59h-9z" />
+      </>
+    )
+  }
+  {
+    nombre === 'campana' && (
+      <>
+        <path class="uno" d="M36 2C21 2 12 14 12 28v15L4 56h64l-8-13V28C60 14 51 2 36 2z" />
+        <path class="fondo" d="M12 41h48v5H12z" />
+        <path class="dos" d="M26 60h20a10 10 0 0 1-20 0z" />
+      </>
+    )
+  }
+  {
+    nombre === 'interruptor' && (
+      <>
+        <rect class="uno" x="2" y="16" width="68" height="40" rx="20" />
+        <circle class="fondo" cx="50" cy="36" r="15" />
+        <circle class="dos" cx="50" cy="36" r="11" />
       </>
     )
   }

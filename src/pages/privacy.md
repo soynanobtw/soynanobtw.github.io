@@ -3,10 +3,11 @@ layout: ../layouts/Legal.astro
 titulo: Política de privacidad
 descripcion: 'Qué datos guarda el bot de Discord de la comunidad SoyNanobtw, para qué los usa, durante cuánto tiempo y cómo pedir que se borren.'
 imagen: privacidad.png
-fecha: '2026-12-22'
+fecha: '2026-12-23'
 resumen:
   - 'Si te dan un rol temporal, el bot guarda lo necesario para quitártelo a tiempo y mostrarte en la lista del panel: tu ID y tu nombre de usuario de Discord, el rol y la fecha de retiro. De GIFTER, que es permanente, no guarda fecha de retiro.'
   - 'Además, guarda durante 90 días un historial de lo que se hace con los roles: qué rol, a quién, quién lo hizo y cuándo. En él no hay nombres, solo los ID de Discord, y solo lo ve el equipo que gestiona los roles.'
+  - 'Los avisos privados de /avisos están desactivados hasta que tú los activas. Si los activas, guarda solo que lo hiciste, cuándo y qué recordatorios te envió. Lo borra en cuanto los desactivas y, si dejas el servidor, en aproximadamente un día.'
   - Lo guarda todo cifrado en el PC de la persona que administra el bot, sin subirlo a ninguna nube.
   - No lee tus mensajes, no vende tus datos y no los usa para publicidad.
   - 'Tu registro se borra cuando el bot te quita el rol, y el historial, a los 90 días. Las copias de seguridad los conservan unos días más. También puedes pedir que los borremos antes.'
@@ -43,9 +44,21 @@ El historial no guarda nombres ni mensajes, solo esos ID, fechas y motivos. El e
 
 Empezó vacío al ponerse en marcha. Lo que se hizo antes no se registró, y el bot no lo reconstruye.
 
+### Los avisos privados
+
+Con el comando /avisos, cualquier miembro del servidor puede pedir que el bot le escriba por mensaje privado cuando recibe un rol, cuando cambian o extienden su duración, aproximadamente 24 horas antes de que venza y cuando vence y se le retira. De GIFTER, solo cuando lo recibe. Están desactivados para todos hasta que cada persona pulsa «Activar avisos»: hasta entonces, el bot no le escribe.
+
+Si los activas, el bot guarda:
+
+- Tu ID de usuario, el ID del servidor y cuándo los activaste.
+- De cada recordatorio que te envía, el ID del rol y la fecha de retiro a la que se refiere, para no enviártelo dos veces aunque el bot se reinicie.
+
+No guarda tu nombre ni el texto de los avisos. Cada aviso dice qué pasó con tu rol, su nombre, su duración y sus fechas, en hora de República Dominicana, y trae un botón para desactivarlos.
+
 ### Lo que usa en el momento y no guarda
 
-- Tu ficha de miembro del servidor, con datos como tu nombre, tu apodo, tu avatar, tus roles y tu fecha de entrada. Discord se la envía cuando el equipo te elige en el panel y cuando el bot te da o te quita un rol.
+- Tu ficha de miembro del servidor, con datos como tu nombre, tu apodo, tu avatar, tus roles y tu fecha de entrada. Discord se la envía cuando el equipo te elige en el panel, cuando usas /avisos o sus botones y cuando el bot te da o te quita un rol. Si activaste los avisos, el bot también la pide antes de enviarte cada uno y una vez al día, para comprobar que sigues en el servidor y que aún tienes el rol del que te avisa.
+- Si activaste los avisos, el canal de mensajes privados entre el bot y tú, para enviártelos.
 - El miembro, el rol y la duración que se eligen en el panel, y el resultado del último cambio. Se ven en él hasta que se usa de nuevo, se pulsa «Limpiar» o pasan unos 10 minutos.
 - Los permisos y los roles de quien usa el panel o consulta el historial, para comprobar que puede hacerlo. Su ID queda en el historial cuando cambia un rol, y su nombre solo en las anotaciones que se explican abajo.
 - Los filtros y la página que alguien del equipo elige al consultar el historial. Van en el propio mensaje de la consulta, que solo ve esa persona.
@@ -53,7 +66,7 @@ Empezó vacío al ponerse en marcha. Lo que se hizo antes no se registró, y el 
 
 ### Lo que deja anotado
 
-- **En la ventana del programa.** Muestra quién dio o quitó cada rol, a quién y hasta cuándo, o que es permanente, además de los fallos. El bot no guarda esas líneas en ningún archivo.
+- **En la ventana del programa.** Muestra quién dio o quitó cada rol, a quién y hasta cuándo, o que es permanente, además de los fallos. De los avisos privados solo dice cuántas personas los tienen activados y qué aviso salió y de qué rol, sin decir a quién. El bot no guarda esas líneas en ningún archivo.
 - **En el registro de auditoría del servidor.** Es una función de Discord, y la ve quien tenga permiso para consultarla. Al darte un rol, el bot anota quién lo hizo desde el panel y la fecha de retiro, o que es permanente. Al quitártelo, anota quién lo hizo o que llegó la fecha.
 
 ### Lo que nos envías tú
@@ -62,7 +75,7 @@ Si nos escribes por Instagram, recibimos tu usuario y lo que nos cuentes. Lo usa
 
 ### Lo que no recopila
 
-El bot no recibe los mensajes que escribes en el servidor ni tus mensajes privados. Tampoco conoce tu correo, tu dirección IP, tus datos de pago ni tus cuentas de Kick, TikTok o Instagram.
+El bot no recibe los mensajes que escribes en el servidor ni tus mensajes privados, tampoco lo que contestes a sus avisos: de ellos solo le llegan los clics en sus botones. Tampoco conoce tu correo, tu dirección IP, tus datos de pago ni tus cuentas de Kick, TikTok o Instagram.
 
 ## Finalidad del tratamiento de los datos
 
@@ -72,24 +85,25 @@ Usamos estos datos únicamente para:
 - Mostrar en el panel los roles que se han dado desde él.
 - Comprobar que quien usa el panel o consulta el historial tiene permiso.
 - Que el equipo pueda revisar quién hizo cada cambio de rol y cuándo, para resolver dudas o reclamaciones y detectar errores o abusos.
+- Enviarte avisos privados sobre tus roles, si los activas.
 - Detectar y corregir fallos.
 
 No los usamos para publicidad, para crear perfiles ni para entrenar sistemas de inteligencia artificial.
 
-Si te protege el Reglamento General de Protección de Datos de la Unión Europea, la base legal es nuestro interés legítimo en gestionar los roles de la comunidad y en poder revisar cómo se gestionan.
+Si te protege el Reglamento General de Protección de Datos de la Unión Europea, la base legal es nuestro interés legítimo en gestionar los roles de la comunidad y en poder revisar cómo se gestionan. Para los avisos privados es tu consentimiento, que das al activarlos y puedes retirar cuando quieras, desactivándolos.
 
 ## Identificadores de usuarios, servidores y roles
 
 Discord identifica cada cuenta, servidor, rol, canal y mensaje con un número, su ID. El bot guarda estos, junto con tu nombre de usuario:
 
-| Dato                       | Para qué lo usa                                                                    |
-| -------------------------- | ---------------------------------------------------------------------------------- |
-| ID de usuario              | Saber a quién debe quitarle el rol, y a quién se le hizo cada cambio del historial |
-| Nombre de usuario          | Reconocerte en la lista del panel. No se guarda en el historial                    |
-| ID de quien hizo el cambio | Saber en el historial quién del equipo lo hizo                                     |
-| ID del rol                 | Saber qué rol debe quitar, y con qué rol se hizo cada cambio del historial         |
-| ID del servidor            | Saber en qué servidor tiene que actuar                                             |
-| ID del canal y del mensaje | Encontrar el panel después de un reinicio. No identifican a ninguna persona        |
+| Dato                       | Para qué lo usa                                                                                                    |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| ID de usuario              | Saber a quién debe quitarle el rol, a quién se le hizo cada cambio del historial y quién activó los avisos privados |
+| Nombre de usuario          | Reconocerte en la lista del panel. No se guarda en el historial ni en los avisos                                   |
+| ID de quien hizo el cambio | Saber en el historial quién del equipo lo hizo                                                                     |
+| ID del rol                 | Saber qué rol debe quitar, con qué rol se hizo cada cambio del historial y de qué rol era cada recordatorio        |
+| ID del servidor            | Saber en qué servidor tiene que actuar                                                                             |
+| ID del canal y del mensaje | Encontrar el panel después de un reinicio. No identifican a ninguna persona                                        |
 
 El nombre de usuario es el que tenías cuando se te dio el rol o cuando se cambió o extendió su duración. Si te lo cambias en Discord, el registro conserva el anterior.
 
@@ -101,13 +115,17 @@ El historial guarda, durante 90 días, cuándo se te dio, cambió, extendió o q
 
 GIFTER no vence, así que no tiene fecha de retiro que guardar. En el historial queda cuándo se dio y quién lo dio. Las fechas que tenía cuando era temporal se borraron al hacerse permanente, y el rol se conservó.
 
+Si activaste los avisos privados, el bot guarda también cuándo lo hiciste y, de cada recordatorio que te envió, la fecha de retiro a la que se refería.
+
 ## Métodos de almacenamiento
 
-Los registros y el historial se guardan cifrados, cada uno por separado, en una base de datos local (SQLite), en el PC de la persona que administra el bot. Cada día que el bot está en marcha, guarda además una copia de seguridad cifrada de los registros y otra del historial, en el mismo PC. Ni la base de datos ni las copias se suben a ninguna nube.
+Los registros, el historial y los avisos privados se guardan cifrados, cada uno por separado, en una base de datos local (SQLite), en el PC de la persona que administra el bot. Cada día que el bot está en marcha, guarda además una copia de seguridad cifrada de los registros y otra del historial, en el mismo PC. De los avisos privados no hace copias. Ni la base de datos ni las copias se suben a ninguna nube.
 
 Los roles temporales dados desde el panel también aparecen en el mensaje del panel, con el nombre de cada persona, el rol y la fecha de retiro. Ese mensaje está en Discord y lo puede ver quien tenga acceso a su canal.
 
 El historial no se publica en ningún canal. Quien tiene en Discord el permiso «Gestionar roles» puede consultarlo con el comando /historial, y la consulta solo la ve esa persona.
+
+Los avisos privados te llegan por mensaje privado de Discord, y solo los ves tú. Con /avisos, cada persona ve y cambia solo los suyos, en un mensaje que solo ve ella.
 
 ## Tiempo de conservación de los datos
 
@@ -115,14 +133,15 @@ El historial no se publica en ningún canal. Quien tiene en Discord el permiso �
 - **Si pierdes el rol de otra forma.** Si te lo quitan a mano en Discord, sales del servidor o el rol deja de existir, el registro se conserva hasta la fecha de retiro.
 - **Si en esa fecha el bot no puede actuar.** Si está apagado, sin conexión, sin permiso o fuera del servidor, el registro se conserva hasta que pueda.
 - **Historial.** Cada entrada se borra sola al cumplir 90 días. Las copias del historial se borran al cumplir 7 días, así que una entrada puede seguir en ellas hasta 7 días más. El bot hace esta limpieza al encenderse, antes incluso de conectarse a Discord, y después cada minuto, aunque Discord no responda. Si algo impide borrar una entrada o una copia, lo vuelve a intentar cada minuto; mientras tanto, esa entrada ya no aparece al consultar el historial. Restaurar una copia no recupera lo que ya había caducado.
+- **Avisos privados.** Que los activaste se guarda hasta que los desactivas, con /avisos o con el botón de cualquier aviso, y en ese momento se borra, junto con los recordatorios apuntados. Si sales del servidor, el bot deja de escribirte y lo borra igual: antes de enviarte cada aviso comprueba que sigues en el servidor y, mientras está en marcha, lo comprueba también una vez al día, así que lo borra en aproximadamente un día. Si vuelves cuando ya lo borró, estarán desactivados hasta que los actives de nuevo. Como no forman parte de las copias de seguridad, restaurar una copia no los vuelve a activar. Cada recordatorio apuntado se borra además cuando su fecha de retiro deja de existir: cuando se te quita el rol o cambia su fecha. Los mensajes que ya te envió siguen en tus mensajes privados de Discord hasta que los borres tú.
 - **Copias de seguridad de los registros.** El bot conserva las copias de los 7 últimos días en que estuvo en marcha y borra las más antiguas. Un registro borrado sigue en las copias de los días anteriores hasta que estas se borran: si el bot funciona a diario, en una semana como mucho. Si alguna vez hay que restaurar una copia porque la base de datos se dañó, la base dañada se aparta y se borra a los 7 días.
-- **Si nos pides que borremos tus datos.** Los quitamos del registro, del historial y de todas las copias, sin esperar a esos plazos. Las copias que no se pueden revisar, por ejemplo porque están dañadas, se borran enteras.
+- **Si nos pides que borremos tus datos.** Los quitamos del registro, del historial, de los avisos privados y de todas las copias, sin esperar a esos plazos. Las copias que no se pueden revisar, por ejemplo porque están dañadas, se borran enteras.
 - **Registro de auditoría.** Discord conserva cada entrada 45 días.
 - **Ventana del programa.** Sus líneas se pierden al cerrarla.
 - **Si nos escribes.** Conservamos la conversación mientras haga falta para atenderte.
-- **Si cerramos el bot.** Borraremos la base de datos, el historial, sus copias de seguridad y el mensaje del panel.
+- **Si cerramos el bot.** Borraremos la base de datos, el historial, los avisos privados, sus copias de seguridad y el mensaje del panel.
 
-Al borrar un registro o una entrada del historial, el bot sobrescribe con ceros el espacio que ocupaba en la base de datos, en lugar de dejarlo ahí hasta que se reutilice, así que no quedan restos que se puedan recuperar de ella. Lo que sigue en las copias de seguridad desaparece cuando estas se borran, en los plazos de arriba.
+Al borrar un registro, una entrada del historial o lo que guardaba de tus avisos privados, el bot sobrescribe con ceros el espacio que ocupaba en la base de datos, en lugar de dejarlo ahí hasta que se reutilice, así que no quedan restos que se puedan recuperar de ella. Lo que sigue en las copias de seguridad desaparece cuando estas se borran, en los plazos de arriba.
 
 ## Acceso y seguridad de la información
 
@@ -130,6 +149,7 @@ Al borrar un registro o una entrada del historial, el bot sobrescribe con ceros 
 - La clave que las descifra se guarda aparte, en el Administrador de credenciales de Windows de ese PC.
 - Esos archivos solo pueden abrirlos la cuenta de Windows de la persona que administra el bot y los administradores de ese PC.
 - El panel y el historial solo responden a quien tiene en Discord el permiso «Gestionar roles», y el bot lo vuelve a comprobar en cada clic.
+- /avisos y los botones de los avisos solo cambian los avisos de quien los usa.
 - La comunicación entre el bot y Discord viaja cifrada.
 
 Ningún sistema es infalible. Si alguien accediera a los datos sin autorización, avisaríamos a Discord y a las personas afectadas según exijan la ley y las normas de Discord.
@@ -138,7 +158,7 @@ Ningún sistema es infalible. Si alguien accediera a los datos sin autorización
 
 No vendemos los datos ni los compartimos con nadie, salvo en estos casos:
 
-- **Discord.** Recibe los cambios de rol, con su motivo, y lo que muestran el panel y las consultas del historial.
+- **Discord.** Recibe los cambios de rol, con su motivo, lo que muestran el panel y las consultas del historial y, si los activaste, los avisos privados que te envía el bot.
 - **La ley.** Si una autoridad nos obliga, entregaremos lo que la ley exija.
 
 Nuestro contacto es por mensaje directo en Instagram. Meta trata esas conversaciones según su [Política de privacidad](https://privacycenter.instagram.com/policy).
@@ -147,9 +167,11 @@ Esta página web está alojada en GitHub Pages. GitHub registra la dirección IP
 
 ## Procedimiento para solicitar la eliminación de datos
 
+Para dejar de recibir avisos privados no hace falta escribirnos: desactívalos con /avisos o con el botón de cualquier aviso, y el bot borra al momento lo que guardaba de ellos.
+
 1. Escríbenos por nuestro [contacto](#contacto) y pide que borremos tus datos. Indica tu ID de usuario de Discord o, si no lo sabes, tu nombre de usuario actual y el que tenías cuando recibiste el rol. Si hace falta, te pediremos que confirmes que la cuenta es tuya.
 2. El equipo te quita el rol desde el panel y el bot borra tu registro en ese momento. Si ya no estás en el servidor o el rol ya no existe, lo borramos a mano. En los dos casos, lo borramos también de las copias de seguridad.
-3. Borramos del historial, y de sus copias, todas las entradas sobre ti. Si formas parte del equipo, lee también el apartado siguiente.
+3. Borramos del historial, y de sus copias, todas las entradas sobre ti, y lo que guardaba de tus avisos privados: dejas de recibirlos. Si formas parte del equipo, lee también el apartado siguiente.
 4. Atendemos la solicitud sin demora injustificada, conforme a las políticas de Discord y a la legislación aplicable, y te avisamos cuando esté hecho.
 
 Primero se limpian las copias de seguridad y después la base de datos, para que ninguna copia que se restaure después pueda devolver lo borrado.
@@ -172,10 +194,12 @@ Si gestionas roles con el panel y nos pides que borremos tus datos:
 
 Puedes pedirnos, gratis y sin dar explicaciones:
 
-- Saber qué datos tuyos guarda el bot, también en el historial, y recibir una copia.
+- Saber qué datos tuyos guarda el bot, también en el historial y en los avisos privados, y recibir una copia.
 - Corregirlos si están mal.
 - Borrarlos.
 - Que dejemos de usarlos o que no volvamos a asignarte roles con el bot.
+
+Tu consentimiento a los avisos privados puedes retirarlo cuando quieras sin pedírnoslo: basta con desactivarlos.
 
 Si la respuesta no te convence, puedes reclamar ante la autoridad de protección de datos de tu país.
 
