@@ -21,6 +21,7 @@ export const contacto = { ...instagram, texto: 'Escribir a @nanobtw_' };
 export const menu = [
   { texto: 'Funcionalidades', ruta: '/#funcionalidades' },
   { texto: 'Roles', ruta: '/#roles' },
+  { texto: 'Boosters', ruta: '/#boosters' },
   { texto: 'Términos', ruta: '/terms/' },
   { texto: 'Privacidad', ruta: '/privacy/' },
 ];

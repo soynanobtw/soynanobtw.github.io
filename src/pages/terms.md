@@ -1,12 +1,12 @@
 ---
 layout: ../layouts/Legal.astro
 titulo: Términos y condiciones
-descripcion: 'Reglas de uso del bot de Discord de la comunidad SoyNanobtw: para qué sirve, cómo gestiona los roles temporales y el permanente, y qué puedes esperar de él.'
+descripcion: 'Reglas de uso del bot de Discord de la comunidad SoyNanobtw: para qué sirve, cómo gestiona los roles y los colores de los Boosters, y qué puedes esperar de él.'
 imagen: terminos.png
 fecha: '2026-12-23'
 resumen:
-  - El bot da roles en el servidor de Discord de SoyNanobtw y retira los temporales cuando vencen. GIFTER es permanente. Si lo pides con /avisos, te escribe por privado sobre tus roles. No hace nada más.
-  - El panel es solo para el equipo del servidor; /avisos, para cualquier miembro. El bot es gratis y tú no tienes que instalar nada.
+  - El bot da roles en el servidor de Discord de SoyNanobtw y retira los temporales cuando vencen. GIFTER es permanente. Si impulsas el servidor, te deja elegir el color de tu nombre mientras sigas impulsándolo. Si lo pides con /avisos, te escribe por privado sobre tus roles y tu boost. No hace nada más.
+  - El panel de roles es solo para el equipo del servidor; /avisos, para cualquier miembro; y el panel de Boosters, para quien impulsa el servidor. El bot es gratis y tú no tienes que instalar nada.
   - Es un proyecto independiente, hecho para la comunidad. Puede fallar o estar apagado, y no está afiliado a Discord ni a Kick.
 escribir: 'Para soporte, errores en un rol, dudas sobre estos términos o avisos de uso indebido, escríbenos por mensaje directo en Instagram.'
 ---
@@ -19,7 +19,7 @@ El bot es de uso privado: trabaja únicamente en el servidor de Discord de SoyNa
 
 ## Aceptación de los términos
 
-Aceptas estos términos al usar el panel del bot o /avisos, o al conservar un rol gestionado por él. Si no estás de acuerdo, pide que te lo retiremos por nuestro [contacto](#contacto).
+Aceptas estos términos al usar los paneles del bot o /avisos, o al conservar un rol o un color gestionado por él. Si no estás de acuerdo, pide que te lo retiremos por nuestro [contacto](#contacto).
 
 Este acuerdo es solo entre tú y SoyNanobtw. Discord no forma parte de él y no responde por el bot. Como el bot funciona dentro de Discord, también debes cumplir sus [Condiciones del servicio](https://discord.com/terms) y sus [Directivas de la comunidad](https://discord.com/guidelines). Si algo de estos términos las contradice, prevalecen las de Discord.
 
@@ -27,14 +27,15 @@ Para usar el bot debes tener la edad mínima que Discord exige en tu país, que 
 
 ## Finalidad del bot
 
-El bot sirve para una sola cosa: dar roles a miembros del servidor y quitar los temporales cuando llega su fecha de retiro. Si lo pides, también te avisa por privado de lo que pasa con tus roles. Hoy gestiona cuatro roles: OG, VIP y SUBSCRIPTORES, que son temporales, y GIFTER, que es permanente.
+El bot sirve para gestionar roles: dar roles a miembros del servidor, quitar los temporales cuando llega su fecha de retiro y dejar que quien impulsa el servidor elija el color de su nombre mientras lo impulse. Si lo pides, también te avisa por privado de lo que pasa con tus roles y con tu boost. Hoy gestiona cuatro roles: OG, VIP y SUBSCRIPTORES, que son temporales, y GIFTER, que es permanente; y, para los Boosters, los roles de color que ha preparado el equipo.
 
 SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en el canal de Kick de SoyNanobtw. El bot no está conectado a Kick ni comprueba suscripciones o regalos: cada rol lo asigna a mano una persona del equipo. Tampoco vende nada ni procesa pagos.
 
 ## Condiciones de uso
 
-- El panel y /registrar-suscripcion son para el equipo del servidor. Solo responden a quien tiene en Discord el permiso «Gestionar roles», y solo le dejan cambiar roles que estén por debajo del suyo.
+- El panel de roles y /registrar-suscripcion son para el equipo del servidor. Solo responden a quien tiene en Discord el permiso «Gestionar roles», y solo le dejan cambiar roles que estén por debajo del suyo.
 - /avisos es para cualquier miembro del servidor. Cada persona solo ve y cambia sus propios avisos.
+- El panel de Boosters lo publica el equipo con /panel-boosters. Cualquier miembro puede usar sus botones, pero solo quien impulsa el servidor puede elegir color, y cada persona solo cambia el suyo.
 - Usar el bot es gratis. Lo que compres en Kick o en cualquier otra plataforma se rige por las condiciones de esa plataforma.
 - El bot debe usarse de acuerdo con la ley, las normas de Discord y las del servidor.
 
@@ -54,6 +55,19 @@ SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en 
 - **Los avisos solo informan.** Si no te llegan, por ejemplo porque cerraste los mensajes privados, el bot estaba apagado o Discord falló, el rol se da y se retira igual, en su fecha. El recordatorio sale una sola vez, aproximadamente 24 horas antes: entre 24 y 23 horas antes del vencimiento. Si el bot está apagado o sin conexión durante esa hora, ya no lo envía.
 - **Sin valor económico.** Un rol es un reconocimiento dentro del servidor. No puedes venderlo, transferirlo ni canjearlo por dinero.
 
+## Colores para Boosters
+
+- **Quién puede elegir.** Solo quien impulsa el servidor. El bot se lo pregunta a Discord antes de cada cambio: mira desde cuándo impulsas o si tienes el rol de Booster, que Discord pone y quita solo.
+- **Un color a la vez.** Puedes elegir uno de los colores del panel de Boosters. Elegir otro quita el anterior, y «Quitar color» te deja sin ninguno. El bot solo da y quita los roles de color del panel: nunca toca tus otros roles.
+- **Mientras impulses.** Si dejas de impulsar, el bot te quita el color. Lo comprueba al encenderse y cada 15 minutos más o menos, y solo lo retira cuando dos comprobaciones, separadas al menos 10 minutos, ven que ya no impulsas. Un fallo de conexión, un límite de Discord o una respuesta incompleta no cuentan como pérdida del boost. Si el bot está apagado, lo comprueba cuando vuelve. Si tienes varios impulsos y retiras uno, sigues siendo Booster y conservas el color. Si vuelves a impulsar, puedes elegir color otra vez.
+- **Cómo se ve.** Discord pinta tu nombre con el color de tu rol más alto que tenga color. Si otro rol tuyo con color está por encima, el bot te avisa de que el tuyo no se verá. El bot no cambia el color ni el orden de ningún rol.
+- **Sin permisos.** Los roles de color no dan permisos. El bot se niega a dar uno que tenga más permisos que cualquier miembro, en el servidor o en algún canal, aunque alguien lo cambie después.
+- **Colores quitados a mano.** Si alguien te quita el color en Discord, sin el panel, el bot lo ve en su siguiente comprobación y borra su registro.
+- **Colores que ya tenías.** Si ya tenías uno de los colores del panel sin haberlo elegido en él, el bot puede apuntarlo cuando lo ve, al usar tú el panel o al comprobar si impulsas, y, desde entonces, lo trata como si lo hubieras elegido: te lo quita si dejas de impulsar.
+- **Mis beneficios y Mi estado Booster.** «Mis beneficios» enseña solo los beneficios que ya existen en el servidor. «Mi estado Booster» enseña si impulsas el servidor, desde cuándo según Discord, cuánto tiempo llevas y tu color. Discord no dice cuántos impulsos tiene cada persona, así que el bot tampoco.
+- **Avisos de Boosters.** El bot no te escribe sobre tu boost salvo que actives los avisos de Boosters con /avisos. Con ellos activados, te avisa cuando empiezas a impulsar y cuando termina tu color. Al activarlos no te escribe por lo que pasó antes. Se desactivan con /avisos o con el botón de cualquier aviso, y también si sales del servidor.
+- **Los impulsos son de Discord.** Impulsar el servidor se paga y se gestiona en Discord, según sus condiciones. El bot no vende impulsos ni beneficios, y un color, como cualquier rol, no tiene valor económico.
+
 ## Responsabilidades de los usuarios
 
 Si tienes un rol gestionado por el bot:
@@ -71,7 +85,7 @@ Si formas parte del equipo y usas el panel:
 
 No está permitido:
 
-- Intentar usar el panel sin permiso o saltarse sus límites.
+- Intentar usar los paneles sin permiso o saltarse sus límites.
 - Atacar el bot, saturarlo, aprovechar un fallo o intentar acceder a sus credenciales o a sus datos.
 - Usarlo para acosar, discriminar o perjudicar a otras personas.
 - Hacerse pasar por SoyNanobtw o por el bot.
@@ -94,4 +108,4 @@ El bot es un proyecto independiente. No está afiliado a Discord ni a Kick, y ni
 
 ## Modificaciones de los términos
 
-Podemos actualizar estos términos, por ejemplo si el bot cambia. Publicaremos la versión nueva en esta página con su fecha de actualización. Si después sigues usando el bot o conservas un rol gestionado por él, aceptas la versión nueva.
+Podemos actualizar estos términos, por ejemplo si el bot cambia. Publicaremos la versión nueva en esta página con su fecha de actualización. Si después sigues usando el bot o conservas un rol o un color gestionado por él, aceptas la versión nueva.

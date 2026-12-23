@@ -1,0 +1,600 @@
+---
+/**
+ * Los colores de los Boosters: qué hace el panel de Boosters, una demostración del selector y los beneficios que
+ * existen hoy. La demostración no habla con Discord: el miembro es inventado y todo pasa en el navegador.
+ * Los colores son los que ya tiene el servidor, en el orden del panel. Si cambian allí, se cambian aquí y en el estilo.
+ */
+import { ChevronDown, Eraser, FastForward, Gem } from '@lucide/astro';
+import Icono from './Icono.astro';
+
+const colores = [
+  { valor: 'rojo', nombre: 'Rojo', emoji: '🔴' },
+  { valor: 'azul', nombre: 'Azul', emoji: '🔵' },
+  { valor: 'naranja', nombre: 'Naranja', emoji: '🟠' },
+  { valor: 'dorado', nombre: 'Dorado', emoji: '🟡' },
+  { valor: 'morado', nombre: 'Morado', emoji: '🟣' },
+  { valor: 'verde', nombre: 'Verde', emoji: '🟢' },
+  { valor: 'rosa', nombre: 'Rosa', emoji: '🩷' },
+  { valor: 'blanco', nombre: 'Blanco', emoji: '⚪' },
+];
+
+const detalles = [
+  {
+    icono: 'diamante',
+    titulo: 'Solo para Boosters',
+    texto:
+      'Elige color quien impulsa el servidor. El bot se lo pregunta a Discord antes de cada cambio, y reconoce el rol de Booster por la marca que le pone Discord, no por su nombre.',
+  },
+  {
+    icono: 'paleta',
+    titulo: 'Un color a la vez',
+    texto:
+      'Elegir otro quita el anterior, y «Quitar color» te deja sin ninguno. El bot solo toca los roles de color del panel: nunca quita ni da otros roles.',
+  },
+  {
+    icono: 'equipo',
+    titulo: 'Un color y nada más',
+    texto:
+      'Los colores no dan permisos. El bot no entrega un rol de color que tenga más permisos que cualquier miembro, en el servidor o en algún canal, aunque alguien lo cambie después.',
+  },
+  {
+    icono: 'aviso',
+    titulo: 'Si tu color no se ve',
+    texto:
+      'Discord pinta cada nombre con el color del rol más alto que tenga color. Si otro rol tuyo con color está por encima, el bot te avisa de que el tuyo quedará tapado.',
+  },
+  {
+    icono: 'campana',
+    titulo: 'Avisos de Boosters',
+    texto:
+      'Con /avisos puedes activar, aparte, un mensaje privado al empezar a impulsar y otro cuando termina tu color. Están desactivados hasta que los activas, y el bot no escribe por lo que pasó antes.',
+  },
+  {
+    icono: 'panel',
+    titulo: 'Sin llenar el canal',
+    texto:
+      'Las respuestas del panel son privadas: solo las ve quien pulsa. El equipo lo publica una vez con /panel-boosters y sigue funcionando después de reiniciar el bot.',
+  },
+] as const;
+
+const beneficios = [
+  {
+    titulo: 'Tu color',
+    texto:
+      'Uno de los colores del panel para tu nombre, mientras impulses. Si el servidor tiene colores degradados, el panel los muestra en su propia categoría.',
+  },
+  {
+    titulo: 'BOOSTER CLUB',
+    texto: 'Una categoría de canales de texto y de voz que solo ve quien tiene el rol de Booster.',
+  },
+  {
+    titulo: 'Lo que da Discord',
+    texto: 'El rol de Booster, que Discord pone y quita solo, una insignia en tu perfil y mejoras para todo el servidor.',
+  },
+];
+---
+
+<section id="boosters" class="pt-28 sm:pt-40">
+  <div class="marco grid gap-x-16 gap-y-5 lg:grid-cols-2 lg:items-end">
+    <h2 class="text-5xl sm:text-6xl">Un color para cada Booster</h2>
+    <p class="max-w-[34rem] text-lg">
+      Quien impulsa el servidor de Discord de SoyNanobtw puede elegir el color de su nombre en el panel de Boosters,
+      entre los colores que ya tiene el servidor. Le dura mientras siga impulsando. Prueba tú a elegir uno.
+    </p>
+  </div>
+
+  <form class="marco demo" data-boosters aria-label="Demostración del panel de Boosters">
+    <div class="mandos">
+      <label class="interruptor" data-interruptor hidden>
+        <input type="checkbox" role="switch" name="booster" checked class="sr-only" data-booster />
+        <span class="carril" aria-hidden="true"></span>
+        Shuriken impulsa el servidor
+      </label>
+
+      <div class="campo">
+        <label for="color-booster" class="text-blanco font-bold">Color del nombre</label>
+        <span class="desplegable">
+          <select id="color-booster" name="color" aria-describedby="color-booster-nota">
+            <option value="" disabled hidden selected>Elige tu color</option>
+            {
+              colores.map(({ valor, nombre, emoji }) => (
+                <option value={valor} data-nombre={nombre}>
+                  {emoji} {nombre}
+                </option>
+              ))
+            }
+          </select>
+          <ChevronDown size={18} aria-hidden="true" />
+        </span>
+        <p id="color-booster-nota" class="nota">Solo pueden elegirlo los Boosters activos.</p>
+      </div>
+
+      <div class="acciones">
+        <button type="button" class="accion" data-quitar hidden>
+          <span><Eraser size={20} /> Quitar color</span>
+        </button>
+        <button type="button" class="accion" data-adelantar hidden>
+          <span><FastForward size={20} fill="currentColor" /> Adelantar 10 minutos</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="salida">
+      <figure>
+        <div class="chat" aria-hidden="true">
+          <span class="avatar">S</span>
+          <div class="min-w-0">
+            <p class="cabeza">
+              <span class="nombre">Shuriken</span>
+              <Gem size={18} class="gema" />
+              <span class="hora">Hoy a las 21:00</span>
+            </p>
+            <p class="mensaje">¡Ya está el directo!</p>
+          </div>
+        </div>
+        <figcaption class="text-humo mt-4 text-sm">Ejemplo con un miembro inventado.</figcaption>
+      </figure>
+
+      <p class="resultado" aria-live="polite" data-boost-resultado>
+        Shuriken impulsa el servidor. Elige tu color en el menú.
+      </p>
+    </div>
+  </form>
+
+  <div class="marco mt-20 grid gap-x-16 gap-y-12 sm:mt-28 lg:grid-cols-2">
+    <div>
+      <h3 class="text-3xl sm:text-4xl">El color se retira solo</h3>
+      <p class="mt-4 max-w-[34rem] text-lg">
+        Si dejas de impulsar el servidor, el bot te quita el color. Lo comprueba al encenderse y cada 15 minutos más o
+        menos, y solo lo retira cuando dos comprobaciones, separadas al menos 10 minutos, ven que ya no impulsas: un
+        fallo de conexión, un límite de Discord o una respuesta incompleta no cuentan. Si tienes varios impulsos y
+        retiras uno, sigues siendo Booster y conservas tu color. Si vuelves a impulsar, eliges color otra vez.
+      </p>
+    </div>
+    <div>
+      <h3 class="text-3xl sm:text-4xl">Mis beneficios y Mi estado Booster</h3>
+      <p class="mt-4 max-w-[34rem] text-lg">
+        Son dos botones del panel. «Mis beneficios» enseña solo los beneficios que ya existen en el servidor. «Mi estado
+        Booster» te dice si impulsas el servidor, desde cuándo, cuánto tiempo llevas y qué color tienes. Discord no
+        dice cuántos impulsos tiene cada persona, así que el bot tampoco.
+      </p>
+    </div>
+  </div>
+
+  <ul class="marco mt-20 grid gap-x-16 gap-y-14 sm:mt-28 md:grid-cols-2">
+    {
+      detalles.map(({ icono, titulo, texto }) => (
+        <li class="detalle">
+          <Icono nombre={icono} class="size-16 sm:size-[4.500rem]" />
+          <div>
+            <h3 class="text-2xl">{titulo}</h3>
+            <p class="mt-2.5">{texto}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="marco mt-28 sm:mt-36">
+    <h3 class="text-3xl sm:text-4xl">Lo que tienes hoy por impulsar</h3>
+    <ul class="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-3">
+      {
+        beneficios.map(({ titulo, texto }) => (
+          <li class="border-filo border-t-2 pt-5">
+            <h4 class="beneficio">{titulo}</h4>
+            <p class="mt-2.5">{texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="text-humo mt-8 max-w-[44rem]">
+      Si llegan beneficios nuevos, el equipo los anunciará en el servidor. «Mis beneficios» enseña siempre los que ya
+      están disponibles.
+    </p>
+  </div>
+</section>
+
+<style>
+  .demo {
+    --tono: var(--color-niebla);
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+
+  /* El color del nombre sale del menú, también sin JavaScript. */
+  .demo:has(option[value='rojo']:checked) {
+    --tono: #ff004c;
+  }
+
+  .demo:has(option[value='azul']:checked) {
+    --tono: #3388ff;
+  }
+
+  .demo:has(option[value='naranja']:checked) {
+    --tono: #ff8c00;
+  }
+
+  .demo:has(option[value='dorado']:checked) {
+    --tono: #ffd700;
+  }
+
+  .demo:has(option[value='morado']:checked) {
+    --tono: #a855f7;
+  }
+
+  .demo:has(option[value='verde']:checked) {
+    --tono: #39ff14;
+  }
+
+  .demo:has(option[value='rosa']:checked) {
+    --tono: #ff69b4;
+  }
+
+  .demo:has(option[value='blanco']:checked) {
+    --tono: #ffffff;
+  }
+
+  .mandos {
+    display: grid;
+    align-content: start;
+    gap: 1.75rem;
+  }
+
+  /* El interruptor tiene el mismo corte que los botones. */
+  .interruptor {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    justify-self: start;
+    font-weight: 700;
+    color: var(--color-blanco);
+    cursor: pointer;
+  }
+
+  .interruptor[hidden] {
+    display: none;
+  }
+
+  .carril {
+    position: relative;
+    flex: none;
+    width: 3.75rem;
+    height: 2rem;
+    margin-left: 0.4rem;
+    background: var(--color-filo);
+    transform: skewX(var(--corte));
+    transition: background-color 0.2s;
+  }
+
+  .carril::after {
+    content: '';
+    position: absolute;
+    top: 0.3rem;
+    left: 0.3rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    background: var(--color-humo);
+    transition:
+      translate 0.25s var(--salida),
+      background-color 0.2s;
+  }
+
+  .interruptor:has(:checked) .carril {
+    background: var(--color-neon);
+  }
+
+  .interruptor:has(:checked) .carril::after {
+    translate: 1.75rem;
+    background: var(--color-noche);
+  }
+
+  .interruptor:has(:focus-visible) .carril,
+  .desplegable:has(:focus-visible) {
+    outline: 3px solid var(--color-neon);
+    outline-offset: 4px;
+  }
+
+  .campo {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+  }
+
+  /* El menú, con la forma de las fichas de la cinta. */
+  .desplegable {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.4rem;
+    color: var(--color-blanco);
+  }
+
+  .desplegable::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-acero);
+    transform: skewX(var(--corte));
+    transition: background-color 0.2s;
+  }
+
+  .desplegable:hover::before {
+    background: var(--color-filo);
+  }
+
+  .desplegable select {
+    appearance: none;
+    min-width: 14rem;
+    border: 0;
+    background: transparent;
+    padding: 0.7rem 2.75rem 0.7rem 1.35rem;
+    font: italic 800 1.125rem/1.2 var(--font-titular);
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .desplegable select:focus {
+    outline: none;
+  }
+
+  .desplegable select:disabled {
+    color: var(--color-humo);
+    cursor: not-allowed;
+  }
+
+  .desplegable option {
+    background: var(--color-carbon);
+    color: var(--color-blanco);
+    font-style: normal;
+  }
+
+  .desplegable :global(svg) {
+    position: absolute;
+    right: 1.1rem;
+    color: var(--color-neon);
+    pointer-events: none;
+  }
+
+  .demo[data-sin-boost] .desplegable :global(svg) {
+    color: var(--color-humo);
+  }
+
+  .nota {
+    font-size: 0.9375rem;
+    color: var(--color-humo);
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+  }
+
+  .accion {
+    min-height: 3rem;
+    font-weight: 700;
+    color: var(--color-neon);
+    cursor: pointer;
+  }
+
+  .accion[hidden] {
+    display: none;
+  }
+
+  .accion span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-bottom: 2px solid currentColor;
+    padding-block: 0.25rem;
+    transition: color 0.2s;
+  }
+
+  .accion:hover span {
+    color: var(--color-blanco);
+  }
+
+  .accion:disabled {
+    color: var(--color-humo);
+    cursor: not-allowed;
+  }
+
+  .accion:disabled span {
+    border-bottom-style: dashed;
+  }
+
+  .accion:disabled:hover span {
+    color: inherit;
+  }
+
+  /* Un mensaje de chat como el de Discord, con el nombre en el color elegido. */
+  .chat {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.5rem clamp(1.25rem, 4vw, 2rem);
+    background: var(--color-carbon);
+    box-shadow: inset 0.35rem 0 var(--tono);
+    transition: box-shadow 0.3s;
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    font: italic 800 1.375rem/1 var(--font-titular);
+    color: var(--color-noche);
+    background: var(--color-neon);
+  }
+
+  .cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.6rem;
+  }
+
+  .nombre {
+    font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--tono);
+    transition: color 0.3s;
+  }
+
+  /* El rosa del rol de Booster. Sin boost, desaparece. */
+  .cabeza :global(.gema) {
+    color: #f47fff;
+  }
+
+  .demo[data-sin-boost] .cabeza :global(.gema) {
+    display: none;
+  }
+
+  .hora {
+    font-size: 0.875rem;
+    color: var(--color-humo);
+  }
+
+  .mensaje {
+    margin-top: 0.25rem;
+    color: var(--color-niebla);
+  }
+
+  .salida {
+    display: grid;
+    align-content: start;
+    gap: 2rem;
+  }
+
+  .resultado {
+    min-height: 3.6em;
+    max-width: 30em;
+    font: italic 800 clamp(1.25rem, 1rem + 1vw, 1.75rem) / 1.2 var(--font-titular);
+    color: var(--color-blanco);
+    text-wrap: balance;
+  }
+
+  @media (width >= 64rem) {
+    .demo {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      column-gap: 4rem;
+    }
+  }
+
+  .detalle {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .detalle :global(.icono) {
+    transition: rotate 0.35s var(--salida);
+  }
+
+  .detalle:hover :global(.icono) {
+    rotate: -8deg;
+  }
+
+  .beneficio {
+    font: italic 800 1.5rem/1.1 var(--font-titular);
+    color: var(--color-blanco);
+  }
+</style>
+
+<script>
+  const demo = document.querySelector<HTMLFormElement>('[data-boosters]');
+
+  if (demo) {
+    const booster = demo.querySelector<HTMLInputElement>('[data-booster]')!;
+    const menu = demo.querySelector<HTMLSelectElement>('select')!;
+    const quitar = demo.querySelector<HTMLButtonElement>('[data-quitar]')!;
+    const adelantar = demo.querySelector<HTMLButtonElement>('[data-adelantar]')!;
+    const resultado = demo.querySelector('[data-boost-resultado]')!;
+    const inicio = resultado.textContent!.trim();
+
+    // Como el bot: sin boost no se elige color, y el que había solo se quita cuando una segunda
+    // comprobación, al menos 10 minutos después, vuelve a ver que ya no impulsa.
+    let color = '';
+    let pendiente = false;
+
+    const nombreDe = () => menu.selectedOptions[0]?.dataset.nombre ?? '';
+    const decir = (texto: string) => {
+      resultado.textContent = texto;
+    };
+    const pintar = () => {
+      menu.disabled = !booster.checked;
+      quitar.disabled = !color;
+      adelantar.hidden = !pendiente;
+      demo.toggleAttribute('data-sin-boost', !booster.checked);
+    };
+    const sinColor = () => {
+      menu.value = '';
+      color = '';
+      pendiente = false;
+    };
+
+    menu.addEventListener('change', () => {
+      const nuevo = nombreDe();
+      decir(
+        color
+          ? `Shuriken cambia ${color} por ${nuevo}: el bot le quita el color anterior y le da el nuevo.`
+          : `Shuriken elige ${nuevo}. Su nombre se verá de ese color mientras impulse el servidor.`,
+      );
+      color = nuevo;
+      pintar();
+    });
+
+    quitar.addEventListener('click', () => {
+      decir(`Shuriken se quita ${color}. Su nombre vuelve a verse con el color de su rol más alto.`);
+      sinColor();
+      pintar();
+      (booster.checked ? menu : booster).focus();
+    });
+
+    booster.addEventListener('change', () => {
+      if (!booster.checked) {
+        pendiente = Boolean(color);
+        decir(
+          color
+            ? `Shuriken deja de impulsar. Primera comprobación: ya no es Booster. Antes de quitarle ${color}, el bot lo comprobará otra vez dentro de 10 minutos.`
+            : 'Shuriken deja de impulsar. Sin boost no puede elegir color, y no tenía ninguno que quitar.',
+        );
+      } else if (pendiente) {
+        pendiente = false;
+        decir(`Shuriken vuelve a impulsar antes de la segunda comprobación, así que conserva ${color}.`);
+      } else {
+        decir('Shuriken vuelve a impulsar el servidor y puede elegir color otra vez.');
+      }
+      pintar();
+    });
+
+    adelantar.addEventListener('click', () => {
+      const quitado = color;
+      sinColor();
+      decir(
+        `Segunda comprobación, 10 minutos después: sigue sin impulsar, así que el bot le quita ${quitado}. Podrá elegir color cuando vuelva a impulsar.`,
+      );
+      pintar();
+      booster.focus();
+    });
+
+    // Al volver atrás, algunos navegadores recuerdan lo que estaba elegido: la demostración empieza de nuevo.
+    addEventListener('pageshow', () => {
+      demo.reset();
+      sinColor();
+      decir(inicio);
+      pintar();
+    });
+
+    demo.querySelector<HTMLElement>('[data-interruptor]')!.hidden = false;
+    quitar.hidden = false;
+    pintar();
+  }
+</script>
