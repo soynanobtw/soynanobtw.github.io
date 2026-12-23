@@ -33,21 +33,23 @@ SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en 
 
 ## Condiciones de uso
 
-- El panel es para el equipo del servidor. Solo responde a quien tiene en Discord el permiso «Gestionar roles», y solo le deja cambiar roles que estén por debajo del suyo.
+- El panel y /registrar-suscripcion son para el equipo del servidor. Solo responden a quien tiene en Discord el permiso «Gestionar roles», y solo le dejan cambiar roles que estén por debajo del suyo.
 - /avisos es para cualquier miembro del servidor. Cada persona solo ve y cambia sus propios avisos.
 - Usar el bot es gratis. Lo que compres en Kick o en cualquier otra plataforma se rige por las condiciones de esa plataforma.
 - El bot debe usarse de acuerdo con la ley, las normas de Discord y las del servidor.
 
 ## Gestión de los roles
 
-- **Asignación.** Una persona del equipo elige el miembro, el rol y, si es temporal, cuánto dura: de 7 días a 24 meses. El panel muestra la fecha de retiro antes de confirmar. Decidir quién recibe un rol, y por cuánto tiempo, corresponde al equipo y no al bot.
+- **Asignación.** Una persona del equipo elige en el panel el miembro, el rol y, si es temporal, cuánto dura: de 7 días a 24 meses. El panel muestra la fecha de retiro antes de confirmar. Decidir quién recibe un rol, y por cuánto tiempo, corresponde al equipo y no al bot.
 - **Duración.** Los meses son de calendario: un mes después del 31 de enero es el 28 de febrero, o el 29 si el año es bisiesto.
 - **Retiro.** El bot quita los roles temporales al empezar el día de retiro: a las 00:00, hora de República Dominicana (UTC-4), con un margen de un minuto aproximadamente. Si en ese momento está apagado, sin conexión o sin permiso, lo quita en cuanto puede.
 - **Cambio de duración.** El equipo puede cambiar la duración de un rol temporal. Se cuenta desde ese día y la fecha nueva sustituye a la anterior.
 - **Extensión de duración.** Mientras un rol temporal no haya vencido, el equipo también puede extenderlo: la duración elegida se suma a la fecha de retiro que ya tenía, y el panel muestra la nueva antes de confirmar. Se puede extender más de una vez.
+- **Suscripciones anteriores.** Si una suscripción empezó antes de que el bot la gestionara, el equipo puede registrarla con /registrar-suscripcion, indicando el día en que empezó y cuántos meses dura. El bot calcula cuándo vence y retira el rol a las 00:00 del día siguiente, hora de República Dominicana, para que nadie lo pierda antes de tiempo, y muestra la fecha antes de confirmar.
 - **Retiro anticipado.** El equipo puede quitar un rol temporal antes de su fecha.
+- **Roles quitados a mano.** Si alguien quita un rol temporal a mano en Discord, sin el panel, el bot lo comprueba cada hora: si 10 minutos después sigue sin él, borra su fecha de retiro, así que ya no lo retirará ni avisará de él.
 - **GIFTER.** Es un reconocimiento permanente: no tiene fecha de retiro y el bot no lo quita nunca, ni por su cuenta ni desde el panel. Si alguna vez hubiera que retirarlo, por ejemplo por un uso indebido, lo haría a mano una persona del equipo en Discord.
-- **Roles sin fecha.** El bot solo retira por su cuenta los roles a los que el equipo ha puesto fecha en el panel.
+- **Roles sin fecha.** El bot solo retira por su cuenta los roles a los que el equipo ha puesto fecha, en el panel o con /registrar-suscripcion.
 - **Avisos privados.** El bot no te escribe por privado salvo que actives los avisos con /avisos. Con ellos activados, te avisa cuando recibes un rol temporal, cuando cambian o extienden su duración, aproximadamente 24 horas antes de que venza y cuando vence y te lo retira; de GIFTER, solo cuando lo recibes. Si el equipo te quita un rol antes de tiempo, desde el panel o a mano, no te avisa. Puedes desactivarlos cuando quieras, con /avisos o con el botón de cualquier aviso. Si sales del servidor, el bot deja de escribirte y los desactiva.
 - **Los avisos solo informan.** Si no te llegan, por ejemplo porque cerraste los mensajes privados, el bot estaba apagado o Discord falló, el rol se da y se retira igual, en su fecha. El recordatorio sale una sola vez, aproximadamente 24 horas antes: entre 24 y 23 horas antes del vencimiento. Si el bot está apagado o sin conexión durante esa hora, ya no lo envía.
 - **Sin valor económico.** Un rol es un reconocimiento dentro del servidor. No puedes venderlo, transferirlo ni canjearlo por dinero.
