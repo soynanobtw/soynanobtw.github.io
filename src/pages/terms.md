@@ -1,12 +1,12 @@
 ---
 layout: ../layouts/Legal.astro
 titulo: Términos y condiciones
-descripcion: 'Reglas de uso del bot de Discord de la comunidad SoyNanobtw: para qué sirve, cómo gestiona los roles y los colores de los Boosters, y qué puedes esperar de él.'
+descripcion: 'Reglas de uso del bot de Discord de la comunidad SoyNanobtw: sus roles, los colores de los Boosters, las confesiones anónimas y qué puedes esperar de él.'
 imagen: terminos.png
-fecha: '2026-12-23'
+fecha: '2026-12-25'
 resumen:
-  - El bot da roles en el servidor de Discord de SoyNanobtw y retira los temporales cuando vencen. GIFTER es permanente. Si impulsas el servidor, te deja elegir el color de tu nombre mientras sigas impulsándolo. Si lo pides con /avisos, te escribe por privado sobre tus roles y tu boost. No hace nada más.
-  - El panel de roles es solo para el equipo del servidor; /avisos, para cualquier miembro; y el panel de Boosters, para quien impulsa el servidor. El bot es gratis y tú no tienes que instalar nada.
+  - El bot da roles en el servidor de Discord de SoyNanobtw y retira los temporales cuando vencen. GIFTER es permanente. Si impulsas el servidor, te deja elegir el color de tu nombre mientras sigas impulsándolo. Si lo pides con /avisos, te escribe por privado sobre tus roles y tu boost. Con /confesar, publica tu confesión sin tu nombre. No hace nada más.
+  - El panel de roles es solo para el equipo del servidor; /avisos, para cualquier miembro; las confesiones, para los miembros verificados que tienen acceso a su canal; y el panel de Boosters, para quien impulsa el servidor. El bot es gratis y tú no tienes que instalar nada.
   - Es un proyecto independiente, hecho para la comunidad. Puede fallar o estar apagado, y no está afiliado a Discord ni a Kick.
 escribir: 'Para soporte, errores en un rol, dudas sobre estos términos o avisos de uso indebido, escríbenos por mensaje directo en Instagram.'
 ---
@@ -19,7 +19,7 @@ El bot es de uso privado: trabaja únicamente en el servidor de Discord de SoyNa
 
 ## Aceptación de los términos
 
-Aceptas estos términos al usar los paneles del bot o /avisos, o al conservar un rol o un color gestionado por él. Si no estás de acuerdo, pide que te lo retiremos por nuestro [contacto](#contacto).
+Aceptas estos términos al usar los paneles del bot, /avisos o las confesiones, o al conservar un rol o un color gestionado por él. Si no estás de acuerdo, pide que te lo retiremos por nuestro [contacto](#contacto).
 
 Este acuerdo es solo entre tú y SoyNanobtw. Discord no forma parte de él y no responde por el bot. Como el bot funciona dentro de Discord, también debes cumplir sus [Condiciones del servicio](https://discord.com/terms) y sus [Directivas de la comunidad](https://discord.com/guidelines). Si algo de estos términos las contradice, prevalecen las de Discord.
 
@@ -27,7 +27,7 @@ Para usar el bot debes tener la edad mínima que Discord exige en tu país, que 
 
 ## Finalidad del bot
 
-El bot sirve para gestionar roles: dar roles a miembros del servidor, quitar los temporales cuando llega su fecha de retiro y dejar que quien impulsa el servidor elija el color de su nombre mientras lo impulse. Si lo pides, también te avisa por privado de lo que pasa con tus roles y con tu boost. Hoy gestiona cuatro roles: OG, VIP y SUBSCRIPTORES, que son temporales, y GIFTER, que es permanente; y, para los Boosters, los roles de color que ha preparado el equipo.
+El bot sirve para gestionar roles: dar roles a miembros del servidor, quitar los temporales cuando llega su fecha de retiro y dejar que quien impulsa el servidor elija el color de su nombre mientras lo impulse. Si lo pides, también te avisa por privado de lo que pasa con tus roles y con tu boost. Además, publica las confesiones anónimas de la comunidad. Hoy gestiona cuatro roles: OG, VIP y SUBSCRIPTORES, que son temporales, y GIFTER, que es permanente; y, para los Boosters, los roles de color que ha preparado el equipo.
 
 SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en el canal de Kick de SoyNanobtw. El bot no está conectado a Kick ni comprueba suscripciones o regalos: cada rol lo asigna a mano una persona del equipo. Tampoco vende nada ni procesa pagos.
 
@@ -36,6 +36,7 @@ SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en 
 - El panel de roles y /registrar-suscripcion son para el equipo del servidor. Solo responden a quien tiene en Discord el permiso «Gestionar roles», y solo le dejan cambiar roles que estén por debajo del suyo.
 - /avisos es para cualquier miembro del servidor. Cada persona solo ve y cambia sus propios avisos.
 - El panel de Boosters lo publica el equipo con /panel-boosters. Cualquier miembro puede usar sus botones, pero solo quien impulsa el servidor puede elegir color, y cada persona solo cambia el suyo.
+- Las confesiones son para los miembros verificados que tienen acceso al canal de confesiones: quien no lo tiene no puede confesar, responder de forma anónima ni reportar, tampoco con /confesar desde otro canal. Su panel y su moderación (/panel-confesiones, /confesiones-config, /confesiones-estadisticas, /confesiones-pausar y los reportes) son para la persona propietaria del servidor y para quien ella nombre, con el permiso «Gestionar mensajes». Nunca para una cuenta bot.
 - Usar el bot es gratis. Lo que compres en Kick o en cualquier otra plataforma se rige por las condiciones de esa plataforma.
 - El bot debe usarse de acuerdo con la ley, las normas de Discord y las del servidor.
 
@@ -68,6 +69,16 @@ SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en 
 - **Avisos de Boosters.** El bot no te escribe sobre tu boost salvo que actives los avisos de Boosters con /avisos. Con ellos activados, te avisa cuando empiezas a impulsar y cuando termina tu color. Al activarlos no te escribe por lo que pasó antes. Se desactivan con /avisos o con el botón de cualquier aviso, y también si sales del servidor.
 - **Los impulsos son de Discord.** Impulsar el servidor se paga y se gestiona en Discord, según sus condiciones. El bot no vende impulsos ni beneficios, y un color, como cualquier rol, no tiene valor económico.
 
+## Confesiones anónimas
+
+- **Qué son.** Con /confesar, o con el botón «Enviar confesión» del panel de confesiones, escribes una confesión en un formulario y el bot la publica al momento en el canal de confesiones, con un número y sin tu nombre. No la revisa nadie antes. Debajo de cada una se puede responder en público, responder de forma anónima o reportarla.
+- **Solo texto.** Hasta 1500 caracteres, también las respuestas anónimas. Antes de publicar, el bot rechaza los enlaces, las menciones, los correos, los teléfonos, los ID de Discord, las amenazas claras y las palabras que bloquee el equipo, y te devuelve el texto, solo a ti, con el motivo.
+- **Esperas.** Cada persona espera 60 segundos entre dos confesiones y 15 entre dos respuestas anónimas, y el mismo texto solo se publica una vez por hora. Si en 10 minutos salen 20 confesiones o 60 respuestas en todo el servidor, las siguientes esperan. Cada persona puede enviar hasta 5 reportes por hora. El equipo puede cambiar las esperas.
+- **Las reglas.** No compartas datos personales, tuyos o de otras personas, ni señales a nadie. Nada de acoso, amenazas, odio ni contenido sexual explícito, y nada de spam. Eres responsable de lo que escribes, aunque se publique sin tu nombre.
+- **Moderación después de publicar.** Quien tiene acceso al canal puede reportar una confesión o una respuesta anónima, con un motivo de la lista y, si quiere, una descripción, sin enlaces ni menciones. El reporte llega al equipo como un aviso interno, uno por publicación, sin decir quién la escribió ni quién la reportó, y el equipo decide por su contenido si la retira (queda el número, sin el texto) o la mantiene. Si hay abusos, puede pausar las confesiones.
+- **Sin sanciones por persona.** Como el bot no conserva quién escribe, no le puede decir al equipo de quién es una confesión: lo que incumple las reglas se retira. Si algo es grave, como una amenaza real, el equipo puede denunciarlo a Discord, que sí sabe quién envió cada formulario y actúa según sus normas y la ley.
+- **El anonimato, con sus límites.** El bot no conserva quién escribe, responde o reporta, y no tiene ninguna forma de averiguarlo. Pero no puede garantizar que nadie lo deduzca: Discord sabe quién envía cada formulario, la hora de la confesión es la de tu envío y lo que escribes puede identificarte. Responder en público, unirte al hilo de una confesión o reaccionar se ve con tu nombre. Los detalles están en la política de privacidad, en «Las confesiones anónimas».
+
 ## Responsabilidades de los usuarios
 
 Si tienes un rol gestionado por el bot:
@@ -87,10 +98,10 @@ No está permitido:
 
 - Intentar usar los paneles sin permiso o saltarse sus límites.
 - Atacar el bot, saturarlo, aprovechar un fallo o intentar acceder a sus credenciales o a sus datos.
-- Usarlo para acosar, discriminar o perjudicar a otras personas.
+- Usarlo para acosar, discriminar o perjudicar a otras personas, también con las confesiones o los reportes.
 - Hacerse pasar por SoyNanobtw o por el bot.
 
-Quien lo haga puede perder sus roles, el acceso al panel o el acceso al servidor. Si ves un uso indebido o un problema con el bot, avísanos por nuestro [contacto](#contacto). Revisamos todos los avisos y tomamos las medidas que correspondan.
+Quien lo haga puede perder sus roles, el acceso al panel o el acceso al servidor. En las confesiones, como el bot no conserva quién escribe, lo que se hace es retirar el contenido y, si es grave, denunciarlo a Discord. Si ves un uso indebido o un problema con el bot, avísanos por nuestro [contacto](#contacto). Revisamos todos los avisos y tomamos las medidas que correspondan.
 
 ## Disponibilidad del servicio
 

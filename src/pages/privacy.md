@@ -3,12 +3,13 @@ layout: ../layouts/Legal.astro
 titulo: Política de privacidad
 descripcion: 'Qué datos guarda el bot de Discord de la comunidad SoyNanobtw, para qué los usa, durante cuánto tiempo y cómo pedir que se borren.'
 imagen: privacidad.png
-fecha: '2026-12-23'
+fecha: '2026-12-25'
 resumen:
   - 'Si te dan un rol temporal, el bot guarda lo necesario para quitártelo a tiempo y mostrarte en la lista del panel: tu ID y tu nombre de usuario de Discord, el rol y la fecha de retiro. De GIFTER, que es permanente, no guarda fecha de retiro.'
   - 'Además, guarda durante 90 días un historial de lo que se hace con los roles: qué rol, a quién, quién lo hizo y cuándo. En él no hay nombres, solo los ID de Discord, y solo lo ve el equipo que gestiona los roles.'
   - 'Los avisos privados de /avisos están desactivados hasta que tú los activas. Si los activas, guarda solo que lo hiciste, cuándo y qué recordatorios te envió. Lo borra en cuanto los desactivas y, si dejas el servidor, en aproximadamente un día.'
   - 'Si impulsas el servidor y eliges un color en el panel de Boosters, guarda qué color elegiste y desde cuándo, para quitártelo si dejas de impulsar. Los avisos de Boosters, como los demás, están desactivados hasta que los activas.'
+  - 'Si envías una confesión, una respuesta anónima o un reporte, el bot lo publica, o se lo pasa al equipo, sin conservar quién lo envió. Discord sí lo sabe, como con cualquier bot, y lo que escribes puede identificarte: lee abajo lo que el bot no puede garantizar.'
   - Lo guarda todo cifrado en el PC de la persona que administra el bot, sin subirlo a ninguna nube.
   - No lee tus mensajes, no vende tus datos y no los usa para publicidad.
   - 'Tu registro se borra cuando el bot te quita el rol o ve que te lo quitaron a mano; el de tu color, cuando lo quitas o dejas de impulsar; y el historial, a los 90 días. Las copias de seguridad los conservan unos días más. También puedes pedir que los borremos antes.'
@@ -66,6 +67,34 @@ Con /avisos también se pueden activar, aparte, los avisos de Boosters: un mensa
 
 Si los activas, el bot guarda tu ID de usuario, el ID del servidor, cuándo los activaste y si impulsabas el servidor la última vez que lo comprobó, para saber cuándo empiezas o dejas de hacerlo. No guarda tu nombre ni el texto de los avisos, y cada aviso trae un botón para desactivarlos.
 
+### Las confesiones anónimas
+
+Con /confesar, o con el botón «Enviar confesión» del panel de confesiones, cualquier miembro verificado que tenga acceso al canal de confesiones puede escribir una confesión en un formulario. El bot lo comprueba en cada envío y en cada botón, también si usas /confesar desde otro canal: quien no tiene acceso a ese canal no puede confesar, responder de forma anónima ni reportar. El bot la publica al momento en el canal de confesiones, como un mensaje suyo con un número («Confesión n.º 42») y sin tu nombre. Debajo de cada confesión se puede responder en público (en su hilo, con tu cuenta, como cualquier mensaje), responder de forma anónima (el bot publica la respuesta en el hilo, sin tu nombre) o reportarla al equipo.
+
+De quien envía una confesión, una respuesta anónima o un reporte, el bot no conserva nada: ni tu ID de usuario, ni tu nombre, ni una huella que te identifique, ni la hora de tu envío, ni los datos de tu interacción con el formulario o el botón. Tampoco guarda el texto: solo está en el mensaje publicado en Discord. El bot no tiene ningún comando para averiguar quién escribió algo, tampoco para la persona que administra la comunidad ni para el equipo.
+
+Si reportas una confesión o una respuesta, eliges un motivo de una lista y, si quieres, escribes una descripción (sin enlaces ni menciones). El equipo de moderación lo recibe en un aviso interno, en su canal privado, con el número de la publicación, el motivo y tu descripción, sin tu nombre: no te añade a ese aviso ni a su conversación, y los reportes de una misma publicación se juntan en el mismo aviso. Tu descripción solo está en ese aviso, en Discord: el bot no la guarda.
+
+Hay que distinguir dos cosas:
+
+- **Lo que queda publicado en Discord**: las confesiones y las respuestas anónimas (mensajes del bot, sin tu nombre), sus hilos, las respuestas en público y las reacciones (con tu nombre, como cualquier mensaje), y los avisos de los reportes con su descripción, en el canal privado del equipo. Están en los servidores de Discord, según su política, y se quedan hasta que el equipo los retira o los borra. Borrar lo que guarda el bot no los borra.
+- **Lo que guarda NanoManager**, cifrado en el PC de la persona que lo administra, sin el texto ni a nadie que escriba, responda o reporte. Es lo necesario para que las respuestas, los reportes y la retirada funcionen:
+
+- De cada confesión: su número, el canal y el mensaje donde está, su hilo de respuestas, cuántas respuestas anónimas lleva y si se retiró.
+- De cada publicación reportada: cuál es, dónde está su aviso, si está abierto o cerrado y qué se decidió, cuántos reportes recibió y por qué motivos (sin quién ni cuándo), y lo que hizo el equipo: quién lo atendió, lo retiró, lo mantuvo o lo cerró, y cuándo. Las únicas personas que aparecen son las del equipo, por lo que hicieron.
+- Los ajustes (las reacciones, las esperas y las palabras bloqueadas), el último número publicado y cuatro totales: confesiones, respuestas anónimas, reportes y retiradas. Nada de nadie.
+
+Para frenar el spam, mientras está en marcha, el bot recuerda solo en su memoria, sin escribirlo en ningún archivo, que acabas de enviar algo, durante la espera (60 segundos entre dos confesiones y 15 entre dos respuestas anónimas, salvo que el equipo las cambie), y cuántos reportes has enviado en la hora en curso. No lo recuerda con tu ID, sino con una huella hecha con una clave al azar que cambia cada vez que el bot arranca y no se guarda en ningún sitio. Recuerda también, sin nadie, las huellas de los textos publicados en la hora en curso, para no publicar dos veces lo mismo, y cuántas confesiones y respuestas salieron en los últimos 10 minutos. Al reiniciarse, lo olvida todo.
+
+Lo que el bot no puede garantizar:
+
+- Discord sabe quién envía cada formulario y pulsa cada botón, como con cualquier bot, y lo trata según su propia política. Podría tener que entregarlo si una autoridad se lo exige.
+- La confesión se publica al momento, así que su hora es la de tu envío. Si a esa hora había poca gente conectada, eso puede dar pistas.
+- Lo que escribes, o cómo lo escribes, puede identificarte. Evita la información personal, tuya o de otras personas.
+- Lo que haces con tu cuenta se ve con tu nombre, como siempre en Discord: responder en público, unirte al hilo de una confesión o seguirlo, y reaccionar.
+- El bot funciona en el PC de la persona que lo administra, y quien controla ese PC podría cambiar el programa. El programa no tiene ninguna forma de identificar a quien escribe, y sus pruebas comprueban que no guarda nada de quien escribe, responde o reporta.
+- Lo que se ve en tu pantalla, como la confirmación o el formulario abierto, puede verse en una captura o en una transmisión en directo.
+
 ### Lo que usa en el momento y no guarda
 
 - Tu ficha de miembro del servidor, con datos como tu nombre, tu apodo, tu avatar, tus roles y tu fecha de entrada. Discord se la envía cuando el equipo te elige en el panel, cuando usas /avisos, el panel de Boosters o sus botones y cuando el bot te da o te quita un rol. Si activaste los avisos, el bot también la pide antes de enviarte cada uno y una vez al día, para comprobar que sigues en el servidor y que aún tienes el rol del que te avisa. Si tienes un rol temporal con fecha de retiro, la pide además una vez cada hora, para comprobar que lo conservas. De esa comprobación solo recuerda si tenías el rol o ya no estabas en el servidor, y únicamente mientras el programa está abierto: no lo guarda en ningún archivo.
@@ -75,12 +104,13 @@ Si los activas, el bot guarda tu ID de usuario, el ID del servidor, cuándo los 
 - Los permisos y los roles de quien usa los paneles o consulta el historial, para comprobar que puede hacerlo. Su ID queda en el historial cuando cambia un rol, y su nombre solo en las anotaciones que se explican abajo.
 - Los filtros y la página que alguien del equipo elige al consultar el historial. Van en el propio mensaje de la consulta, que solo ve esa persona.
 - El día en que empezó una suscripción anterior y sus meses, cuando alguien del equipo la registra con /registrar-suscripcion. Van en el mensaje que solo ve esa persona, hasta que pulsa «Registrar» o «Cancelar».
+- Lo que escribes en el formulario de una confesión, una respuesta anónima o un reporte, solo el tiempo de comprobarlo y publicarlo, y tu ficha de miembro, que Discord envía con cada clic y con cada formulario. Con ella, el bot mira también si tienes acceso al canal de confesiones (por tus roles), sin guardarlo. Si el equipo pide un tiempo mínimo en el servidor para confesar, el bot mira tu fecha de entrada, sin guardarla.
 - La información del servidor que Discord envía al conectarse: canales, roles, permisos y quién está en un canal de voz. Esto último no lo usa para nada.
 
 ### Lo que deja anotado
 
-- **En la ventana del programa.** Muestra quién dio o quitó cada rol, a quién y hasta cuándo, o que es permanente, y de quién borró la fecha de retiro porque ya no tenía el rol, además de los fallos. También qué color de Booster se eligió o se retiró, sin decir a quién. De los avisos privados solo dice cuántas personas los tienen activados y qué aviso salió y de qué rol, sin decir a quién; de los de Boosters, cuántas personas los tienen y qué aviso salió, también sin decir a quién. El bot no guarda esas líneas en ningún archivo.
-- **En el registro de auditoría del servidor.** Es una función de Discord, y la ve quien tenga permiso para consultarla. Al darte un rol, el bot anota quién lo hizo, desde el panel o al registrar una suscripción anterior, y la fecha de retiro, o que es permanente. Al quitártelo, anota quién lo hizo o que llegó la fecha. Al darte o quitarte un color de Booster, anota si lo elegiste o quitaste tú desde el panel de Boosters o si fue el bot porque dejaste de impulsar.
+- **En la ventana del programa.** Muestra quién dio o quitó cada rol, a quién y hasta cuándo, o que es permanente, y de quién borró la fecha de retiro porque ya no tenía el rol, además de los fallos. También qué color de Booster se eligió o se retiró, sin decir a quién. De los avisos privados solo dice cuántas personas los tienen activados y qué aviso salió y de qué rol, sin decir a quién; de los de Boosters, cuántas personas los tienen y qué aviso salió, también sin decir a quién. De las confesiones no dice nada de cada una: solo los fallos, con su tipo y su código de Discord, nunca quién ni el texto. El bot no guarda esas líneas en ningún archivo.
+- **En el registro de auditoría del servidor.** Es una función de Discord, y la ve quien tenga permiso para consultarla. Al darte un rol, el bot anota quién lo hizo, desde el panel o al registrar una suscripción anterior, y la fecha de retiro, o que es permanente. Al quitártelo, anota quién lo hizo o que llegó la fecha. Al darte o quitarte un color de Booster, anota si lo elegiste o quitaste tú desde el panel de Boosters o si fue el bot porque dejaste de impulsar. De las confesiones, Discord anota a nombre del bot la creación del hilo de cada una y su cierre si se retira; nunca quién la escribió.
 
 ### Lo que nos envías tú
 
@@ -101,11 +131,12 @@ Usamos estos datos únicamente para:
 - Comprobar que quien usa los paneles o consulta el historial tiene permiso.
 - Que el equipo pueda revisar quién hizo cada cambio de rol y cuándo, para resolver dudas o reclamaciones y detectar errores o abusos.
 - Enviarte avisos privados sobre tus roles y, aparte, sobre tu boost, si los activas.
+- Publicar las confesiones y las respuestas anónimas que envías, permitir reportarlas y que el equipo retire lo que incumpla las reglas.
 - Detectar y corregir fallos.
 
 No los usamos para publicidad, para crear perfiles ni para entrenar sistemas de inteligencia artificial.
 
-Si te protege el Reglamento General de Protección de Datos de la Unión Europea, la base legal es nuestro interés legítimo en gestionar los roles de la comunidad, también los colores de los Boosters, y en poder revisar cómo se gestionan. Para los avisos privados, también los de Boosters, es tu consentimiento, que das al activarlos y puedes retirar cuando quieras, desactivándolos.
+Si te protege el Reglamento General de Protección de Datos de la Unión Europea, la base legal es nuestro interés legítimo en gestionar los roles de la comunidad, también los colores de los Boosters, y en poder revisar cómo se gestionan. Para los avisos privados, también los de Boosters, es tu consentimiento, que das al activarlos y puedes retirar cuando quieras, desactivándolos. Para las confesiones, es tu decisión de enviar lo que quieres publicar y nuestro interés legítimo en moderarlas y en frenar el spam.
 
 ## Identificadores de usuarios, servidores y roles
 
@@ -122,6 +153,8 @@ Discord identifica cada cuenta, servidor, rol, canal y mensaje con un número, s
 
 El nombre de usuario es el que tenías cuando se te dio el rol, cuando se cambió o extendió su duración o cuando se registró tu suscripción anterior. Si te lo cambias en Discord, el registro conserva el anterior.
 
+De las confesiones, el bot guarda los ID del canal, del mensaje y del hilo de cada una, que no identifican a ninguna persona. Nunca guarda el ID de usuario ni el nombre de quien escribe, responde o reporta.
+
 ## Fechas de asignación y vencimiento
 
 El bot guarda la fecha y la hora en que debe quitarte un rol temporal. Si el equipo cambia o extiende la duración, o registra una suscripción anterior, la fecha nueva sustituye a la anterior en tu registro. De una suscripción anterior no guarda el día en que empezó: solo la fecha de retiro que sale de él, a las 00:00 del día siguiente al vencimiento estimado.
@@ -136,11 +169,13 @@ De tu color de Booster, el bot guarda desde cuándo lo tienes y, si sales del se
 
 ## Métodos de almacenamiento
 
-Los registros, el historial, los colores de los Boosters y los avisos privados se guardan cifrados, cada uno por separado, en una base de datos local (SQLite), en el PC de la persona que administra el bot. Cada día que el bot está en marcha, guarda además una copia de seguridad cifrada de los registros, otra del historial y otra de los colores, en el mismo PC. No hace copias de los avisos privados, tampoco de los de Boosters. Ni la base de datos ni las copias se suben a ninguna nube.
+Los registros, el historial, los colores de los Boosters, los avisos privados y lo que guarda de las confesiones se guardan cifrados, cada uno por separado, en una base de datos local (SQLite), en el PC de la persona que administra el bot. Cada día que el bot está en marcha, guarda además una copia de seguridad cifrada de los registros, otra del historial, otra de los colores y otra de las confesiones, en el mismo PC. No hace copias de los avisos privados, tampoco de los de Boosters. Ni la base de datos ni las copias se suben a ninguna nube.
 
 Los roles temporales con fecha de retiro también aparecen en el mensaje del panel, con el nombre de cada persona, el rol y la fecha de retiro. Ese mensaje está en Discord y lo puede ver quien tenga acceso a su canal. El panel de Boosters también está en un canal de Discord, pero no muestra datos de nadie: lo que responden sus botones solo lo ve quien los pulsa.
 
 El historial no se publica en ningún canal. Quien tiene en Discord el permiso «Gestionar roles» puede consultarlo con el comando /historial, y la consulta solo la ve esa persona. Con /estadisticas, que también es solo para quien tiene ese permiso y solo lo ve quien lo pide, ve cuántos miembros tiene cada rol, los próximos vencimientos y las fechas de retiro de quien ya no conserva su rol. De los Boosters solo ve cifras, sin nombres: cuántos hay, cuántos impulsos tiene el servidor y cuántas personas tienen cada color.
+
+Las confesiones y las respuestas anónimas se publican en el canal de confesiones, y las ve quien tenga acceso a ese canal, también otros bots del servidor: el texto, no quién lo envió. Los reportes llegan como avisos internos a un canal privado del equipo de moderación, sin decir quién escribió ni quién reportó, y los ve solo quien tiene acceso a ese canal. Con /confesiones-estadisticas, la persona propietaria y el equipo de las confesiones ven cuántas confesiones, respuestas, reportes y retiradas hay, nunca por persona.
 
 Los avisos privados te llegan por mensaje privado de Discord, y solo los ves tú. Con /avisos, cada persona ve y cambia solo los suyos, en un mensaje que solo ve ella.
 
@@ -155,13 +190,14 @@ Los avisos privados te llegan por mensaje privado de Discord, y solo los ves tú
 - **Colores de Booster.** El registro dura mientras tengas el color. Se borra cuando lo quitas con «Quitar color», cuando el bot te lo retira porque dejaste de impulsar y cuando ve que ya no lo tienes, por ejemplo porque alguien te lo quitó a mano o el rol de color dejó de existir. Si eliges otro, el registro pasa a ese. Si sales del servidor, lo borra a los 30 días; si vuelves antes, comprueba otra vez si impulsas y si conservas el color. De las copias de los colores, el bot conserva las de los 7 últimos días en que estuvo en marcha, como las de los registros: un color quitado sigue en las copias de los días anteriores hasta que estas se borran, en una semana como mucho si el bot funciona a diario.
 - **Avisos de Boosters.** Como los otros avisos privados: lo que guarda se borra en cuanto los desactivas, con /avisos o con el botón de cualquier aviso. Si sales del servidor, el bot deja de escribirte y lo borra cuando lo comprueba: mientras está en marcha, en unos 15 minutos. Tampoco forman parte de las copias de seguridad, así que restaurar una copia no los vuelve a activar.
 - **Copias de seguridad de los registros.** El bot conserva las copias de los 7 últimos días en que estuvo en marcha y borra las más antiguas. Un registro borrado sigue en las copias de los días anteriores hasta que estas se borran: si el bot funciona a diario, en una semana como mucho. Si alguna vez hay que restaurar una copia porque la base de datos se dañó, la base dañada se aparta y se borra a los 7 días.
+- **Confesiones.** Lo que el bot guarda de cada confesión (qué mensaje es) se borra a los 365 días de publicarse, y lo de cada publicación reportada, a los 30 días de lo último que pasó con ella (un reporte o algo que hizo el equipo). Las copias de las confesiones se borran al cumplir 7 días, así que lo borrado puede seguir en ellas hasta 7 días más. Pasado ese año, la confesión sigue en Discord, pero ya no admite respuestas anónimas ni reportes desde el bot. El mensaje publicado se queda en Discord hasta que el equipo lo retira o lo borra. Lo que el bot recuerda en memoria dura lo que dura la espera, o la hora en curso, y se pierde al reiniciarse.
 - **Si nos pides que borremos tus datos.** Los quitamos del registro, de los colores, del historial, de los avisos privados y de todas las copias, sin esperar a esos plazos. Las copias que no se pueden revisar, por ejemplo porque están dañadas, se borran enteras.
 - **Registro de auditoría.** Discord conserva cada entrada 45 días.
 - **Ventana del programa.** Sus líneas se pierden al cerrarla.
 - **Si nos escribes.** Conservamos la conversación mientras haga falta para atenderte.
-- **Si cerramos el bot.** Borraremos la base de datos, el historial, los colores, los avisos privados, sus copias de seguridad y los mensajes de los paneles.
+- **Si cerramos el bot.** Borraremos la base de datos, el historial, los colores, los avisos privados, lo que guarda de las confesiones, sus copias de seguridad y los mensajes de los paneles.
 
-Al borrar un registro, un color, una entrada del historial o lo que guardaba de tus avisos privados, el bot sobrescribe con ceros el espacio que ocupaba en la base de datos, en lugar de dejarlo ahí hasta que se reutilice, así que no quedan restos que se puedan recuperar de ella. Lo que sigue en las copias de seguridad desaparece cuando estas se borran, en los plazos de arriba.
+Al borrar un registro, un color, una entrada del historial, lo que guardaba de tus avisos privados o lo de una confesión o un reporte, el bot sobrescribe con ceros el espacio que ocupaba en la base de datos, en lugar de dejarlo ahí hasta que se reutilice, así que no quedan restos que se puedan recuperar de ella. Lo que sigue en las copias de seguridad desaparece cuando estas se borran, en los plazos de arriba.
 
 ## Acceso y seguridad de la información
 
@@ -171,6 +207,7 @@ Al borrar un registro, un color, una entrada del historial o lo que guardaba de 
 - El panel de roles, el historial, /estadisticas, /registrar-suscripcion y /panel-boosters solo responden a quien tiene en Discord el permiso «Gestionar roles», y el bot lo vuelve a comprobar en cada clic.
 - El panel de Boosters solo deja elegir color a quien impulsa el servidor, solo cambia el color de quien lo usa y nunca da un rol de color con más permisos que cualquier miembro, ni en el servidor ni en ningún canal.
 - /avisos y los botones de los avisos solo cambian los avisos de quien los usa.
+- /panel-confesiones, /confesiones-config, /confesiones-estadisticas, /confesiones-pausar y los botones de los reportes solo responden a la persona propietaria del servidor y a quien ella nombre para las confesiones con el permiso «Gestionar mensajes», y el bot lo vuelve a comprobar en cada clic. Tener el permiso de Administrador no basta, y ninguna cuenta bot puede usarlos, tenga los roles que tenga. Ninguno sirve para saber quién escribió algo.
 - La comunicación entre el bot y Discord viaja cifrada.
 
 Ningún sistema es infalible. Si alguien accediera a los datos sin autorización, avisaríamos a Discord y a las personas afectadas según exijan la ley y las normas de Discord.
@@ -179,7 +216,7 @@ Ningún sistema es infalible. Si alguien accediera a los datos sin autorización
 
 No vendemos los datos ni los compartimos con nadie, salvo en estos casos:
 
-- **Discord.** Recibe los cambios de rol, con su motivo, lo que muestran los paneles, /estadisticas, /registrar-suscripcion y las consultas del historial y, si los activaste, los avisos privados que te envía el bot, también los de Boosters.
+- **Discord.** Recibe los cambios de rol, con su motivo, lo que muestran los paneles, /estadisticas, /registrar-suscripcion y las consultas del historial y, si los activaste, los avisos privados que te envía el bot, también los de Boosters. También las confesiones, las respuestas anónimas y los reportes que publica el bot, y sabe quién envió cada formulario.
 - **La ley.** Si una autoridad nos obliga, entregaremos lo que la ley exija.
 
 Nuestro contacto es por mensaje directo en Instagram. Meta trata esas conversaciones según su [Política de privacidad](https://privacycenter.instagram.com/policy).
@@ -201,6 +238,10 @@ Sin ese registro, el bot no puede saber cuándo quitarte el rol. Por eso, borrar
 
 Las anotaciones del registro de auditoría pertenecen a Discord y no podemos borrarlas. Desaparecen a los 45 días.
 
+### Las confesiones
+
+De las confesiones, las respuestas anónimas y los reportes, el bot no guarda nada que te identifique, así que no puede encontrar los tuyos ni darte una copia de ellos: no sabe cuáles son. Si quieres que se retire una confesión o una respuesta, porque la escribiste tú o porque habla de ti, repórtala con su botón «Reportar» o escríbenos por nuestro [contacto](#contacto) con su número. El equipo la retira por su contenido, sin que nadie tenga que saber quién la escribió: queda el número, sin el texto. Si eres del equipo de moderación, lo que hiciste en los avisos de reportes se guarda con tu ID; si lo pides, lo borramos y queda sin decir quién fue.
+
 ### Si formas parte del equipo
 
 Si gestionas roles con el panel o con /registrar-suscripcion y nos pides que borremos tus datos:
@@ -221,6 +262,8 @@ Puedes pedirnos, gratis y sin dar explicaciones:
 - Que dejemos de usarlos o que no volvamos a asignarte roles con el bot.
 
 Tu consentimiento a los avisos privados, también a los de Boosters, puedes retirarlo cuando quieras sin pedírnoslo: basta con desactivarlos.
+
+De las confesiones no hay datos tuyos que darte, corregir o borrar, porque el bot no conserva quién las escribe. Para retirar una confesión, mira el apartado anterior, «Las confesiones».
 
 Si la respuesta no te convence, puedes reclamar ante la autoridad de protección de datos de tu país.
 
