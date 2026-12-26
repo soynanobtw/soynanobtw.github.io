@@ -11,6 +11,7 @@ resumen:
   - 'Si impulsas el servidor y eliges un color en el panel de Boosters, guarda qué color elegiste y desde cuándo, para quitártelo si dejas de impulsar. Los avisos de Boosters, como los demás, están desactivados hasta que los activas.'
   - 'Si envías una confesión, una respuesta anónima o un reporte, el bot lo publica, o se lo pasa al equipo, sin conservar quién lo envió. Discord sí lo sabe, como con cualquier bot, y lo que escribes puede identificarte: lee abajo lo que el bot no puede garantizar.'
   - 'Si publicas anuncios oficiales con /ann (solo la persona propietaria del servidor y quien ella autoriza), el bot guarda cada anuncio y quién lo publicó, editó o eliminó, por su ID de Discord, durante 365 días; los borradores, 30 días. De quien lee los anuncios no guarda nada.'
+  - 'El equipo está probando unas bienvenidas animadas, que todavía no salen solas: puede pedir al bot la de un miembro, con su avatar y su nombre, y verla solo él o publicarla, sin mencionar a nadie, en un canal privado del equipo. El bot no guarda ni el avatar ni el nombre.'
   - Lo guarda todo cifrado en el PC de la persona que administra el bot, sin subirlo a ninguna nube.
   - No lee tus mensajes, no vende tus datos y no los usa para publicidad.
   - 'Tu registro se borra cuando el bot te quita el rol o ve que te lo quitaron a mano; el de tu color, cuando lo quitas o dejas de impulsar; y el historial, a los 90 días. Las copias de seguridad los conservan unos días más. También puedes pedir que los borremos antes.'
@@ -104,6 +105,14 @@ Los borradores y las plantillas guardan lo mismo, sin imagen, con el ID de quien
 
 De quien lee los anuncios, el bot no guarda nada: ni quién los ve, ni quién reacciona. La mención la elige quien publica (@everyone, @here o uno de los roles que permite el servidor), siempre después de confirmarla; lo escrito en el texto, aunque lleve @everyone o el nombre de alguien, no avisa a nadie.
 
+### Las bienvenidas animadas, en pruebas
+
+El bot sabe preparar una bienvenida animada: una imagen con el avatar de una persona, su nombre de usuario y un texto de bienvenida, sobre un fondo de temporada. **Todavía no da bienvenidas automáticas**: no se entera de quién entra en el servidor, y las bienvenidas de la comunidad las sigue dando otro bot, como hasta ahora.
+
+Mientras tanto, quien tiene en Discord el permiso «Gestionar servidor» puede probarlas con /bienvenida-prueba, con su propia cuenta o con la de un miembro que elige. Para dibujarla, el bot pide a Discord el avatar de esa persona (el que usa en el servidor, si tiene uno) y usa su nombre de usuario y, si el equipo lo pone en los textos, su nombre visible. Lo hace todo en la memoria del PC que lo administra, sin escribirlo en ningún archivo, y se olvida al terminar. La bienvenida de prueba la ve solo quien la pide o, si así lo elige, se publica en un canal privado del equipo sin mencionar a nadie.
+
+El bot no guarda nada de ninguna bienvenida: ni el avatar, ni el nombre, ni de quién era. Solo guarda la configuración (los canales, los textos, la temática y sus efectos) y los fondos de cada temática, que no tienen datos de nadie. Algunos fondos están hechos con inteligencia artificial a partir de una descripción, nunca con el avatar ni con datos de nadie.
+
 ### Lo que usa en el momento y no guarda
 
 - Tu ficha de miembro del servidor, con datos como tu nombre, tu apodo, tu avatar, tus roles y tu fecha de entrada. Discord se la envía cuando el equipo te elige en el panel, cuando usas /avisos, el panel de Boosters o sus botones y cuando el bot te da o te quita un rol. Si activaste los avisos, el bot también la pide antes de enviarte cada uno y una vez al día, para comprobar que sigues en el servidor y que aún tienes el rol del que te avisa. Si tienes un rol temporal con fecha de retiro, la pide además una vez cada hora, para comprobar que lo conservas. De esa comprobación solo recuerda si tenías el rol o ya no estabas en el servidor, y únicamente mientras el programa está abierto: no lo guarda en ningún archivo.
@@ -115,11 +124,12 @@ De quien lee los anuncios, el bot no guarda nada: ni quién los ve, ni quién re
 - El día en que empezó una suscripción anterior y sus meses, cuando alguien del equipo la registra con /registrar-suscripcion. Van en el mensaje que solo ve esa persona, hasta que pulsa «Registrar» o «Cancelar».
 - Lo que escribes en el formulario de una confesión, una respuesta anónima o un reporte, solo el tiempo de comprobarlo y publicarlo, y tu ficha de miembro, que Discord envía con cada clic y con cada formulario. Con ella, el bot mira también si tienes acceso al canal de confesiones (por tus roles), sin guardarlo. Si el equipo pide un tiempo mínimo en el servidor para confesar, el bot mira tu fecha de entrada, sin guardarla.
 - Lo que escribe en el formulario de /ann quien prepara un anuncio, y la imagen adicional que sube, solo en la memoria del programa, hasta que lo publica, lo cancela o pasa una hora sin usar la vista previa, o el bot se reinicia. Antes de publicar la imagen, el bot le quita sus metadatos, como el lugar donde se hizo la foto. Los permisos y los roles de quien usa /ann, para comprobar en cada clic que puede hacerlo.
+- Para una bienvenida de prueba, el avatar y el nombre de la persona elegida, solo en la memoria del programa, mientras se dibuja y se envía. Los permisos de quien la pide, para comprobar en cada clic que puede hacerlo.
 - La información del servidor que Discord envía al conectarse: canales, roles, permisos y quién está en un canal de voz. Esto último no lo usa para nada.
 
 ### Lo que deja anotado
 
-- **En la ventana del programa.** Muestra quién dio o quitó cada rol, a quién y hasta cuándo, o que es permanente, y de quién borró la fecha de retiro porque ya no tenía el rol, además de los fallos. También qué color de Booster se eligió o se retiró, sin decir a quién. De los avisos privados solo dice cuántas personas los tienen activados y qué aviso salió y de qué rol, sin decir a quién; de los de Boosters, cuántas personas los tienen y qué aviso salió, también sin decir a quién. De las confesiones no dice nada de cada una: solo los fallos, con su tipo y su código de Discord, nunca quién ni el texto. De los anuncios, solo su número y el canal donde se publicó, nunca quién ni el texto. El bot no guarda esas líneas en ningún archivo.
+- **En la ventana del programa.** Muestra quién dio o quitó cada rol, a quién y hasta cuándo, o que es permanente, y de quién borró la fecha de retiro porque ya no tenía el rol, además de los fallos. También qué color de Booster se eligió o se retiró, sin decir a quién. De los avisos privados solo dice cuántas personas los tienen activados y qué aviso salió y de qué rol, sin decir a quién; de los de Boosters, cuántas personas los tienen y qué aviso salió, también sin decir a quién. De las confesiones no dice nada de cada una: solo los fallos, con su tipo y su código de Discord, nunca quién ni el texto. De los anuncios, solo su número y el canal donde se publicó, nunca quién ni el texto. De las bienvenidas de prueba, solo que se publicó una y cómo (con una imagen animada, una fija o solo texto), nunca de quién. El bot no guarda esas líneas en ningún archivo.
 - **En el registro de auditoría del servidor.** Es una función de Discord, y la ve quien tenga permiso para consultarla. Al darte un rol, el bot anota quién lo hizo, desde el panel o al registrar una suscripción anterior, y la fecha de retiro, o que es permanente. Al quitártelo, anota quién lo hizo o que llegó la fecha. Al darte o quitarte un color de Booster, anota si lo elegiste o quitaste tú desde el panel de Boosters o si fue el bot porque dejaste de impulsar. De las confesiones, Discord anota a nombre del bot la creación del hilo de cada una y su cierre si se retira; nunca quién la escribió.
 
 ### Lo que nos envías tú
@@ -143,11 +153,12 @@ Usamos estos datos únicamente para:
 - Enviarte avisos privados sobre tus roles y, aparte, sobre tu boost, si los activas.
 - Publicar las confesiones y las respuestas anónimas que envías, permitir reportarlas y que el equipo retire lo que incumpla las reglas.
 - Publicar los anuncios oficiales de la comunidad, poder editarlos y saber quién publicó, editó o eliminó cada uno.
+- Que el equipo pruebe las bienvenidas animadas antes de ponerlas en marcha.
 - Detectar y corregir fallos.
 
 No los usamos para publicidad, para crear perfiles ni para entrenar sistemas de inteligencia artificial.
 
-Si te protege el Reglamento General de Protección de Datos de la Unión Europea, la base legal es nuestro interés legítimo en gestionar los roles de la comunidad, también los colores de los Boosters, y en poder revisar cómo se gestionan. Para los avisos privados, también los de Boosters, es tu consentimiento, que das al activarlos y puedes retirar cuando quieras, desactivándolos. Para las confesiones, es tu decisión de enviar lo que quieres publicar y nuestro interés legítimo en moderarlas y en frenar el spam. Para los anuncios, es nuestro interés legítimo en informar a la comunidad y en saber quién de la administración publicó cada uno.
+Si te protege el Reglamento General de Protección de Datos de la Unión Europea, la base legal es nuestro interés legítimo en gestionar los roles de la comunidad, también los colores de los Boosters, y en poder revisar cómo se gestionan. Para los avisos privados, también los de Boosters, es tu consentimiento, que das al activarlos y puedes retirar cuando quieras, desactivándolos. Para las confesiones, es tu decisión de enviar lo que quieres publicar y nuestro interés legítimo en moderarlas y en frenar el spam. Para los anuncios, es nuestro interés legítimo en informar a la comunidad y en saber quién de la administración publicó cada uno. Para las bienvenidas de prueba, es nuestro interés legítimo en preparar bien la bienvenida de quien se une a la comunidad.
 
 ## Identificadores de usuarios, servidores y roles
 
@@ -192,6 +203,8 @@ Las confesiones y las respuestas anónimas se publican en el canal de confesione
 
 Los anuncios se publican en su canal y los ve quien tenga acceso a él. /ann-historial, con quién publicó, editó o eliminó cada uno, solo lo puede pedir quien puede usar /ann, y la respuesta solo la ve esa persona.
 
+La configuración de las bienvenidas y sus fondos se guardan sin cifrar en el mismo PC, porque no tienen datos de nadie. Las bienvenidas de prueba que se publican están en el canal privado del equipo, y las ve solo quien tiene acceso a él.
+
 Los avisos privados te llegan por mensaje privado de Discord, y solo los ves tú. Con /avisos, cada persona ve y cambia solo los suyos, en un mensaje que solo ve ella.
 
 ## Tiempo de conservación de los datos
@@ -207,6 +220,7 @@ Los avisos privados te llegan por mensaje privado de Discord, y solo los ves tú
 - **Copias de seguridad de los registros.** El bot conserva las copias de los 7 últimos días en que estuvo en marcha y borra las más antiguas. Un registro borrado sigue en las copias de los días anteriores hasta que estas se borran: si el bot funciona a diario, en una semana como mucho. Si alguna vez hay que restaurar una copia porque la base de datos se dañó, la base dañada se aparta y se borra a los 7 días.
 - **Confesiones.** Lo que el bot guarda de cada confesión (qué mensaje es) se borra a los 365 días de publicarse, y lo de cada publicación reportada, a los 30 días de lo último que pasó con ella (un reporte o algo que hizo el equipo). Las copias de las confesiones se borran al cumplir 7 días, así que lo borrado puede seguir en ellas hasta 7 días más. Pasado ese año, la confesión sigue en Discord, pero ya no admite respuestas anónimas ni reportes desde el bot. El mensaje publicado se queda en Discord hasta que el equipo lo retira o lo borra. Lo que el bot recuerda en memoria dura lo que dura la espera, o la hora en curso, y se pierde al reiniciarse.
 - **Anuncios.** Lo que el bot guarda de cada anuncio se borra a los 365 días de publicarse, y cada borrador, a los 30 días de guardarse por última vez; las plantillas, hasta que alguien las elimina. Las copias de los anuncios se borran al cumplir 7 días, así que lo borrado puede seguir en ellas hasta 7 días más. El mensaje publicado se queda en Discord hasta que se elimina: borrar lo que guarda el bot no lo borra.
+- **Bienvenidas de prueba.** El bot no guarda nada de ellas. La que se publica en el canal privado del equipo se queda en Discord hasta que el equipo la borra; si es la tuya, puedes pedirnos que la borremos.
 - **Si nos pides que borremos tus datos.** Los quitamos del registro, de los colores, del historial, de los avisos privados y de todas las copias, sin esperar a esos plazos. Las copias que no se pueden revisar, por ejemplo porque están dañadas, se borran enteras.
 - **Registro de auditoría.** Discord conserva cada entrada 45 días.
 - **Ventana del programa.** Sus líneas se pierden al cerrarla.
@@ -225,6 +239,7 @@ Al borrar un registro, un color, una entrada del historial, lo que guardaba de t
 - /avisos y los botones de los avisos solo cambian los avisos de quien los usa.
 - /panel-confesiones, /confesiones-config, /confesiones-estadisticas, /confesiones-pausar y los botones de los reportes solo responden a la persona propietaria del servidor y a quien ella nombre para las confesiones con el permiso «Gestionar mensajes», y el bot lo vuelve a comprobar en cada clic. Tener el permiso de Administrador no basta, y ninguna cuenta bot puede usarlos, tenga los roles que tenga. Ninguno sirve para saber quién escribió algo.
 - /ann, /ann-editar, /ann-eliminar y /ann-historial solo responden a la persona propietaria del servidor y a quien ella autoriza, si además tiene el permiso «Gestionar servidor» o Administrador, y el bot lo vuelve a comprobar en cada clic.
+- /bienvenida-configurar, /bienvenida-prueba, /bienvenida-tema, /bienvenida-activar y /bienvenida-desactivar solo responden a quien tiene en Discord el permiso «Gestionar servidor», y el bot lo vuelve a comprobar en cada clic.
 - La comunicación entre el bot y Discord viaja cifrada.
 
 Ningún sistema es infalible. Si alguien accediera a los datos sin autorización, avisaríamos a Discord y a las personas afectadas según exijan la ley y las normas de Discord.
@@ -233,7 +248,7 @@ Ningún sistema es infalible. Si alguien accediera a los datos sin autorización
 
 No vendemos los datos ni los compartimos con nadie, salvo en estos casos:
 
-- **Discord.** Recibe los cambios de rol, con su motivo, lo que muestran los paneles, /estadisticas, /registrar-suscripcion y las consultas del historial y, si los activaste, los avisos privados que te envía el bot, también los de Boosters. También las confesiones, las respuestas anónimas y los reportes que publica el bot, y los anuncios oficiales, y sabe quién envió cada formulario.
+- **Discord.** Recibe los cambios de rol, con su motivo, lo que muestran los paneles, /estadisticas, /registrar-suscripcion y las consultas del historial y, si los activaste, los avisos privados que te envía el bot, también los de Boosters. También las confesiones, las respuestas anónimas y los reportes que publica el bot, los anuncios oficiales y las bienvenidas de prueba, y sabe quién envió cada formulario.
 - **La ley.** Si una autoridad nos obliga, entregaremos lo que la ley exija.
 
 Nuestro contacto es por mensaje directo en Instagram. Meta trata esas conversaciones según su [Política de privacidad](https://privacycenter.instagram.com/policy).
