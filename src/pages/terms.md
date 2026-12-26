@@ -1,11 +1,11 @@
 ---
 layout: ../layouts/Legal.astro
 titulo: Términos y condiciones
-descripcion: 'Reglas de uso del bot de Discord de la comunidad SoyNanobtw: sus roles, los colores de los Boosters, las confesiones anónimas y qué puedes esperar de él.'
+descripcion: 'Reglas de uso del bot de Discord de la comunidad SoyNanobtw: roles, colores de los Boosters, confesiones anónimas, anuncios oficiales y qué esperar de él.'
 imagen: terminos.png
-fecha: '2026-12-25'
+fecha: '2026-12-26'
 resumen:
-  - El bot da roles en el servidor de Discord de SoyNanobtw y retira los temporales cuando vencen. GIFTER es permanente. Si impulsas el servidor, te deja elegir el color de tu nombre mientras sigas impulsándolo. Si lo pides con /avisos, te escribe por privado sobre tus roles y tu boost. Con /confesar, publica tu confesión sin tu nombre. No hace nada más.
+  - El bot da roles en el servidor de Discord de SoyNanobtw y retira los temporales cuando vencen. GIFTER es permanente. Si impulsas el servidor, te deja elegir el color de tu nombre mientras sigas impulsándolo. Si lo pides con /avisos, te escribe por privado sobre tus roles y tu boost. Con /confesar, publica tu confesión sin tu nombre. Y publica los anuncios oficiales que prepara la administración. No hace nada más.
   - El panel de roles es solo para el equipo del servidor; /avisos, para cualquier miembro; las confesiones, para los miembros verificados que tienen acceso a su canal; y el panel de Boosters, para quien impulsa el servidor. El bot es gratis y tú no tienes que instalar nada.
   - Es un proyecto independiente, hecho para la comunidad. Puede fallar o estar apagado, y no está afiliado a Discord ni a Kick.
 escribir: 'Para soporte, errores en un rol, dudas sobre estos términos o avisos de uso indebido, escríbenos por mensaje directo en Instagram.'
@@ -27,7 +27,7 @@ Para usar el bot debes tener la edad mínima que Discord exige en tu país, que 
 
 ## Finalidad del bot
 
-El bot sirve para gestionar roles: dar roles a miembros del servidor, quitar los temporales cuando llega su fecha de retiro y dejar que quien impulsa el servidor elija el color de su nombre mientras lo impulse. Si lo pides, también te avisa por privado de lo que pasa con tus roles y con tu boost. Además, publica las confesiones anónimas de la comunidad. Hoy gestiona cuatro roles: OG, VIP y SUBSCRIPTORES, que son temporales, y GIFTER, que es permanente; y, para los Boosters, los roles de color que ha preparado el equipo.
+El bot sirve para gestionar roles: dar roles a miembros del servidor, quitar los temporales cuando llega su fecha de retiro y dejar que quien impulsa el servidor elija el color de su nombre mientras lo impulse. Si lo pides, también te avisa por privado de lo que pasa con tus roles y con tu boost. Además, publica las confesiones anónimas de la comunidad y los anuncios oficiales que prepara la administración. Hoy gestiona cuatro roles: OG, VIP y SUBSCRIPTORES, que son temporales, y GIFTER, que es permanente; y, para los Boosters, los roles de color que ha preparado el equipo.
 
 SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en el canal de Kick de SoyNanobtw. El bot no está conectado a Kick ni comprueba suscripciones o regalos: cada rol lo asigna a mano una persona del equipo. Tampoco vende nada ni procesa pagos.
 
@@ -37,6 +37,7 @@ SUBSCRIPTORES y GIFTER son para quienes se suscriben o regalan suscripciones en 
 - /avisos es para cualquier miembro del servidor. Cada persona solo ve y cambia sus propios avisos.
 - El panel de Boosters lo publica el equipo con /panel-boosters. Cualquier miembro puede usar sus botones, pero solo quien impulsa el servidor puede elegir color, y cada persona solo cambia el suyo.
 - Las confesiones son para los miembros verificados que tienen acceso al canal de confesiones: quien no lo tiene no puede confesar, responder de forma anónima ni reportar, tampoco con /confesar desde otro canal. Su panel y su moderación (/panel-confesiones, /confesiones-config, /confesiones-estadisticas, /confesiones-pausar y los reportes) son para la persona propietaria del servidor y para quien ella nombre, con el permiso «Gestionar mensajes». Nunca para una cuenta bot.
+- Los anuncios oficiales (/ann, /ann-editar, /ann-eliminar y /ann-historial) son para la persona propietaria del servidor y para quien ella autoriza, que además tiene el permiso «Gestionar servidor» o Administrador.
 - Usar el bot es gratis. Lo que compres en Kick o en cualquier otra plataforma se rige por las condiciones de esa plataforma.
 - El bot debe usarse de acuerdo con la ley, las normas de Discord y las del servidor.
 
