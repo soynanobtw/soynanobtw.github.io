@@ -11,7 +11,7 @@ resumen:
   - 'Si impulsas el servidor y eliges un color en el panel de Boosters, guarda qué color elegiste y desde cuándo, para quitártelo si dejas de impulsar. Los avisos de Boosters, como los demás, están desactivados hasta que los activas.'
   - 'Si envías una confesión, una respuesta anónima o un reporte, el bot lo publica, o se lo pasa al equipo, sin conservar quién lo envió. Discord sí lo sabe, como con cualquier bot, y lo que escribes puede identificarte: lee abajo lo que el bot no puede garantizar.'
   - 'Si publicas anuncios oficiales con /ann (solo la persona propietaria del servidor y quien ella autoriza), el bot guarda cada anuncio y quién lo publicó, editó o eliminó, por su ID de Discord, durante 365 días; los borradores, 30 días. De quien lee los anuncios no guarda nada.'
-  - 'El equipo está probando unas bienvenidas animadas, que todavía no salen solas: puede pedir al bot la de un miembro, con su avatar y su nombre, y verla solo él o publicarla, sin mencionar a nadie, en un canal privado del equipo. El bot no guarda ni el avatar ni el nombre.'
+  - 'El equipo está probando unas bienvenidas animadas: cuando entras en el servidor, el bot prepara una imagen con tu avatar y tu nombre de usuario y la publica, sin mencionarte, en un canal privado del equipo, para compararla con la bienvenida pública de siempre. El equipo también puede pedir la de un miembro. El bot no guarda ni el avatar ni el nombre.'
   - Lo guarda todo cifrado en el PC de la persona que administra el bot, sin subirlo a ninguna nube.
   - No lee tus mensajes, no vende tus datos y no los usa para publicidad.
   - 'Tu registro se borra cuando el bot te quita el rol o ve que te lo quitaron a mano; el de tu color, cuando lo quitas o dejas de impulsar; y el historial, a los 90 días. Las copias de seguridad los conservan unos días más. También puedes pedir que los borremos antes.'
@@ -107,16 +107,18 @@ De quien lee los anuncios, el bot no guarda nada: ni quién los ve, ni quién re
 
 ### Las bienvenidas animadas, en pruebas
 
-El bot sabe preparar una bienvenida animada: una imagen con el avatar de una persona, su nombre de usuario y un texto de bienvenida, sobre un fondo de temporada. **Todavía no da bienvenidas automáticas**: no se entera de quién entra en el servidor, y las bienvenidas de la comunidad las sigue dando otro bot, como hasta ahora.
+El bot sabe preparar una bienvenida animada: una imagen con el avatar de una persona, su nombre de usuario y un texto de bienvenida, sobre un fondo de temporada. **Por ahora solo en pruebas**: la bienvenida pública de la comunidad la sigue dando otro bot, como hasta ahora.
 
-Mientras tanto, quien tiene en Discord el permiso «Gestionar servidor» puede probarlas con /bienvenida-prueba, con su propia cuenta o con la de un miembro que elige. Para dibujarla, el bot pide a Discord el avatar de esa persona (el que usa en el servidor, si tiene uno) y usa su nombre de usuario y, si el equipo lo pone en los textos, su nombre visible. Lo hace todo en la memoria del PC que lo administra, sin escribirlo en ningún archivo, y se olvida al terminar. La bienvenida de prueba la ve solo quien la pide o, si así lo elige, se publica en un canal privado del equipo sin mencionar a nadie.
+Para probarlas con entradas reales, Discord avisa al bot cuando alguien entra en el servidor. Ese aviso llega con un permiso que Discord llama «Server Members Intent», con el que también avisa cuando alguien sale o cambia su ficha de miembro (su apodo, su avatar o sus roles): el bot usa solo el aviso de entrada e ignora los demás al momento, sin guardarlos ni recordarlos, y tampoco pide la lista de miembros. Con cada entrada, el bot dibuja la bienvenida de esa persona y la publica en un canal privado del equipo, **sin mencionarla**: la persona no recibe ningún aviso y no ve ese canal. A los bots no les da la bienvenida, y a quien entra y sale varias veces, solo una cada 10 minutos: para eso recuerda su ID en la memoria del programa durante esos 10 minutos.
+
+Además, quien tiene en Discord el permiso «Gestionar servidor» puede probarlas con /bienvenida-prueba, con su propia cuenta o con la de un miembro que elige. Para dibujarla, el bot pide a Discord el avatar de esa persona (el que usa en el servidor, si tiene uno) y usa su nombre de usuario y, si el equipo lo pone en los textos, su nombre visible. Lo hace todo en la memoria del PC que lo administra, sin escribirlo en ningún archivo, y se olvida al terminar. La bienvenida de prueba la ve solo quien la pide o, si así lo elige, se publica en un canal privado del equipo sin mencionar a nadie.
 
 El bot no guarda nada de ninguna bienvenida: ni el avatar, ni el nombre, ni de quién era. Solo guarda la configuración (los canales, los textos, la temática y sus efectos) y los fondos de cada temática, que no tienen datos de nadie. Algunos fondos están hechos con inteligencia artificial a partir de una descripción, nunca con el avatar ni con datos de nadie.
 
 ### Lo que usa en el momento y no guarda
 
 - Tu ficha de miembro del servidor, con datos como tu nombre, tu apodo, tu avatar, tus roles y tu fecha de entrada. Discord se la envía cuando el equipo te elige en el panel, cuando usas /avisos, el panel de Boosters o sus botones y cuando el bot te da o te quita un rol. Si activaste los avisos, el bot también la pide antes de enviarte cada uno y una vez al día, para comprobar que sigues en el servidor y que aún tienes el rol del que te avisa. Si tienes un rol temporal con fecha de retiro, la pide además una vez cada hora, para comprobar que lo conservas. De esa comprobación solo recuerda si tenías el rol o ya no estabas en el servidor, y únicamente mientras el programa está abierto: no lo guarda en ningún archivo.
-- Si impulsas el servidor y desde cuándo, que también vienen en tu ficha de miembro. El bot los mira cuando usas el panel de Boosters y, si tienes un color o los avisos de Boosters, también al encenderse y después cada 15 minutos más o menos, para comprobar que sigues impulsando. Para eso pide a Discord tu ficha, y solo la tuya: no pide la lista de miembros ni que le avise al momento de sus cambios, que es un permiso privilegiado que no usa. «Mi estado Booster» te enseña esa fecha solo a ti. De esa comprobación solo guarda, si tienes los avisos de Boosters, si impulsabas; lo demás lo recuerda únicamente mientras el programa está abierto. Discord no dice cuántos impulsos tiene cada persona, y el bot no lo calcula.
+- Si impulsas el servidor y desde cuándo, que también vienen en tu ficha de miembro. El bot los mira cuando usas el panel de Boosters y, si tienes un color o los avisos de Boosters, también al encenderse y después cada 15 minutos más o menos, para comprobar que sigues impulsando. Para eso pide a Discord tu ficha, y solo la tuya: no pide la lista de miembros. Discord sí le avisa de los cambios de las fichas, por el permiso de las bienvenidas, pero el bot no usa esos avisos para esto. «Mi estado Booster» te enseña esa fecha solo a ti. De esa comprobación solo guarda, si tienes los avisos de Boosters, si impulsabas; lo demás lo recuerda únicamente mientras el programa está abierto. Discord no dice cuántos impulsos tiene cada persona, y el bot no lo calcula.
 - Si activaste los avisos, el canal de mensajes privados entre el bot y tú, para enviártelos.
 - El miembro, el rol y la duración que se eligen en el panel, y el resultado del último cambio. Se ven en él hasta que se usa de nuevo, se pulsa «Limpiar» o pasan unos 10 minutos.
 - Los permisos y los roles de quien usa los paneles o consulta el historial, para comprobar que puede hacerlo. Su ID queda en el historial cuando cambia un rol, y su nombre solo en las anotaciones que se explican abajo.
@@ -124,7 +126,7 @@ El bot no guarda nada de ninguna bienvenida: ni el avatar, ni el nombre, ni de q
 - El día en que empezó una suscripción anterior y sus meses, cuando alguien del equipo la registra con /registrar-suscripcion. Van en el mensaje que solo ve esa persona, hasta que pulsa «Registrar» o «Cancelar».
 - Lo que escribes en el formulario de una confesión, una respuesta anónima o un reporte, solo el tiempo de comprobarlo y publicarlo, y tu ficha de miembro, que Discord envía con cada clic y con cada formulario. Con ella, el bot mira también si tienes acceso al canal de confesiones (por tus roles), sin guardarlo. Si el equipo pide un tiempo mínimo en el servidor para confesar, el bot mira tu fecha de entrada, sin guardarla.
 - Lo que escribe en el formulario de /ann quien prepara un anuncio, y la imagen adicional que sube, solo en la memoria del programa, hasta que lo publica, lo cancela o pasa una hora sin usar la vista previa, o el bot se reinicia. Antes de publicar la imagen, el bot le quita sus metadatos, como el lugar donde se hizo la foto. Los permisos y los roles de quien usa /ann, para comprobar en cada clic que puede hacerlo.
-- Para una bienvenida de prueba, el avatar y el nombre de la persona elegida, solo en la memoria del programa, mientras se dibuja y se envía. Los permisos de quien la pide, para comprobar en cada clic que puede hacerlo.
+- Cuando entras en el servidor, el aviso de Discord con tu ficha de miembro, y tu avatar y tu nombre para dibujar tu bienvenida de prueba, solo en la memoria del programa, mientras se dibuja y se envía; tu ID, 10 minutos, para no repetirla. Los avisos de salidas y de cambios de ficha, que llegan con el mismo permiso, el bot los ignora al momento. Para una bienvenida pedida por el equipo, el avatar y el nombre de la persona elegida, igual. Los permisos de quien la pide, para comprobar en cada clic que puede hacerlo.
 - La información del servidor que Discord envía al conectarse: canales, roles, permisos y quién está en un canal de voz. Esto último no lo usa para nada.
 
 ### Lo que deja anotado
@@ -153,7 +155,7 @@ Usamos estos datos únicamente para:
 - Enviarte avisos privados sobre tus roles y, aparte, sobre tu boost, si los activas.
 - Publicar las confesiones y las respuestas anónimas que envías, permitir reportarlas y que el equipo retire lo que incumpla las reglas.
 - Publicar los anuncios oficiales de la comunidad, poder editarlos y saber quién publicó, editó o eliminó cada uno.
-- Que el equipo pruebe las bienvenidas animadas antes de ponerlas en marcha.
+- Que el equipo pruebe las bienvenidas animadas con las entradas reales antes de ponerlas en marcha.
 - Detectar y corregir fallos.
 
 No los usamos para publicidad, para crear perfiles ni para entrenar sistemas de inteligencia artificial.
@@ -203,7 +205,7 @@ Las confesiones y las respuestas anónimas se publican en el canal de confesione
 
 Los anuncios se publican en su canal y los ve quien tenga acceso a él. /ann-historial, con quién publicó, editó o eliminó cada uno, solo lo puede pedir quien puede usar /ann, y la respuesta solo la ve esa persona.
 
-La configuración de las bienvenidas y sus fondos se guardan sin cifrar en el mismo PC, porque no tienen datos de nadie. Las bienvenidas de prueba que se publican están en el canal privado del equipo, y las ve solo quien tiene acceso a él.
+La configuración de las bienvenidas y sus fondos se guardan sin cifrar en el mismo PC, porque no tienen datos de nadie. Las bienvenidas de prueba, también las de cada persona que entra, se publican en el canal privado del equipo, y las ve solo quien tiene acceso a él.
 
 Los avisos privados te llegan por mensaje privado de Discord, y solo los ves tú. Con /avisos, cada persona ve y cambia solo los suyos, en un mensaje que solo ve ella.
 
